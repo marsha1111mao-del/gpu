@@ -73,6 +73,21 @@
     ],
     "provenance": "回执匹配源码和 Cargo 转换；未端到端复验"
   },
+  "single-realm-passthrough": {
+    "stack_id": "single-realm-passthrough",
+    "parent_branch": "design/single-realm-passthrough",
+    "annotated_tag": "design/single-realm-passthrough",
+    "components": {
+      "host": "e3861585c7a2e2d72599905c24f817275761390f",
+      "guest": "0e9e071ca3e0de20a5c6415da507c94e06ca24a7",
+      "rmm": "422bc8a418db5439ade21d2419f104ee75f58037",
+      "vmm": "349436426b2f8264f6010f28944dcb388137b4e4",
+      "opencca": "acba10e61825ee54c33acf00239097fe76f30bba",
+      "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+    },
+    "changed_components": ["guest"],
+    "provenance": "冻结 Host/FIT；保留 WC Guest 六文件差分及静态直通历史 VMM 哈希"
+  },
   "virtio-gpu-venus": {
     "stack_id": "virtio-gpu",
     "parent_branch": "design/virtio-gpu-venus",

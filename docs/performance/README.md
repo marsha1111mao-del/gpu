@@ -17,7 +17,9 @@
 
 ## 专项实测明细
 
-[五套设计源码索引](../../baselines/designs/README.md) · [现役测试框架](../../scripts/README.md)
+[设计源码索引](../../baselines/designs/README.md) · [现役测试框架](../../scripts/README.md)
+
+- [单 Realm 常驻直通对照](GPU_SINGLE_REALM_PASSTHROUGH_RESULTS.md)：单机密 VM 1P/2P，完整 720p 与 1080p，以及图形、推理、混跑和 Burst 的独立评估证据。
 
 - [GPU_NORMAL_KVM_OPT12_RESULTS.md](GPU_NORMAL_KVM_OPT12_RESULTS.md) — 普通 VM 共享迁移 1170 优化 1+2 单轮对照：720p 1186、C03 10.387s（-22.7%）、C09 64.098s（+3.9%）、C01 16.062s、G01 586.5；含 r1–r5 失败与恢复证据
 - [GPU_1170_STRUCTURAL_OPTIMIZATION_RESULTS.md](GPU_1170_STRUCTURAL_OPTIMIZATION_RESULTS.md) — 本轮已结束，仅保留优化1+2：720p1212、C03 11.699s、C09 78.412s；优化3已删除，最终全量安全/C01/G01未执行，板端恢复1170

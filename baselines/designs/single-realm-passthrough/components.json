@@ -1,0 +1,17 @@
+{
+  "stack_id": "single-realm-passthrough",
+  "parent_branch": "design/single-realm-passthrough",
+  "annotated_tag": "design/single-realm-passthrough",
+  "components": {
+    "host": "e3861585c7a2e2d72599905c24f817275761390f",
+    "guest": "0e9e071ca3e0de20a5c6415da507c94e06ca24a7",
+    "rmm": "422bc8a418db5439ade21d2419f104ee75f58037",
+    "vmm": "349436426b2f8264f6010f28944dcb388137b4e4",
+    "opencca": "acba10e61825ee54c33acf00239097fe76f30bba",
+    "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+  },
+  "changed_components": ["guest"],
+  "guest_tag_object": "51cb2c865bb4c3186b148952e5d5fd3d40a4537d",
+  "guest_config_sha256": "c6edc774031f94c2be2833308d7e4861e0e66ae8d7b47d0e33c03fb78ba54a45",
+  "provenance": "Guest complete tracked source matched to the retained WC build tree using the frozen Guest commit and six text changes. Frozen Host and FIT verified by registry. VMM source is the pinned frozen reference; the retained static runtime VMM comes from the historical userspace archive and is byte-pinned separately, not claimed to be a rebuild of that source ref."
+}

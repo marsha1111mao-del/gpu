@@ -3,6 +3,199 @@
   "generated_from": "Retained exact manifests and verified source bytes; no hardware changes",
   "default_stack": "1170",
   "stacks": {
+    "single-realm-passthrough": {
+      "host": {
+        "release": "6.12.0-opencca-pmthor-opp3",
+        "image": {
+          "path": "build/gpu-1170-normal-kvm-20261202/backup/frozen-1170-host-vmlinuz-6.12.0-opencca-pmthor-opp3",
+          "sha256": "f79105ad2809859801a39a1dd3f9db9768c41e6b8e8f4d129e78e60f8d90fbb1",
+          "size_bytes": 43653632
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Fri Oct 30 11:28:38 CST 2026",
+        "board_image_reader": "debugfs-readonly",
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_kernel_partition": "/dev/mmcblk1p3"
+      },
+      "kvm_arm_mode": "protected",
+      "rme_capability": 1,
+      "gpu_driver": "pmthor",
+      "required_devices": ["/dev/kvm", "/dev/pmthor"],
+      "firmware": {
+        "tf-rmm.elf": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/tf-rmm.elf",
+          "sha256": "41d15522cfda81c404f3504e267d03d7410ab6bfff9e55370a92f7de1440edfa",
+          "size_bytes": 3873008,
+          "board_verification": "RMM ELF is inside the hash-verified SD2 u-boot FIT"
+        },
+        "idbloader.img": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/idbloader.img",
+          "sha256": "aa5327d4c3f9e7cc3073c7cc2b49e056442c62f70c16de7add51c53e7051dff2",
+          "size_bytes": 266240,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768
+        },
+        "u-boot.itb": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/u-boot.itb",
+          "sha256": "239b9cb5d067fbdba84b4c0bed867a6e48ce5f1c10161653fd86fd3b6fc03f47",
+          "size_bytes": 1812480,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608
+        }
+      },
+      "allow_rk_reboot": false,
+      "bundles": {
+        "graphics-v1": {
+          "path": "build/gpu-single-realm-passthrough-20261204/graphics-v1",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-single-realm-passthrough-20261204/graphics-v1/Image",
+              "sha256": "361e778ddc451d09380c38824c6060e0828c21c5ec9f5ee064b1575298d4371b",
+              "size_bytes": 38908416
+            },
+            "firecracker": {
+              "path": "build/gpu-single-realm-passthrough-20261204/graphics-v1/firecracker",
+              "sha256": "1da45f6ad565434ff4bef82f8e1c15faed17f940ae8297a7a05bfc7278be6b66",
+              "size_bytes": 4505272
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-single-realm-passthrough-20261204/graphics-v1/initrd.cpio",
+              "sha256": "0617a9fe242d7f22bac54aebe0e54a53cc3de2ff074cc8c31f5a5c563226933a",
+              "size_bytes": 4739072
+            }
+          },
+          "entrypoint": {
+            "path": "baselines/designs/single-realm-passthrough/run.py",
+            "sha256": "119edee9ee27a9ecf6b3ea6965c189dec6c5eaee7720754abbfdd50cd32ce789",
+            "size_bytes": 7814
+          }
+        },
+        "models-v1": {
+          "path": "build/gpu-single-realm-passthrough-20261204/models-v1",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-single-realm-passthrough-20261204/models-v1/Image",
+              "sha256": "361e778ddc451d09380c38824c6060e0828c21c5ec9f5ee064b1575298d4371b",
+              "size_bytes": 38908416
+            },
+            "firecracker": {
+              "path": "build/gpu-single-realm-passthrough-20261204/models-v1/firecracker",
+              "sha256": "1da45f6ad565434ff4bef82f8e1c15faed17f940ae8297a7a05bfc7278be6b66",
+              "size_bytes": 4505272
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-single-realm-passthrough-20261204/models-v1/initrd.cpio",
+              "sha256": "a84f0f0550a48922a3c4a9d1c42716aea1c6d501cc6e402b410fd2ac246fa73d",
+              "size_bytes": 51527680
+            }
+          },
+          "entrypoint": {
+            "path": "baselines/designs/single-realm-passthrough/run.py",
+            "sha256": "119edee9ee27a9ecf6b3ea6965c189dec6c5eaee7720754abbfdd50cd32ce789",
+            "size_bytes": 7814
+          }
+        },
+        "models-v2": {
+          "path": "build/gpu-single-realm-passthrough-20261204/models-v2",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-single-realm-passthrough-20261204/models-v2/Image",
+              "sha256": "361e778ddc451d09380c38824c6060e0828c21c5ec9f5ee064b1575298d4371b",
+              "size_bytes": 38908416
+            },
+            "firecracker": {
+              "path": "build/gpu-single-realm-passthrough-20261204/models-v2/firecracker",
+              "sha256": "1da45f6ad565434ff4bef82f8e1c15faed17f940ae8297a7a05bfc7278be6b66",
+              "size_bytes": 4505272
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-single-realm-passthrough-20261204/models-v2/initrd.cpio",
+              "sha256": "33215534463ddd7632aea3e8ac43f02aed7332154353a0de12203a7ff2e48af2",
+              "size_bytes": 51527680
+            }
+          },
+          "entrypoint": {
+            "path": "baselines/designs/single-realm-passthrough/run.py",
+            "sha256": "119edee9ee27a9ecf6b3ea6965c189dec6c5eaee7720754abbfdd50cd32ce789",
+            "size_bytes": 7814
+          }
+        },
+        "models-v3": {
+          "path": "build/gpu-single-realm-passthrough-20261204/models-v3",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-single-realm-passthrough-20261204/models-v3/Image",
+              "sha256": "361e778ddc451d09380c38824c6060e0828c21c5ec9f5ee064b1575298d4371b",
+              "size_bytes": 38908416
+            },
+            "firecracker": {
+              "path": "build/gpu-single-realm-passthrough-20261204/models-v3/firecracker",
+              "sha256": "1da45f6ad565434ff4bef82f8e1c15faed17f940ae8297a7a05bfc7278be6b66",
+              "size_bytes": 4505272
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-single-realm-passthrough-20261204/models-v3/initrd.cpio",
+              "sha256": "bc5464e411a670e9efe5ad7fbb81a86ced22ab786e0559b4992acf0589f73f5a",
+              "size_bytes": 51527680
+            }
+          },
+          "entrypoint": {
+            "path": "baselines/designs/single-realm-passthrough/run.py",
+            "sha256": "119edee9ee27a9ecf6b3ea6965c189dec6c5eaee7720754abbfdd50cd32ce789",
+            "size_bytes": 7814
+          }
+        },
+        "burst-v1": {
+          "path": "build/gpu-single-realm-passthrough-20261204/burst-v1",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-single-realm-passthrough-20261204/burst-v1/Image",
+              "sha256": "361e778ddc451d09380c38824c6060e0828c21c5ec9f5ee064b1575298d4371b",
+              "size_bytes": 38908416
+            },
+            "firecracker": {
+              "path": "build/gpu-single-realm-passthrough-20261204/burst-v1/firecracker",
+              "sha256": "1da45f6ad565434ff4bef82f8e1c15faed17f940ae8297a7a05bfc7278be6b66",
+              "size_bytes": 4505272
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-single-realm-passthrough-20261204/burst-v1/initrd.cpio",
+              "sha256": "f2b461381683341bcc7e48a7e299ca5212c464428d825abbd7cdf6c9c3f71873",
+              "size_bytes": 4812800
+            }
+          },
+          "entrypoint": {
+            "path": "baselines/designs/single-realm-passthrough/run.py",
+            "sha256": "119edee9ee27a9ecf6b3ea6965c189dec6c5eaee7720754abbfdd50cd32ce789",
+            "size_bytes": 7814
+          }
+        },
+        "burst-v2": {
+          "path": "build/gpu-single-realm-passthrough-20261204/burst-v2",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-single-realm-passthrough-20261204/burst-v2/Image",
+              "sha256": "361e778ddc451d09380c38824c6060e0828c21c5ec9f5ee064b1575298d4371b",
+              "size_bytes": 38908416
+            },
+            "firecracker": {
+              "path": "build/gpu-single-realm-passthrough-20261204/burst-v2/firecracker",
+              "sha256": "1da45f6ad565434ff4bef82f8e1c15faed17f940ae8297a7a05bfc7278be6b66",
+              "size_bytes": 4505272
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-single-realm-passthrough-20261204/burst-v2/initrd.cpio",
+              "sha256": "d8db4e6f38fb6100853c81fe804170317270d35af5a87293c2b1193b64dc5aa4",
+              "size_bytes": 4812800
+            }
+          },
+          "entrypoint": {
+            "path": "baselines/designs/single-realm-passthrough/run.py",
+            "sha256": "119edee9ee27a9ecf6b3ea6965c189dec6c5eaee7720754abbfdd50cd32ce789",
+            "size_bytes": 7814
+          }
+        }
+      }
+    },
     "1170": {
       "host": {
         "release": "6.12.0-opencca-pmthor-opp3",
@@ -2124,6 +2317,39 @@
     }
   },
   "workload_bindings": {
+    "B01-d1": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "burst-v2", "rootfs_id": "graphics-mesa25", "assets_id": null, "workload_family": "G01", "entry_arguments": ["--case", "B01-d1+B01-d1"]}
+    ],
+    "B01-d2": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "burst-v2", "rootfs_id": "graphics-mesa25", "assets_id": null, "workload_family": "G01", "entry_arguments": ["--case", "B01-d2+B01-d2"]}
+    ],
+    "B01-d4": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "burst-v2", "rootfs_id": "graphics-mesa25", "assets_id": null, "workload_family": "G01", "entry_arguments": ["--case", "B01-d4+B01-d4"]}
+    ],
+    "B01-d8": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "burst-v2", "rootfs_id": "graphics-mesa25", "assets_id": null, "workload_family": "G01", "entry_arguments": ["--case", "B01-d8+B01-d8"]}
+    ],
+    "B01-d16": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "burst-v2", "rootfs_id": "graphics-mesa25", "assets_id": null, "workload_family": "G01", "entry_arguments": ["--case", "B01-d16+B01-d16"]}
+    ],
+    "B01-d32": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "burst-v2", "rootfs_id": "graphics-mesa25", "assets_id": null, "workload_family": "G01", "entry_arguments": ["--case", "B01-d32+B01-d32"]}
+    ],
+    "G01-qual": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "graphics-v1", "rootfs_id": "graphics-mesa25", "assets_id": null, "workload_family": "G01", "entry_arguments": ["--case", "G01-qual+G01-qual"]}
+    ],
+    "G01-720": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "graphics-v1", "rootfs_id": "graphics-mesa25", "assets_id": null, "workload_family": "G01", "entry_arguments": ["--case", "G01-720", "--case", "G01-720+G01-720"]}
+    ],
+    "G01-1080": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "graphics-v1", "rootfs_id": "graphics-mesa25", "assets_id": null, "workload_family": "G01", "entry_arguments": ["--case", "G01-1080", "--case", "G01-1080+G01-1080"]}
+    ],
+    "C01-qual": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "models-v3", "rootfs_id": "trained-fp32", "assets_id": null, "workload_family": "C01", "entry_arguments": ["--case", "C01-qual+C01-qual"]}
+    ],
+    "D01-qual": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "models-v3", "rootfs_id": "trained-fp32", "assets_id": null, "workload_family": "D01", "entry_arguments": ["--case", "D01-qual+D01-qual"]}
+    ],
     "gate-720p": [
       {
         "stack_id": "1170",
@@ -2339,6 +2565,7 @@
       }
     ],
     "C01": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "models-v3", "rootfs_id": "trained-fp32", "assets_id": null, "entry_arguments": ["--case", "C01", "--case", "C01+C01"]},
       {
         "stack_id": "1170",
         "bundle_id": "C01",
@@ -2415,6 +2642,7 @@
       }
     ],
     "C02": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "models-v3", "rootfs_id": "trained-fp32", "assets_id": null, "entry_arguments": ["--case", "C02", "--case", "C02+C02"]},
       {
         "stack_id": "1170",
         "bundle_id": "C02",
@@ -2468,6 +2696,7 @@
       }
     ],
     "C03": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "models-v3", "rootfs_id": "trained-fp32", "assets_id": null, "entry_arguments": ["--case", "C03", "--case", "C03+C03"]},
       {
         "stack_id": "1170",
         "bundle_id": "C03",
@@ -2559,6 +2788,7 @@
       }
     ],
     "C04": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "models-v3", "rootfs_id": "trained-fp32", "assets_id": null, "entry_arguments": ["--case", "C04", "--case", "C04+C04"]},
       {
         "stack_id": "1170",
         "bundle_id": "C04",
@@ -2612,6 +2842,7 @@
       }
     ],
     "C09": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "models-v3", "rootfs_id": "trained-fp32", "assets_id": null, "entry_arguments": ["--case", "C09", "--case", "C09+C09"]},
       {
         "stack_id": "1170",
         "bundle_id": "C09",
@@ -2688,6 +2919,7 @@
       }
     ],
     "D01": [
+      {"stack_id": "single-realm-passthrough", "bundle_id": "models-v3", "rootfs_id": "trained-fp32", "assets_id": null, "entry_arguments": ["--case", "D01", "--case", "D01+D01"]},
       {
         "stack_id": "1170",
         "bundle_id": "D01",

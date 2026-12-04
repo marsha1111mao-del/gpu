@@ -1,4 +1,4 @@
-# 五套 GPU 设计源码索引
+# GPU 设计源码索引
 
 父仓库及项目组件均位于 GitHub `marsha1111mao-del`。逐个设计的 `components.json` 给出 Host、Guest、OpenCCA、RMM、Firecracker 和 deps 的完整 SHA；OpenCCA 的其它嵌套 gitlink 由其固定提交和 `.gitmodules` 确定。变化组件以与父仓库同名的分支和 annotated tag 固定。
 
@@ -8,6 +8,7 @@
 | 机密 Opt1+2 | `design/1170-struct-opt12` / 同名 | `1170-struct-opt12` | [机密 Opt1+2](1170-struct-opt12/README.md) | 七个变更文件的补丁前后 SHA 匹配，无 Opt3 |
 | 普通 VM Opt1+2 | `design/normal-vm-opt12` / 同名 | `normal-vm-kvm-opt12` | [普通 VM r5](normal-vm-opt12/README.md) | v3 精确源档加七份 r5 源文件；不替代 v3 |
 | System Realm | `design/system-realm-q50-k1-r1` / 同名 | `system-realm` | [Q50/K1/R1](system-realm-q50-k1-r1/README.md) | 回执覆盖源码和历史 Cargo 兼容差分；未端到端重建 |
+| 单 Realm 常驻直通 | `design/single-realm-passthrough` / 同名 | `single-realm-passthrough` | [单 Realm 常驻直通](single-realm-passthrough/README.md) | 复用冻结 Host/FIT；固定 Guest WC 和历史 VMM；独立 1P/2P 评估 |
 | virtio-gpu/Venus | `design/virtio-gpu-venus` / 同名 | `virtio-gpu` | [Venus](virtio-gpu-venus/README.md) | Guest 留存差分；历史 Host 构建树未找回，未端到端重建 |
 
 检出示例（从父仓库执行；分支与标签同名，使用完整 ref）：

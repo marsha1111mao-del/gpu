@@ -3,13 +3,14 @@
 机器可读权威入口为 [artifact-registry.json](../../baselines/artifact-registry.json)，解析器为
 [resolve-test-artifacts.py](../../scripts/check/resolve-test-artifacts.py)。文件名、内核 release
 或“上次跑过”不能代替哈希与栈依赖。索引补齐不改变既有运行数据，也不授权刷写或重启。
-源码检查点见[五套设计索引](../../baselines/designs/README.md)，入口职责见[测试框架索引](../../scripts/README.md)。GitHub 源码检查点不提供本机登记的生成镜像、模型或原始日志。
+源码检查点见[设计索引](../../baselines/designs/README.md)，入口职责见[测试框架索引](../../scripts/README.md)。GitHub 源码检查点不提供本机登记的生成镜像、模型或原始日志。
 
 ## 活跃栈
 
 | stack_id | 用途 | Host Image SHA256 前缀 | KVM 模式 | 启动前设备/驱动 | 固件与运行包 |
 | --- | --- | --- | --- | --- | --- |
 | `1170` | 唯一默认机密共享基线 | `f79105ad2809` | protected | pmthor，`/dev/kvm`、`/dev/pmthor` | 冻结 1170 FIT；普通共享、Worker3、模型与 M01 各自精确 bundle |
+| `single-realm-passthrough` | 单机密 Realm 常驻直通，1P/2P 对照 | `f79105ad2809` | protected | 同 1170 | 冻结 1170 FIT；独立 `graphics-v1`、`models-v3`、`burst-v2`；只读复用图形盘与训练盘 |
 | `1170-struct-opt12` | 机密共享 Opt1+2，非默认 | `f79105ad2809` | protected | 同 1170 | Opt1+2 Client 和专属 FIT；仅登记已保存的负载范围 |
 | `1200` | 保留的独立性能实验 | `f79105ad2809` | protected | 同上 | 自己的 1200 FIT，不能配 1170 RMM；部分包以冻结 tar 成员登记，须先显式物化 |
 | `system-realm` | Q50/K1/R1 持久分时交接 | `511192d5594d` | protected | 另需 `/dev/pmthor-context` | System 专属 Host/RMM/Guest/VMM/原生模块与资格收据，不等于默认 1170 |
