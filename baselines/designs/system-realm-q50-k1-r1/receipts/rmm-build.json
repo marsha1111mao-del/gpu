@@ -1,0 +1,44 @@
+{
+  "status": "PASS_RMM_ARM64_BUILD_NOT_DEPLOYED",
+  "source": "/home/mzh/gpu/opencca/tf-rmm",
+  "output": "/home/mzh/gpu/build/system-realm-persistent-20261127/rmm-build",
+  "estimated_peak_bytes": 1073741824,
+  "stages": [
+    {
+      "command": [
+        "cmake",
+        "-S",
+        "/home/mzh/gpu/opencca/tf-rmm",
+        "-B",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/rmm-build",
+        "-DRMM_CONFIG=rk3588_defcfg",
+        "-DLOG_LEVEL=50",
+        "-DRSI_LOG_LEVEL=0",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_C_FLAGS_DEBUG=-O2 -fno-omit-frame-pointer -g",
+        "-DENABLE_OPENCCA_PERF=1",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "returncode": 0,
+      "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/rmm-build-records/1795756214170385481/stage-0.log"
+    },
+    {
+      "command": [
+        "cmake",
+        "--build",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/rmm-build",
+        "-j8"
+      ],
+      "returncode": 0,
+      "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/rmm-build-records/1795756214170385481/stage-1.log"
+    }
+  ],
+  "elf": "/home/mzh/gpu/build/system-realm-persistent-20261127/rmm-build/Debug/rmm.elf",
+  "sha256": "222396edc90bd7bec0489265fba18cc6acb71d769c9d0b30a909d0d15cf05717",
+  "source_hashes": {
+    "runtime/core/opencca_gpu.c": "7a767f6a163d4dbdc12058227ec9e56ed31a1683025a7e28603a378b1b50ca05",
+    "runtime/include/opencca_gpu.h": "8ac4c407cc510187705142adf8336c93fdff27b5e6f18d1cfbf9c8cae8ef2518",
+    "runtime/rsi/opencca_gpu.c": "d9e0867517a3bb44d03d55372d93c3c7142b74805d3bc5a2c34068c4eb918656",
+    "plat/rk3588/src/rk3588_gpu.c": "8056baf592849dc457af744819c71f7af00d9cda7f5fa0a1dc6f35eb29531584"
+  }
+}

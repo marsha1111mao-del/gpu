@@ -1,0 +1,183 @@
+{
+  "status": "FINAL_OPT1_PLUS_OPT2_RETAINED_BY_USER",
+  "closed_by_user": true,
+  "discarded": "all optimization3 variants",
+  "default_baseline_unchanged": true,
+  "base_source_archive": {
+    "path": "build/baselines/gpu-1170-20261114/source.tar.gz",
+    "sha256": "bb82a0c621726120c73a4df7ba03dc4de87b9b52abd5a3ec889fefb8a9fee05f"
+  },
+  "source_differences": [
+    {
+      "component": "Linux-Guest-GPU",
+      "path": "include/uapi/linux/realm_gpu.h",
+      "before_sha256": "2a19b8de8c62b39ec5e8a1f8207f2737f12fa90e74b5b583de17b0ac00ece693",
+      "sha256": "5f47a1131f296e53c1061728f51560754b56b8dacd33bc33e903a615b9e231af",
+      "change": "modified"
+    },
+    {
+      "component": "Linux-Guest-GPU",
+      "path": "drivers/char/realm_gpu.c",
+      "before_sha256": "d3621a52f0ac27d270295c5c7ec98da04c7f49f94115266aff474190027017a4",
+      "sha256": "c29fe5c8c13ebe3060906b6aabec4f4970e5f91a101f1ada64ccaacb0aa34af9",
+      "change": "modified"
+    },
+    {
+      "component": "tf-rmm",
+      "path": "runtime/core/opencca_gpu_private.c",
+      "before_sha256": "caccdc5d7941a2005b4f4e316c9ec8628c408ce3515c4f5fcd0a014e2cc705fe",
+      "sha256": "2bd0ac82a626269bd880331892d116155951b6ae33c28c91a187777875a216e9",
+      "change": "modified"
+    },
+    {
+      "component": "tf-rmm",
+      "path": "runtime/include/opencca_gpu_private.h",
+      "before_sha256": "b04ebded63aed7d04b3ed5171d59c212dc312db2bad64d5862d742041ec813f3",
+      "sha256": "e4a4b55af7f4318e459ec97d6bab34b6ea109b5decf68fe0bd34019a6840cd2e",
+      "change": "modified"
+    },
+    {
+      "component": "tf-rmm",
+      "path": "runtime/rsi/opencca_gpu_private.c",
+      "before_sha256": "b4dd869a176fa77e7f34ce6b26d17e936fe2deb437b1d23cb5f83bac1201c82b",
+      "sha256": "d2997899515cc02066b0ad9abffc8558d45124ceaf42f46fa7173d4a02a64583",
+      "change": "modified"
+    },
+    {
+      "component": "tf-rmm",
+      "path": "runtime/tests/opencca_gpu_map_transaction_rsi_test.c",
+      "before_sha256": "429d11a649d34afbe5612be5826ea52615f9e3fde920fa9d590f453329f01fb7",
+      "sha256": "70a51dabd9825e5fb9b7ff2c3803baa937b3d1d6090cc7089a27ebc008ed9291",
+      "change": "modified"
+    },
+    {
+      "component": "tf-rmm",
+      "path": "runtime/tests/opencca_gpu_domain_rsi_test.h",
+      "before_sha256": "59b159350dd8e3f2a835303dca78591fe0575ad563c69055a38d324c41c64212",
+      "sha256": "927f5db63180cd8e777fd09b9a6222ff9a607063d2084fd630caf003adf1700c",
+      "change": "modified"
+    }
+  ],
+  "patches": {
+    "Linux-Guest-GPU": {
+      "path": "build/gpu-1170-struct-opt-20261203/final/patches/Linux-Guest-GPU.patch",
+      "sha256": "02024b9fff14ccf93e8f8379027c1c22b64498640bda7dfbbda36cb47e249e25"
+    },
+    "tf-rmm": {
+      "path": "build/gpu-1170-struct-opt-20261203/final/patches/tf-rmm.patch",
+      "sha256": "0167df7d62a5188bc3bb0e8af5b110246c73251efef62f3b3135a1eeb22be4e2"
+    }
+  },
+  "artifacts": {
+    "payload/client-Image": {
+      "sha256": "26ffa905eca567678d8dd7e12e258c58b07d353fe23e0fc29a082fd6105ca477",
+      "size_bytes": 39176704
+    },
+    "firmware/tf-rmm.elf": {
+      "sha256": "19b49497e132dd00554f48f0b6d6d4fcb23f3baaea6c8b5c1a9edd01f2f68309",
+      "size_bytes": 3871432
+    },
+    "firmware/idbloader.img": {
+      "sha256": "4158fcf64b92b0c39888efc9bae4e2f47add98ddfaf83a3675310ee3b6b47f87",
+      "size_bytes": 266240
+    },
+    "firmware/hashes.json": {
+      "sha256": "a370353a3e30a16a8d2d542b13be2efaabde62d479cfc79b8ee17a5f1449f235",
+      "size_bytes": 420
+    },
+    "firmware/bl31.elf": {
+      "sha256": "9ea06f7beda4254576d4c24cd20af145af6e5090fd9b9c09d36c68cd0b7941fd",
+      "size_bytes": 1279832
+    },
+    "firmware/u-boot": {
+      "sha256": "831e8337a43256cfce7e114bf24bb0fcf6a39f6ce3be569e9d212bb406eeb1e1",
+      "size_bytes": 8946952
+    },
+    "firmware/u-boot.itb": {
+      "sha256": "425d9794c2f4c367d0c4d267b4efab5bd37984c2d45a9dc66322785e8a7c4e22",
+      "size_bytes": 1812480
+    },
+    "configs/rmm-CMakeCache.txt": {
+      "sha256": "13953bbb1d30d06792ebcbe620e61a38b9b388a02688fd05b1ec102f544ba90f",
+      "size_bytes": 29874
+    },
+    "configs/u-boot.config": {
+      "sha256": "8a48e20026b278af99ad062e4296e6412b78e1ce92cf19a608d8b4c95348641e",
+      "size_bytes": 59600
+    },
+    "configs/client.config": {
+      "sha256": "7f1854c4530abcd39ee4b1ffa372446a7cccdfa1808daf1300eff9dc82295f9f",
+      "size_bytes": 301907
+    },
+    "configs/rmm-compile-commands.json": {
+      "sha256": "ebd86b0e89438c19081b3534b7eb06979399d8a9fee252f1f7a412a142695a73",
+      "size_bytes": 572362
+    }
+  },
+  "validation": {
+    "run_id": "gpu-struct-opt12-20261203-r1",
+    "returncode": 0,
+    "compute": "PASS",
+    "gate720": 1212,
+    "C03_hot_s": 11.698828949,
+    "C09_hot_s": 78.411753072,
+    "iterations": {
+      "C03": "5 warmup /20 per Client",
+      "C09": "5 warmup /1000 per Client"
+    },
+    "rounds": 1,
+    "output_validation": "PASS",
+    "full63_on_final_opt12": "NOT_RUN per user termination; Opt1 earlier63/63 is historical scoped evidence only",
+    "C01_G01_final_formal": "NOT_RUN per user termination",
+    "new_tests_during_closeout": "NONE"
+  },
+  "source_boundary": {
+    "production_changed_files": 5,
+    "test_fixture_changed_files": 2,
+    "guest_frontend": "panthor-client byte-identical frozen1170",
+    "unchanged": "Host,Proxy,EL3 and frozen assets; no optimization3 TASK_EVENT/READY_BATCH/SGI wake APIs",
+    "mapping": "single RSI; bounded GPA extents and contiguous HPA L3 spans; no hardware L2 block PTEs"
+  },
+  "opt3_absence_proof": [
+    {
+      "component": "Linux-Guest-GPU",
+      "path": "drivers/gpu/drm/panthor-client/panthor_client_drv.c",
+      "sha256": "e79531758ea21fd997c15fa111be61db10b4d77626cad5792061a66a433e6546"
+    },
+    {
+      "component": "Linux-Guest-GPU",
+      "path": "drivers/gpu/drm/panthor-proxy/panthor_proxy_drv.c",
+      "sha256": "122a81edf4fcb5678650c78296484c8957a356804bc256d13d1ad0b6a1967fa6"
+    },
+    {
+      "component": "Linux-Guest-GPU",
+      "path": "drivers/char/realm_xshm.c",
+      "sha256": "5ef55b95549e353c0fa88bb7f6b14b834076200c166d57effafbe6f449908387"
+    },
+    {
+      "component": "tf-rmm",
+      "path": "runtime/core/opencca_gpu_firmware.c",
+      "sha256": "c0a44892ee0fd607ccde4db2588ba63f33931ff4a8e7747725fe4dc7faac56b1"
+    },
+    {
+      "component": "tf-rmm",
+      "path": "runtime/core/opencca_gpu_irq.c",
+      "sha256": "4c6c71dfbbd3db8687933ffe19133d3ab2852727196f62d4589971e37b8b15b6"
+    },
+    {
+      "component": "tf-rmm",
+      "path": "runtime/core/exit.c",
+      "sha256": "7024b46e66a1d11b4f65bf8040899abd9ab6c21b56ac2d14357a3e299d07ea81"
+    },
+    {
+      "component": "tf-rmm",
+      "path": "runtime/rmi/run.c",
+      "sha256": "334b94cdd352ccab6201b3dced11ec844c1bddadc06e3b61d227eaa591105103"
+    },
+    {
+      "component": "trusted-firmware-a",
+      "path": "plat/rockchip/rk3588/opencca/rk3588_gpu_irq.c",
+      "sha256": "ebc50bb9e242fcd8d68ea18c6bd2d37be564510d0dea17369f9b266ca6d84388"
+    }
+  ]
+}

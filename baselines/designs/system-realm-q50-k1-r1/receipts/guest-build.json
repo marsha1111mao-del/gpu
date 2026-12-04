@@ -1,0 +1,68 @@
+{
+  "status": "PASS_GUEST_ARM64_BUILD_NOT_DEPLOYED",
+  "source_hashes": {
+    "drivers/gpu/drm/panthor/panthor_drv.c": "bce462b25d1ac90a7ee3bc838149fdf842248c25131070f71f4c71808fd9f3ce",
+    "drivers/gpu/drm/panthor/Makefile": "e64bbc80f558306ddeef3a5ea789bbf860fcc93068c093e8b566209fa41cc407",
+    "drivers/gpu/drm/panthor/panthor_devfreq.h": "fb8d3ef5c85d0148fe3b3e6832d9653d5f8e06bdb47248b2596b76ebd9bb4f5a",
+    "drivers/gpu/drm/panthor/panthor_mmu.h": "b94b70e00a8e4f76a70e66aa768b20566526b405b208d367d7e31213e0883217",
+    "drivers/gpu/drm/panthor/panthor_heap.h": "e6b302a431fc804f68a1b7a4e4c09a3bece0e5dde5a1e21ffdfdc6364ca84192",
+    "drivers/gpu/drm/panthor/panthor_sched.c": "341b40764625677dcd28fd13c614577cf236381b95e24f6f058db60c6a076cb7",
+    "drivers/gpu/drm/panthor/panthor_heap.c": "0cf0ddb86e84ba9433ab880c4caff7b5bb9a2f472decc8d58862cd83d96207a3",
+    "drivers/gpu/drm/panthor/panthor_fw.c": "4928d454bc777270168fbbeb8d07bb49b927a86c3f516e770bf834ec5d74fc31",
+    "drivers/gpu/drm/panthor/panthor_gpu.c": "17ad12c0cde3e3e622bac0e261e68ea0aab8a05f7a9e3330f85b5625d7de26fc",
+    "drivers/gpu/drm/panthor/panthor_mmu.c": "002c2d6a441ce057d7ed6ba0d41b70c48acf451761a779b86724cace0c33cfed",
+    "drivers/gpu/drm/panthor/panthor_devfreq.c": "03e829894995bf9351251f7075de86a150b210241e2ec82758ad244e03db17de",
+    "drivers/gpu/drm/panthor/panthor_device.h": "d46e9f6b0d7b374c1693040230ea6a7bc9e3764cf2410124a8a08688a759014d",
+    "drivers/gpu/drm/panthor/panthor_regs.h": "5bc3c4ef7c54064afe1f08222e739de143ac383ae7f545e7ea1154f0c9ecd54d",
+    "drivers/gpu/drm/panthor/panthor_gem.h": "d8c236a7eb377fb6ed518cecae7a2c25a9ffee9fbf576189ba0ba14ab5937d68",
+    "drivers/gpu/drm/panthor/panthor_gem.c": "4b59459dd5ef49cab62d1654ba2a4cccf3c00629299921ffa4567373b2c5ae27",
+    "drivers/gpu/drm/panthor/panthor_native.h": "b0c4c521b13bbd5db5401d3ee33efc7c41caf7d91ebf29c9bb417598ad33bec4",
+    "drivers/gpu/drm/panthor/panthor_fw.h": "9cb26b81bc2cd418a5816eb2592d78a44e2c48a08709d867212a2eef1e78e525",
+    "drivers/gpu/drm/panthor/panthor_device.c": "e80dc3f95047d925e8de8e7cae76c22e15da97b2b94ff349293881a659d7245b",
+    "drivers/gpu/drm/panthor/panthor_sched.h": "cd18f572e31ac5aa70ee7c91306b15f049e61d31f7f7ebfe8f285ebb1b2a76ab",
+    "drivers/gpu/drm/panthor/panthor_gpu.h": "6b221284e223d1b7ecf63a2e7fb87380954b4d5cd5046525c7ff13a316911c7c",
+    "drivers/gpu/drm/panthor/panthor_native.c": "2294d9c1b5df079477347e3f99a01b9d091ba972addcf32c7d035f18c9b75d29",
+    "arch/arm64/mm/dma-mapping.c": "4b2c68b30b9f21cb67b00d511dab68a02dc2909500753165b4a856bf38136e0c"
+  },
+  "stages": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "/home/mzh/gpu/Linux-Guest-GPU",
+        "O=/home/mzh/gpu/build/system-realm-persistent-20261127/guest-build",
+        "ARCH=arm64",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "LOCALVERSION=-systemrealm-native-r1",
+        "CONFIG_EXTRA_FIRMWARE_DIR=/home/mzh/gpu/build/gpu-timeslice-20261114/direct-guest-r1/firmware",
+        "olddefconfig"
+      ],
+      "returncode": 0,
+      "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/guest-build-records/1795763448067964419/stage-0.log"
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "/home/mzh/gpu/Linux-Guest-GPU",
+        "O=/home/mzh/gpu/build/system-realm-persistent-20261127/guest-build",
+        "ARCH=arm64",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "LOCALVERSION=-systemrealm-native-r1",
+        "CONFIG_EXTRA_FIRMWARE_DIR=/home/mzh/gpu/build/gpu-timeslice-20261114/direct-guest-r1/firmware",
+        "-j8",
+        "Image",
+        "modules"
+      ],
+      "returncode": 0,
+      "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/guest-build-records/1795763448067964419/stage-1.log"
+    }
+  ],
+  "estimated_peak_bytes": 6442450944,
+  "release": "6.12.0-systemrealm-native-r1",
+  "outputs": {
+    "/home/mzh/gpu/build/system-realm-persistent-20261127/guest-build/arch/arm64/boot/Image": "17ed9d1c2f31d240ab46a585f9eae020f75ffad3c45a12b93c1a0f5bb4333b2c",
+    "/home/mzh/gpu/build/system-realm-persistent-20261127/guest-build/drivers/gpu/drm/panthor/panthor.ko": "aaac16a805636ff5e2c25cf83b47e4212a6e0eb6498abe5294c2be3e100bbc49",
+    "/home/mzh/gpu/build/system-realm-persistent-20261127/guest-build/.config": "c6edc774031f94c2be2833308d7e4861e0e66ae8d7b47d0e33c03fb78ba54a45"
+  }
+}

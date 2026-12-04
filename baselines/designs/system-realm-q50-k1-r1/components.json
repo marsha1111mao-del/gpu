@@ -1,0 +1,22 @@
+{
+  "stack_id": "system-realm",
+  "parent_branch": "design/system-realm-q50-k1-r1",
+  "annotated_tag": "design/system-realm-q50-k1-r1",
+  "components": {
+    "host": "6a7f071601b8ec367302ccda84496610614da23a",
+    "guest": "d0c1684e3a6b354c4c6d35f85434fcbfb9c64374",
+    "rmm": "014aebd1b12c865894208b046b79698103dc3eee",
+    "vmm": "ce472556c7b70af3ea6f8d7e7ddcdcf8d419e36f",
+    "opencca": "8350ef0c63b0f2867e6e26656921e4ba8d6526a3",
+    "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+  },
+  "changed_components": [
+    "host",
+    "guest",
+    "rmm",
+    "opencca",
+    "vmm",
+    "deps"
+  ],
+  "provenance": "回执匹配源码和 Cargo 转换；未端到端复验"
+}

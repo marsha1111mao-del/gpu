@@ -1,0 +1,2890 @@
+{
+  "schema_version": 1,
+  "generated_from": "Retained exact manifests and verified source bytes; no hardware changes",
+  "default_stack": "1170",
+  "stacks": {
+    "1170": {
+      "host": {
+        "release": "6.12.0-opencca-pmthor-opp3",
+        "image": {
+          "path": "build/gpu-1170-normal-kvm-20261202/backup/frozen-1170-host-vmlinuz-6.12.0-opencca-pmthor-opp3",
+          "sha256": "f79105ad2809859801a39a1dd3f9db9768c41e6b8e8f4d129e78e60f8d90fbb1",
+          "size_bytes": 43653632
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Fri Oct 30 11:28:38 CST 2026",
+        "board_image_reader": "debugfs-readonly",
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_kernel_partition": "/dev/mmcblk1p3"
+      },
+      "kvm_arm_mode": "protected",
+      "rme_capability": 1,
+      "gpu_driver": "pmthor",
+      "required_devices": [
+        "/dev/kvm",
+        "/dev/pmthor"
+      ],
+      "firmware": {
+        "tf-rmm.elf": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/tf-rmm.elf",
+          "sha256": "41d15522cfda81c404f3504e267d03d7410ab6bfff9e55370a92f7de1440edfa",
+          "size_bytes": 3873008,
+          "board_verification": "RMM ELF is inside the hash-verified SD2 u-boot FIT"
+        },
+        "idbloader.img": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/idbloader.img",
+          "sha256": "aa5327d4c3f9e7cc3073c7cc2b49e056442c62f70c16de7add51c53e7051dff2",
+          "size_bytes": 266240,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768
+        },
+        "u-boot.itb": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/u-boot.itb",
+          "sha256": "239b9cb5d067fbdba84b4c0bed867a6e48ce5f1c10161653fd86fd3b6fc03f47",
+          "size_bytes": 1812480,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608
+        }
+      },
+      "allow_rk_reboot": false,
+      "bundles": {
+        "frozen-graphics": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/graphics-runtime",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/graphics-runtime/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/graphics-runtime/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "runner.py": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/graphics-runtime/runner.py",
+              "sha256": "a0ad3085b320655bf8a2a805acc85344b0139ae9be534860fb5713835443d9fc",
+              "size_bytes": 65885
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/graphics-runtime/initrd.cpio",
+              "sha256": "82342786a7ef8ae0721499f13558fd63f1864bc742078fd4bdcdf4d0702ca1e2",
+              "size_bytes": 4157440
+            }
+          },
+          "entrypoint": {
+            "path": "scripts/run/run-realm-xshm.py",
+            "sha256": "6051ba880c67a7f3d0590d8147242d0ab6c257ac7a4bc29dc86a07b4a7c12829",
+            "size_bytes": 19971
+          }
+        },
+        "frozen-compute": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "runner.py": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime/runner.py",
+              "sha256": "a0ad3085b320655bf8a2a805acc85344b0139ae9be534860fb5713835443d9fc",
+              "size_bytes": 65885
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime/initrd.cpio",
+              "sha256": "5da123e2e9b3294f744c693cba2b05d968a1d575c5bef70f9dd0454a4eb941ff",
+              "size_bytes": 4231168
+            }
+          },
+          "entrypoint": {
+            "path": "scripts/run/run-realm-xshm.py",
+            "sha256": "6051ba880c67a7f3d0590d8147242d0ab6c257ac7a4bc29dc86a07b4a7c12829",
+            "size_bytes": 19971
+          }
+        },
+        "worker3": {
+          "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/initrd.cpio",
+              "sha256": "51104f587816fa5fd4a149204b9aaf9c5138fc72dde673ab893d92dd558ed3e3",
+              "size_bytes": 5787648
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/runner.py",
+              "sha256": "2b98c1d0883a49bf132dae13aef959f25e90e32719dc49cfcc3241f09f6f0b6a",
+              "size_bytes": 95826
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-shared-completion-graphics-v3.py",
+            "sha256": "c21d93f695b16dd03f89577547050243f919ce8d4f3d2a49c42bb0eff9770678",
+            "size_bytes": 3191
+          }
+        },
+        "G01": {
+          "path": "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared/initrd.cpio",
+              "sha256": "2e01f046101862e6d21f742cd2d43f04ab9040e7b6b825eb8c0a6b220f176738",
+              "size_bytes": 5783552
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared/runner.py",
+              "sha256": "3c365c4cec0867b01d479b54a3863519e57fcc48be590348d911f158b7f7b321",
+              "size_bytes": 80307
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-shared-graphics-accounting.py",
+            "sha256": "e736ab42a68101a6fcef8be1265522d2c7bf2bbe740788d0362f12aa8f12316c",
+            "size_bytes": 2373
+          }
+        },
+        "C01": {
+          "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C01/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C01/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C01/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C01/shared/initrd.cpio",
+              "sha256": "ac9e70dd34a51aa3b2c39c62e7fbce0302fa668dc38dada56af22b55dc696952",
+              "size_bytes": 13811712
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C01/shared/runner.py",
+              "sha256": "5356cbef4ea939c807ee473d2f0387b6b0e28191270571a72d391f38dd2881f7",
+              "size_bytes": 78732
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-shared-model-perf-v2.py",
+            "sha256": "167ff769edc8bf2b3e1f26a9a49443d97926135bf046450db3068a6a15da3cab",
+            "size_bytes": 2507
+          }
+        },
+        "C02": {
+          "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C02/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C02/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C02/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C02/shared/initrd.cpio",
+              "sha256": "47b52ec07c40a2cd676abd2d307825827e7e046f051111b95f105c3aef0dd9b8",
+              "size_bytes": 18759680
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C02/shared/runner.py",
+              "sha256": "e5b843aa80f3545662ff635850f1da98a354c2955987c578b03c5f6e75dee965",
+              "size_bytes": 78730
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-shared-model-perf-v2.py",
+            "sha256": "167ff769edc8bf2b3e1f26a9a49443d97926135bf046450db3068a6a15da3cab",
+            "size_bytes": 2507
+          }
+        },
+        "C03": {
+          "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/initrd.cpio",
+              "sha256": "d243ac95c857ee9a559142b615732a6162e17db6617edc46403bfe5416127789",
+              "size_bytes": 13811712
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/runner.py",
+              "sha256": "ff00ddbf0fc23837f7eef5d06dc366525a56160cc8966bf7ee8251c54e44898b",
+              "size_bytes": 78725
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-shared-model-perf-v2.py",
+            "sha256": "167ff769edc8bf2b3e1f26a9a49443d97926135bf046450db3068a6a15da3cab",
+            "size_bytes": 2507
+          }
+        },
+        "C04": {
+          "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C04/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C04/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C04/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C04/shared/initrd.cpio",
+              "sha256": "8a925656b3c93d941f2a4089fcca008df229e477cb72b67f0ad17e77aa61a9db",
+              "size_bytes": 13811712
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C04/shared/runner.py",
+              "sha256": "edf944ae51c8fed8d89ed3d4a456fa9eb847b8e40f2732b68c87fce1b976d2dd",
+              "size_bytes": 78725
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-shared-model-perf-v2.py",
+            "sha256": "167ff769edc8bf2b3e1f26a9a49443d97926135bf046450db3068a6a15da3cab",
+            "size_bytes": 2507
+          }
+        },
+        "C09": {
+          "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared/initrd.cpio",
+              "sha256": "8f3a8f252eb90b82e9e13610b34c4bc4c438946f4f2f933b6c9ae35c24608756",
+              "size_bytes": 14897152
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared/runner.py",
+              "sha256": "b91db2afe53265287b9dbfc22a16e41d01435b2596c13bee019090705b8a18c9",
+              "size_bytes": 78719
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-shared-model-perf-v2.py",
+            "sha256": "167ff769edc8bf2b3e1f26a9a49443d97926135bf046450db3068a6a15da3cab",
+            "size_bytes": 2507
+          }
+        },
+        "M01": {
+          "path": "build/gpu-dual-expanded-20261127/shared-mixed-v3/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-mixed-v3/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-mixed-v3/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-mixed-v3/shared/initrd.cpio",
+              "sha256": "fe15c1761affabd1d152779b1647b28a83e71e6405bef1fd952595a2842dd8f6",
+              "size_bytes": 14540800
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-mixed-v3/shared/runner.py",
+              "sha256": "764870b22c5ce41689260ad4da7eb869cdf2ffa95b4c7951171e5990bf847c41",
+              "size_bytes": 110916
+            },
+            "scenario_entry": {
+              "path": "build/gpu-dual-expanded-20261127/run-shared-mixed-v3.py",
+              "sha256": "a9766e532269585fe462d0a2248c2d001cfc8d9116b2524a7b97bf23d7d1db83",
+              "size_bytes": 4261
+            },
+            "two_block_controller": {
+              "path": "build/gpu-dual-expanded-20261127/run-m01-fullcount-study-v3-2blocks.py",
+              "sha256": "718f732c6e252453cd64110c42d32175fc2a3db92086969b3c2b1be77d13cf5a",
+              "size_bytes": 10887
+            },
+            "five_block_original": {
+              "path": "build/gpu-dual-expanded-20261127/run-m01-fullcount-study-v3.py",
+              "sha256": "f168a735c2a1363a33e686513bd25891336a5e292807442c2680baffea767855",
+              "size_bytes": 10883
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-m01-full-role-group-v1.py",
+            "sha256": "7445c8c8462aa5f27f50c5d72cfafcc0811ebbf40ebd022d59bbc72b01bb3621",
+            "size_bytes": 3107
+          }
+        },
+        "C03-diagnostic": {
+          "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/initrd.cpio",
+              "sha256": "d243ac95c857ee9a559142b615732a6162e17db6617edc46403bfe5416127789",
+              "size_bytes": 13811712
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/runner.py",
+              "sha256": "ff00ddbf0fc23837f7eef5d06dc366525a56160cc8966bf7ee8251c54e44898b",
+              "size_bytes": 78725
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-shared-c03-diagnostic-20261203.py",
+            "sha256": "8301fe42cde58b88fccc5600df5442af38016726a19a66d60f6b18fa6f5ff79c",
+            "size_bytes": 2521
+          },
+          "rpc_stats": true
+        },
+        "terrain-diagnostic": {
+          "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/initrd.cpio",
+              "sha256": "51104f587816fa5fd4a149204b9aaf9c5138fc72dde673ab893d92dd558ed3e3",
+              "size_bytes": 5787648
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/runner.py",
+              "sha256": "2b98c1d0883a49bf132dae13aef959f25e90e32719dc49cfcc3241f09f6f0b6a",
+              "size_bytes": 95826
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/completion-terrain-only-body-20261203.py",
+            "sha256": "0bd15ef17d092fe2ba5b65858a9fae7ed866f8dbb080ece361097b3ad863539e",
+            "size_bytes": 3100
+          }
+        },
+        "D01": {
+          "path": "build/gpu-dual-expanded-20261127/shared-detection-v3/D01/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-detection-v3/D01/shared/client-Image",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-detection-v3/D01/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-detection-v3/D01/shared/initrd.cpio",
+              "sha256": "1e63610097ea845ea67ec17affaa89d337595ef492fdbf48b17a74760f4cfb57",
+              "size_bytes": 35397632
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-detection-v3/D01/shared/runner.py",
+              "sha256": "fcb03709355e6912b3eefc24be82cdbbe3a5e82e35e15253fbc18f0079dd061c",
+              "size_bytes": 91983
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-shared-detection-v3.py",
+            "sha256": "596108ecf99960481a4bf08984b53e3efee637b6ba6be7f3ab58d1c41139ff12",
+            "size_bytes": 2500
+          }
+        }
+      },
+      "description": "唯一默认机密共享基线"
+    },
+    "1200": {
+      "host": {
+        "release": "6.12.0-opencca-pmthor-opp3",
+        "image": {
+          "path": "build/gpu-1170-normal-kvm-20261202/backup/frozen-1170-host-vmlinuz-6.12.0-opencca-pmthor-opp3",
+          "sha256": "f79105ad2809859801a39a1dd3f9db9768c41e6b8e8f4d129e78e60f8d90fbb1",
+          "size_bytes": 43653632
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Fri Oct 30 11:28:38 CST 2026",
+        "board_image_reader": "debugfs-readonly",
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_kernel_partition": "/dev/mmcblk1p3"
+      },
+      "kvm_arm_mode": "protected",
+      "rme_capability": 1,
+      "gpu_driver": "pmthor",
+      "required_devices": [
+        "/dev/kvm",
+        "/dev/pmthor"
+      ],
+      "firmware": {
+        "tf-rmm.elf": {
+          "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+          "sha256": "0d526721e571f4527cffe95f68b9586952b54a806191c734fc4b6d6cd286926a",
+          "size_bytes": 3858224,
+          "archive_member": "firmware/tf-rmm.elf",
+          "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c"
+        },
+        "idbloader.img": {
+          "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+          "sha256": "aa5327d4c3f9e7cc3073c7cc2b49e056442c62f70c16de7add51c53e7051dff2",
+          "size_bytes": 266240,
+          "archive_member": "firmware/idbloader.img",
+          "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c",
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768
+        },
+        "u-boot.itb": {
+          "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+          "sha256": "98d7b60215a10c77a66a7016c4b7e9c2c4c3c1d638b3213801ab8adf06e8547f",
+          "size_bytes": 1812320,
+          "archive_member": "firmware/u-boot.itb",
+          "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c",
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608
+        }
+      },
+      "allow_rk_reboot": true,
+      "bundles": {
+        "graphics-runtime": {
+          "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+          "materialization_required": true,
+          "artifacts": {
+            "client-Image": {
+              "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704,
+              "archive_member": "graphics-runtime/client-Image",
+              "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c"
+            },
+            "proxy-Image": {
+              "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+              "sha256": "4659c442071e3f47cb2552cf4d7eb4359154c3fdbd92b5b1adbf80216b97342e",
+              "size_bytes": 39375360,
+              "archive_member": "graphics-runtime/proxy-Image",
+              "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c"
+            },
+            "initrd.cpio": {
+              "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+              "sha256": "82342786a7ef8ae0721499f13558fd63f1864bc742078fd4bdcdf4d0702ca1e2",
+              "size_bytes": 4157440,
+              "archive_member": "graphics-runtime/initrd.cpio",
+              "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c"
+            },
+            "runner.py": {
+              "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+              "sha256": "e37ac7615070e2bcfc247a683d5aee69eb3b7e3813a1c74bc6e96ea31cb8dc6b",
+              "size_bytes": 65969,
+              "archive_member": "graphics-runtime/runner.py",
+              "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c"
+            }
+          },
+          "entrypoint": {
+            "path": "scripts/run/run-realm-xshm.py",
+            "sha256": "6051ba880c67a7f3d0590d8147242d0ab6c257ac7a4bc29dc86a07b4a7c12829",
+            "size_bytes": 19971
+          }
+        },
+        "compute-runtime": {
+          "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+          "materialization_required": true,
+          "artifacts": {
+            "client-Image": {
+              "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+              "sha256": "c6e6560b9f4340c2514b5b3404bad9e3bcc9eb640f427430b2f6bf23748614d0",
+              "size_bytes": 39176704,
+              "archive_member": "compute-runtime/client-Image",
+              "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c"
+            },
+            "proxy-Image": {
+              "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+              "sha256": "4659c442071e3f47cb2552cf4d7eb4359154c3fdbd92b5b1adbf80216b97342e",
+              "size_bytes": 39375360,
+              "archive_member": "compute-runtime/proxy-Image",
+              "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c"
+            },
+            "initrd.cpio": {
+              "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+              "sha256": "5da123e2e9b3294f744c693cba2b05d968a1d575c5bef70f9dd0454a4eb941ff",
+              "size_bytes": 4231168,
+              "archive_member": "compute-runtime/initrd.cpio",
+              "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c"
+            },
+            "runner.py": {
+              "path": "build/baselines/gpu-1200-20261122/runtime.tar.gz",
+              "sha256": "e37ac7615070e2bcfc247a683d5aee69eb3b7e3813a1c74bc6e96ea31cb8dc6b",
+              "size_bytes": 65969,
+              "archive_member": "compute-runtime/runner.py",
+              "archive_sha256": "2663eda10a10ceadaa8fe5cfeb23e2db6dc8a6ec43f3ad42b1143662838d165c"
+            }
+          },
+          "entrypoint": {
+            "path": "scripts/run/run-realm-xshm.py",
+            "sha256": "6051ba880c67a7f3d0590d8147242d0ab6c257ac7a4bc29dc86a07b4a7c12829",
+            "size_bytes": 19971
+          }
+        }
+      },
+      "description": "独立历史性能实验，不替换1170"
+    },
+    "system-realm": {
+      "host": {
+        "release": "6.12.0-opencca-pmthor-opp3",
+        "image": {
+          "path": "build/system-realm-persistent-20261127/host-build/arch/arm64/boot/Image",
+          "sha256": "511192d5594de29b25b9502162b63a7c2369523242e3cdbb74a4a11377d819f0",
+          "size_bytes": 43655680
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT Fri Nov 27 13:05:38 CST 2026",
+        "board_image_reader": "debugfs-readonly",
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_kernel_partition": "/dev/mmcblk1p3"
+      },
+      "kvm_arm_mode": "protected",
+      "rme_capability": 1,
+      "gpu_driver": "pmthor",
+      "required_devices": [
+        "/dev/kvm",
+        "/dev/pmthor",
+        "/dev/pmthor-context"
+      ],
+      "firmware": {
+        "tf-rmm.elf": {
+          "path": "build/system-realm-persistent-20261127/firmware-package/firmware/tf-rmm.elf",
+          "sha256": "222396edc90bd7bec0489265fba18cc6acb71d769c9d0b30a909d0d15cf05717",
+          "size_bytes": 3925008,
+          "board_verification": "RMM ELF is inside the hash-verified SD2 u-boot FIT"
+        },
+        "idbloader.img": {
+          "path": "build/system-realm-persistent-20261127/firmware-package/firmware/idbloader.img",
+          "sha256": "9ebd6d160311fbc7f429174655c271492cdb6f62af9dc4661bfa92815edfa216",
+          "size_bytes": 266240,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768
+        },
+        "u-boot.itb": {
+          "path": "build/system-realm-persistent-20261127/firmware-package/firmware/u-boot.itb",
+          "sha256": "07f6b2147a2323750746c2420a8df79a9ffb53023cab76f838f3ee364971280b",
+          "size_bytes": 1829888,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608
+        }
+      },
+      "allow_rk_reboot": true,
+      "bundles": {
+        "persistent-default": {
+          "path": "build/system-realm-persistent-20261127/payload-final-default",
+          "artifacts": {
+            "Image": {
+              "path": "build/system-realm-persistent-20261127/guest-build/arch/arm64/boot/Image",
+              "sha256": "17ed9d1c2f31d240ab46a585f9eae020f75ffad3c45a12b93c1a0f5bb4333b2c",
+              "size_bytes": 38908416
+            },
+            "initrd": {
+              "path": "build/system-realm-persistent-20261127/payload-final-default/native.cpio",
+              "sha256": "f036cfadc076f6670e892b6c1811af7e774503160cb9117e3b0b00b77522f0a3",
+              "size_bytes": 18935808
+            },
+            "firecracker": {
+              "path": "build/system-realm-persistent-20261127/vmm-target/aarch64-unknown-linux-gnu/release/firecracker",
+              "sha256": "d98acb779ddc5b15f66ccebf97a49cbd251ab88198fddd2d7591148ca9da2ae3",
+              "size_bytes": 4254568
+            }
+          },
+          "entrypoint": {
+            "path": "scripts/run/run-gpu-system-native.py",
+            "sha256": "b280137cbb568b767f1789cd62e6253b63435088d2c1ac431d92424fac426aa8",
+            "size_bytes": 14049
+          }
+        },
+        "C01": {
+          "path": "build/gpu-dual-expanded-20261127/system-dual-v1/C01/formal",
+          "artifacts": {
+            "Image": {
+              "path": "build/system-realm-persistent-20261127/guest-build/arch/arm64/boot/Image",
+              "sha256": "17ed9d1c2f31d240ab46a585f9eae020f75ffad3c45a12b93c1a0f5bb4333b2c",
+              "size_bytes": 38908416
+            },
+            "initrd": {
+              "path": "build/gpu-dual-expanded-20261127/system-dual-v1/C01/formal/native.cpio",
+              "sha256": "afab21a157ccd9b7413a993b3dc5a64b3f3e4378d36b6e2fc110f5202b0b9fa2",
+              "size_bytes": 18944000
+            },
+            "firecracker": {
+              "path": "build/system-realm-persistent-20261127/vmm-target/aarch64-unknown-linux-gnu/release/firecracker",
+              "sha256": "d98acb779ddc5b15f66ccebf97a49cbd251ab88198fddd2d7591148ca9da2ae3",
+              "size_bytes": 4254568
+            },
+            "manifest": {
+              "path": "build/gpu-dual-expanded-20261127/system-dual-v1/C01/formal/manifest.json",
+              "sha256": "c1072b45fc5576f23ab496a24afa13510878ada1fb26fc41e05edb8fdd048ce3",
+              "size_bytes": 6377
+            }
+          },
+          "warmup": 5,
+          "iterations": 200,
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-system-dual.py",
+            "sha256": "d9321eba883c5a17ee41b58ac9edce0efc4067aca26c038e973494042d991cae",
+            "size_bytes": 14340
+          }
+        },
+        "C03": {
+          "path": "build/gpu-dual-expanded-20261127/system-dual-v1/C03/formal",
+          "artifacts": {
+            "Image": {
+              "path": "build/system-realm-persistent-20261127/guest-build/arch/arm64/boot/Image",
+              "sha256": "17ed9d1c2f31d240ab46a585f9eae020f75ffad3c45a12b93c1a0f5bb4333b2c",
+              "size_bytes": 38908416
+            },
+            "initrd": {
+              "path": "build/gpu-dual-expanded-20261127/system-dual-v1/C03/formal/native.cpio",
+              "sha256": "dae10acef624039b4ddc3e75d86994c1ddd4bf7d6f73add7efadc28c9968ee98",
+              "size_bytes": 18944000
+            },
+            "firecracker": {
+              "path": "build/system-realm-persistent-20261127/vmm-target/aarch64-unknown-linux-gnu/release/firecracker",
+              "sha256": "d98acb779ddc5b15f66ccebf97a49cbd251ab88198fddd2d7591148ca9da2ae3",
+              "size_bytes": 4254568
+            },
+            "manifest": {
+              "path": "build/gpu-dual-expanded-20261127/system-dual-v1/C03/formal/manifest.json",
+              "sha256": "b0431fc46ed7f7197795bfc6f00992e6f549ef981fd8ddc99ae3a1a5423dac88",
+              "size_bytes": 6372
+            }
+          },
+          "warmup": 5,
+          "iterations": 20,
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-system-dual.py",
+            "sha256": "d9321eba883c5a17ee41b58ac9edce0efc4067aca26c038e973494042d991cae",
+            "size_bytes": 14340
+          }
+        },
+        "M01": {
+          "path": "build/gpu-dual-expanded-20261127/system-mixed-v1",
+          "artifacts": {
+            "Image": {
+              "path": "build/system-realm-persistent-20261127/guest-build/arch/arm64/boot/Image",
+              "sha256": "17ed9d1c2f31d240ab46a585f9eae020f75ffad3c45a12b93c1a0f5bb4333b2c",
+              "size_bytes": 38908416
+            },
+            "initrd": {
+              "path": "build/system-realm-persistent-20261127/payload-final-default/native.cpio",
+              "sha256": "f036cfadc076f6670e892b6c1811af7e774503160cb9117e3b0b00b77522f0a3",
+              "size_bytes": 18935808
+            },
+            "firecracker": {
+              "path": "build/system-realm-persistent-20261127/vmm-target/aarch64-unknown-linux-gnu/release/firecracker",
+              "sha256": "d98acb779ddc5b15f66ccebf97a49cbd251ab88198fddd2d7591148ca9da2ae3",
+              "size_bytes": 4254568
+            },
+            "M01-h0-mixed-formal-manifest": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/M01-h0-mixed-formal/manifest.json",
+              "sha256": "2fd34ce21fd6ae54c5fa664c566e827d748b38d41c66fc0689f4195b6f057ed7",
+              "size_bytes": 8079
+            },
+            "M01-h0-mixed-formal-initrd": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/native.cpio",
+              "sha256": "ed755a118e1ee55bc58b37a2e774f3d8d730e9624a54e7be729bc0c767ff0020",
+              "size_bytes": 19668992
+            },
+            "M01-h0-heavy_only-formal-manifest": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/M01-h0-heavy_only-formal/manifest.json",
+              "sha256": "b55cb2307b13a46a7264ddafd2556fe98120c3bb67bf6e0bbce0e6e0173669a6",
+              "size_bytes": 8084
+            },
+            "M01-h0-heavy_only-formal-initrd": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/native.cpio",
+              "sha256": "ed755a118e1ee55bc58b37a2e774f3d8d730e9624a54e7be729bc0c767ff0020",
+              "size_bytes": 19668992
+            },
+            "M01-h0-light_only-formal-manifest": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/M01-h0-light_only-formal/manifest.json",
+              "sha256": "393634d3fcff6da8246368dc8d6f3087bbe65f1fc81e91df828f9f3b0cc0f6f5",
+              "size_bytes": 8081
+            },
+            "M01-h0-light_only-formal-initrd": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/native.cpio",
+              "sha256": "ed755a118e1ee55bc58b37a2e774f3d8d730e9624a54e7be729bc0c767ff0020",
+              "size_bytes": 19668992
+            },
+            "M01-h1-mixed-formal-manifest": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/M01-h1-mixed-formal/manifest.json",
+              "sha256": "194eada0390cf831dc767d6448f7e70e45111611d284083ffbed365c608d93ee",
+              "size_bytes": 8079
+            },
+            "M01-h1-mixed-formal-initrd": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/native.cpio",
+              "sha256": "ed755a118e1ee55bc58b37a2e774f3d8d730e9624a54e7be729bc0c767ff0020",
+              "size_bytes": 19668992
+            },
+            "M01-h1-heavy_only-formal-manifest": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/M01-h1-heavy_only-formal/manifest.json",
+              "sha256": "2bbf8a4f44c52150593b014dd2bb7d0c61e4b7fe6a8a2d350ebb4fc1fcd648c3",
+              "size_bytes": 8084
+            },
+            "M01-h1-heavy_only-formal-initrd": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/native.cpio",
+              "sha256": "ed755a118e1ee55bc58b37a2e774f3d8d730e9624a54e7be729bc0c767ff0020",
+              "size_bytes": 19668992
+            },
+            "M01-h1-light_only-formal-manifest": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/M01-h1-light_only-formal/manifest.json",
+              "sha256": "de3cfe52ffff59243a8eefd7f546720f1d4af07d9b6564b7f4a1682308908019",
+              "size_bytes": 8081
+            },
+            "M01-h1-light_only-formal-initrd": {
+              "path": "build/gpu-dual-expanded-20261127/system-mixed-v1/native.cpio",
+              "sha256": "ed755a118e1ee55bc58b37a2e774f3d8d730e9624a54e7be729bc0c767ff0020",
+              "size_bytes": 19668992
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/system-m01-full-role-cohort-v2.py",
+            "sha256": "03e966a495c233b6e865df2b970588e47c1301a76acc03764c54926b148ea323",
+            "size_bytes": 5564
+          },
+          "note": "Explicit role/scenario manifests; requires matching System Host/RMM, not default1170"
+        }
+      },
+      "description": "持久上下文分时交接，Q50/K1/R1 默认"
+    },
+    "virtio-gpu": {
+      "host": {
+        "release": "6.12.0-opencca-pmthor-opp3",
+        "image": {
+          "path": "build/gpu-1170-normal-kvm-20261202/backup/frozen-1170-host-vmlinuz-6.12.0-opencca-pmthor-opp3",
+          "sha256": "f79105ad2809859801a39a1dd3f9db9768c41e6b8e8f4d129e78e60f8d90fbb1",
+          "size_bytes": 43653632
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Fri Oct 30 11:28:38 CST 2026",
+        "board_image_reader": "debugfs-readonly",
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_kernel_partition": "/dev/mmcblk1p3"
+      },
+      "kvm_arm_mode": "nvhe",
+      "rme_capability": 1,
+      "gpu_driver": "pmthor",
+      "required_devices": [
+        "/dev/kvm",
+        "/dev/pmthor"
+      ],
+      "firmware": {
+        "tf-rmm.elf": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/tf-rmm.elf",
+          "sha256": "41d15522cfda81c404f3504e267d03d7410ab6bfff9e55370a92f7de1440edfa",
+          "size_bytes": 3873008,
+          "board_verification": "RMM ELF is inside the hash-verified SD2 u-boot FIT"
+        },
+        "idbloader.img": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/idbloader.img",
+          "sha256": "aa5327d4c3f9e7cc3073c7cc2b49e056442c62f70c16de7add51c53e7051dff2",
+          "size_bytes": 266240,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768
+        },
+        "u-boot.itb": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/u-boot.itb",
+          "sha256": "239b9cb5d067fbdba84b4c0bed867a6e48ce5f1c10161653fd86fd3b6fc03f47",
+          "size_bytes": 1812480,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608
+        }
+      },
+      "allow_rk_reboot": true,
+      "bundles": {
+        "worker3": {
+          "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+              "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+              "size_bytes": 39111168
+            },
+            "assets.ext4": {
+              "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/assets.ext4",
+              "sha256": "a7b3982dcc8522cf279c0c5ee2ebb6e1fdcfaf25a4580cf09a4e184ec3d841ec",
+              "size_bytes": 12582912
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-virgl-completion-graphics-v3.py",
+            "sha256": "bb1f532aa193eae7178d99c78383bc3d07b63963cb88e35d298107575807d6af",
+            "size_bytes": 5083
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/virgl-completion-qualification-nvhe-v4.py",
+            "sha256": "4d0de489a11d85cf298f979e3f472f9e2c49a5427a0851091ab40316de9ccb9d",
+            "size_bytes": 6512
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true
+        },
+        "G01": {
+          "path": "build/gpu-dual-expanded-20261127/virgl-graphics-accounting-v1",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+              "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+              "size_bytes": 39111168
+            },
+            "assets.ext4": {
+              "path": "build/gpu-dual-expanded-20261127/virgl-graphics-accounting-v1/assets.ext4",
+              "sha256": "80ee183a964ce6fa5a5c7a658ed204a5993324b3fcc57830c04e8b18b19139c6",
+              "size_bytes": 12582912
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-virgl-graphics-accounting.py",
+            "sha256": "d889a453ba541ce88915655a3d1e83c457d8facd704b1c7f11f83ae2243c339c",
+            "size_bytes": 4121
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/virgl-graphics-accounting-nvhe.py",
+            "sha256": "0b08643dd4932ed0a856d66842197b899dcdead35326e86a0c604d27fc431982",
+            "size_bytes": 6510
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true
+        },
+        "C01": {
+          "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C01",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+              "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+              "size_bytes": 39111168
+            },
+            "assets.ext4": {
+              "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C01/assets.ext4",
+              "sha256": "0c8b6d25329c0a9a2d63b89936c71a182feca52e20bd193fac54d46addc69d23",
+              "size_bytes": 20971520
+            }
+          },
+          "host_override": {
+            "release": "6.12.0-opencca-pmthor-opp3",
+            "image": {
+              "path": "build/gpu-comprehensive-20261114/udmabuf-host-r1/host/arch/arm64/boot/Image",
+              "sha256": "edf9253e96139fd86b6c5539ab214fa77fc98e82235223049cdacb5ecc418203",
+              "size_bytes": 43655680
+            },
+            "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Sun Nov 15 19:59:05 CST 2026",
+            "board_image_reader": "debugfs-readonly",
+            "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+            "board_kernel_partition": "/dev/mmcblk1p3"
+          },
+          "additional_required_devices": [
+            "/dev/udmabuf"
+          ],
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-venus-model-perf.py",
+            "sha256": "c1987b05bcdc8bd615791d7b2d6b8b14d6cdf886d2e8e2a628b7c5ad1cf9e126",
+            "size_bytes": 4440
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/venus-classification-core-nvhe.py",
+            "sha256": "68012ebed67637a88a57a59836df7c77c6e23df262c82c643f54e16ba88810a5",
+            "size_bytes": 9073
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true
+        },
+        "C02": {
+          "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C02",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+              "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+              "size_bytes": 39111168
+            },
+            "assets.ext4": {
+              "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C02/assets.ext4",
+              "sha256": "51dca6bd2c43cd68e5e23cee4e9b48c651ec7b4b7da57c0af0390817d6609361",
+              "size_bytes": 25165824
+            }
+          },
+          "host_override": {
+            "release": "6.12.0-opencca-pmthor-opp3",
+            "image": {
+              "path": "build/gpu-comprehensive-20261114/udmabuf-host-r1/host/arch/arm64/boot/Image",
+              "sha256": "edf9253e96139fd86b6c5539ab214fa77fc98e82235223049cdacb5ecc418203",
+              "size_bytes": 43655680
+            },
+            "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Sun Nov 15 19:59:05 CST 2026",
+            "board_image_reader": "debugfs-readonly",
+            "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+            "board_kernel_partition": "/dev/mmcblk1p3"
+          },
+          "additional_required_devices": [
+            "/dev/udmabuf"
+          ],
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-venus-model-perf.py",
+            "sha256": "c1987b05bcdc8bd615791d7b2d6b8b14d6cdf886d2e8e2a628b7c5ad1cf9e126",
+            "size_bytes": 4440
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/venus-classification-core-nvhe.py",
+            "sha256": "68012ebed67637a88a57a59836df7c77c6e23df262c82c643f54e16ba88810a5",
+            "size_bytes": 9073
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true
+        },
+        "C03": {
+          "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C03",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+              "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+              "size_bytes": 39111168
+            },
+            "assets.ext4": {
+              "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C03/assets.ext4",
+              "sha256": "4b4b670ca4c2d501d63902e6599816014e6116afda0c0f6382a2b04ab41f36f1",
+              "size_bytes": 20971520
+            }
+          },
+          "host_override": {
+            "release": "6.12.0-opencca-pmthor-opp3",
+            "image": {
+              "path": "build/gpu-comprehensive-20261114/udmabuf-host-r1/host/arch/arm64/boot/Image",
+              "sha256": "edf9253e96139fd86b6c5539ab214fa77fc98e82235223049cdacb5ecc418203",
+              "size_bytes": 43655680
+            },
+            "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Sun Nov 15 19:59:05 CST 2026",
+            "board_image_reader": "debugfs-readonly",
+            "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+            "board_kernel_partition": "/dev/mmcblk1p3"
+          },
+          "additional_required_devices": [
+            "/dev/udmabuf"
+          ],
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-venus-model-perf.py",
+            "sha256": "c1987b05bcdc8bd615791d7b2d6b8b14d6cdf886d2e8e2a628b7c5ad1cf9e126",
+            "size_bytes": 4440
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/venus-classification-core-nvhe.py",
+            "sha256": "68012ebed67637a88a57a59836df7c77c6e23df262c82c643f54e16ba88810a5",
+            "size_bytes": 9073
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true
+        },
+        "C04": {
+          "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C04",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+              "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+              "size_bytes": 39111168
+            },
+            "assets.ext4": {
+              "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C04/assets.ext4",
+              "sha256": "753bd04a3a7fda4f9c03ae9486c6b56cf84c4a0d9559f934fc4d27743e0a43de",
+              "size_bytes": 20971520
+            }
+          },
+          "host_override": {
+            "release": "6.12.0-opencca-pmthor-opp3",
+            "image": {
+              "path": "build/gpu-comprehensive-20261114/udmabuf-host-r1/host/arch/arm64/boot/Image",
+              "sha256": "edf9253e96139fd86b6c5539ab214fa77fc98e82235223049cdacb5ecc418203",
+              "size_bytes": 43655680
+            },
+            "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Sun Nov 15 19:59:05 CST 2026",
+            "board_image_reader": "debugfs-readonly",
+            "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+            "board_kernel_partition": "/dev/mmcblk1p3"
+          },
+          "additional_required_devices": [
+            "/dev/udmabuf"
+          ],
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-venus-model-perf.py",
+            "sha256": "c1987b05bcdc8bd615791d7b2d6b8b14d6cdf886d2e8e2a628b7c5ad1cf9e126",
+            "size_bytes": 4440
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/venus-classification-core-nvhe.py",
+            "sha256": "68012ebed67637a88a57a59836df7c77c6e23df262c82c643f54e16ba88810a5",
+            "size_bytes": 9073
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true
+        },
+        "C09": {
+          "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C09",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+              "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+              "size_bytes": 39111168
+            },
+            "assets.ext4": {
+              "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C09/assets.ext4",
+              "sha256": "feaf01cfdd705584cd7938f745ed1439be428193cbd8049404855284ac33815e",
+              "size_bytes": 20971520
+            }
+          },
+          "host_override": {
+            "release": "6.12.0-opencca-pmthor-opp3",
+            "image": {
+              "path": "build/gpu-comprehensive-20261114/udmabuf-host-r1/host/arch/arm64/boot/Image",
+              "sha256": "edf9253e96139fd86b6c5539ab214fa77fc98e82235223049cdacb5ecc418203",
+              "size_bytes": 43655680
+            },
+            "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Sun Nov 15 19:59:05 CST 2026",
+            "board_image_reader": "debugfs-readonly",
+            "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+            "board_kernel_partition": "/dev/mmcblk1p3"
+          },
+          "additional_required_devices": [
+            "/dev/udmabuf"
+          ],
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-venus-model-perf.py",
+            "sha256": "c1987b05bcdc8bd615791d7b2d6b8b14d6cdf886d2e8e2a628b7c5ad1cf9e126",
+            "size_bytes": 4440
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/venus-classification-core-nvhe.py",
+            "sha256": "68012ebed67637a88a57a59836df7c77c6e23df262c82c643f54e16ba88810a5",
+            "size_bytes": 9073
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true
+        },
+        "D01": {
+          "path": "build/gpu-dual-expanded-20261127/venus-detection-v2/D01",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+              "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+              "size_bytes": 39111168
+            },
+            "assets.ext4": {
+              "path": "build/gpu-dual-expanded-20261127/venus-detection-v2/D01/assets.ext4",
+              "sha256": "d89eeef991d83a92b85c19cb20bf5520869cb1e6cbd8e3f76a90ac33fda261b9",
+              "size_bytes": 41943040
+            }
+          },
+          "host_override": {
+            "release": "6.12.0-opencca-pmthor-opp3",
+            "image": {
+              "path": "build/gpu-comprehensive-20261114/udmabuf-host-r1/host/arch/arm64/boot/Image",
+              "sha256": "edf9253e96139fd86b6c5539ab214fa77fc98e82235223049cdacb5ecc418203",
+              "size_bytes": 43655680
+            },
+            "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Sun Nov 15 19:59:05 CST 2026",
+            "board_image_reader": "debugfs-readonly",
+            "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+            "board_kernel_partition": "/dev/mmcblk1p3"
+          },
+          "additional_required_devices": [
+            "/dev/udmabuf"
+          ],
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-venus-detection-v2.py",
+            "sha256": "e833d19b40c889386e0585015eec26d5df8ad77554bcf3c26fe6e6e9a1b64b63",
+            "size_bytes": 4461
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/venus-detection-core-nvhe-v1.py",
+            "sha256": "951ebea298fd23b7729329603248dd465163c18fafacd6a370218e29f5bdd951",
+            "size_bytes": 9128
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true
+        },
+        "M01": {
+          "path": "build/gpu-dual-expanded-20261127/venus-mixed-v2",
+          "artifacts": {
+            "Image": {
+              "path": "build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+              "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+              "size_bytes": 39111168
+            },
+            "assets.ext4": {
+              "path": "build/gpu-dual-expanded-20261127/venus-mixed-v2/assets.ext4",
+              "sha256": "203e7030d534587fe10b72f4e89c9bb0ba669aeeae84c952bf319f7d78a4c433",
+              "size_bytes": 20971520
+            }
+          },
+          "host_override": {
+            "release": "6.12.0-opencca-pmthor-opp3",
+            "image": {
+              "path": "build/gpu-comprehensive-20261114/udmabuf-host-r1/host/arch/arm64/boot/Image",
+              "sha256": "edf9253e96139fd86b6c5539ab214fa77fc98e82235223049cdacb5ecc418203",
+              "size_bytes": 43655680
+            },
+            "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Sun Nov 15 19:59:05 CST 2026",
+            "board_image_reader": "debugfs-readonly",
+            "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+            "board_kernel_partition": "/dev/mmcblk1p3"
+          },
+          "additional_required_devices": [
+            "/dev/udmabuf"
+          ],
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-m01-full-role-group-v2.py",
+            "sha256": "0f1675f278030ded8fec9f2563fa6b4c7d61668dc7d5814328ebda0851761f1d",
+            "size_bytes": 3107
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/venus-m01-full-role-nvhe-v2.py",
+            "sha256": "dfe8617e43041459512e04992e42d5c91ba44cf51c7d21b0f8aadeb7330eaa86",
+            "size_bytes": 9070
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true
+        }
+      },
+      "description": "virgl 图形；Venus Vulkan 使用 udmabuf Host"
+    },
+    "host-native": {
+      "host": {
+        "release": "6.12.0-opencca-pmthor-opp3",
+        "image": {
+          "path": "build/gpu-1170-normal-kvm-20261202/backup/frozen-1170-host-vmlinuz-6.12.0-opencca-pmthor-opp3",
+          "sha256": "f79105ad2809859801a39a1dd3f9db9768c41e6b8e8f4d129e78e60f8d90fbb1",
+          "size_bytes": 43653632
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Fri Oct 30 11:28:38 CST 2026",
+        "board_image_reader": "debugfs-readonly",
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_kernel_partition": "/dev/mmcblk1p3"
+      },
+      "kvm_arm_mode": "nvhe",
+      "rme_capability": 1,
+      "gpu_driver": "pmthor",
+      "required_devices": [
+        "/dev/kvm",
+        "/dev/pmthor"
+      ],
+      "firmware": {
+        "tf-rmm.elf": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/tf-rmm.elf",
+          "sha256": "41d15522cfda81c404f3504e267d03d7410ab6bfff9e55370a92f7de1440edfa",
+          "size_bytes": 3873008,
+          "board_verification": "RMM ELF is inside the hash-verified SD2 u-boot FIT"
+        },
+        "idbloader.img": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/idbloader.img",
+          "sha256": "aa5327d4c3f9e7cc3073c7cc2b49e056442c62f70c16de7add51c53e7051dff2",
+          "size_bytes": 266240,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768
+        },
+        "u-boot.itb": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/u-boot.itb",
+          "sha256": "239b9cb5d067fbdba84b4c0bed867a6e48ce5f1c10161653fd86fd3b6fc03f47",
+          "size_bytes": 1812480,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608
+        }
+      },
+      "allow_rk_reboot": true,
+      "bundles": {
+        "models": {
+          "path": "build/gpu-dual-expanded-20261127",
+          "artifacts": {
+            "worker": {
+              "path": "build/gpu-dual-expanded-20261127/dual-model-bench",
+              "sha256": "ae23294ad00d510746b9a68090439916ef47c456c6af52b6814c8343549d7873",
+              "size_bytes": 9575616
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-native-model-perf.py",
+            "sha256": "0e9cc2092b2f3d1e4667c6b0a68a04307714fdc711643bc5bc0325bb803df191",
+            "size_bytes": 5054
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/native-classification-core-nvhe.py",
+            "sha256": "3092b37a1d03c4b7ea6442f63bd4b74f4d00b3cfcf6c2f95ae75d63a4d4382f9",
+            "size_bytes": 6390
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true,
+          "supported_clients": [
+            2
+          ]
+        },
+        "D01": {
+          "path": "build/gpu-dual-expanded-20261127",
+          "artifacts": {
+            "worker": {
+              "path": "build/gpu-dual-expanded-20261127/yolo-worker-v1/dual-yolo-bench",
+              "sha256": "9c14804b552e61cec92db6effd2357c34df831dad0e35f090a0d37fd99a4ea73",
+              "size_bytes": 9578792
+            },
+            "param": {
+              "path": "build/gpu-dual-expanded-20261127/models/yolov8n-640-r2/yolov8n.ncnn.param",
+              "sha256": "0cdcffb3ea350d40287e8f405ade4855623e14915643c3a2b3ff01232f37be80",
+              "size_bytes": 16655
+            },
+            "weights": {
+              "path": "build/gpu-dual-expanded-20261127/models/yolov8n-640-r2/yolov8n.ncnn.bin",
+              "sha256": "1869a33dc216f11585cddaf277acc2e2ae3bc22b2e1cb070ae468e6fa53fc665",
+              "size_bytes": 12708672
+            },
+            "input0": {
+              "path": "build/gpu-dual-expanded-20261127/inputsets/yolov8n-640-r1/input-0.f32",
+              "sha256": "69fe6a73c14a7fa652ad776e1863f630978386c6f5c6c8346ed7fb1d4f037192",
+              "size_bytes": 4915200
+            },
+            "input1": {
+              "path": "build/gpu-dual-expanded-20261127/inputsets/yolov8n-640-r1/input-1.f32",
+              "sha256": "003e46b46db2c953d9aded750c2784b88daef1637cb845c9d442a4128dd026f3",
+              "size_bytes": 4915200
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-native-detection-v2.py",
+            "sha256": "5040e51f10e74a2c2d365b62b14c78bfe67ad6d3acf41a329be9793c126e4df8",
+            "size_bytes": 4953
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/native-detection-core-nvhe-v1.py",
+            "sha256": "e748fe90f72c29136ede57956cec079be5c8926369cffb973b0a41ecce4242ed",
+            "size_bytes": 6502
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true,
+          "supported_clients": [
+            2
+          ]
+        },
+        "C02": {
+          "path": "build/gpu-dual-expanded-20261127/models/squeezenet-torchvision",
+          "artifacts": {
+            "worker": {
+              "path": "build/gpu-dual-expanded-20261127/dual-model-bench",
+              "sha256": "ae23294ad00d510746b9a68090439916ef47c456c6af52b6814c8343549d7873",
+              "size_bytes": 9575616
+            },
+            "param": {
+              "path": "build/gpu-dual-expanded-20261127/models/squeezenet-torchvision/squeezenet.ncnn.param",
+              "sha256": "6544eb08611e7c5f00a8d8a4769fa61efd6331d18207a8b53b955f8e37234927",
+              "size_bytes": 4629
+            },
+            "weights": {
+              "path": "build/gpu-dual-expanded-20261127/models/squeezenet-torchvision/squeezenet.ncnn.bin",
+              "sha256": "062b00862b43abdd71bef38508cb9ea890c157c1b00a549aac1d341fd5a42864",
+              "size_bytes": 4942088
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-native-model-perf.py",
+            "sha256": "0e9cc2092b2f3d1e4667c6b0a68a04307714fdc711643bc5bc0325bb803df191",
+            "size_bytes": 5054
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/native-classification-core-nvhe.py",
+            "sha256": "3092b37a1d03c4b7ea6442f63bd4b74f4d00b3cfcf6c2f95ae75d63a4d4382f9",
+            "size_bytes": 6390
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true,
+          "supported_clients": [
+            2
+          ]
+        },
+        "C09": {
+          "path": "build/gpu-dual-expanded-20261127/models/resnet20",
+          "artifacts": {
+            "worker": {
+              "path": "build/gpu-dual-expanded-20261127/dual-model-bench",
+              "sha256": "ae23294ad00d510746b9a68090439916ef47c456c6af52b6814c8343549d7873",
+              "size_bytes": 9575616
+            },
+            "param": {
+              "path": "build/gpu-dual-expanded-20261127/models/resnet20/resnet20.ncnn.param",
+              "sha256": "d18a370e07cf06e5587655926cf1df5fb3d7287db440e536fc886580e4237706",
+              "size_bytes": 4371
+            },
+            "weights": {
+              "path": "build/gpu-dual-expanded-20261127/models/resnet20/resnet20.ncnn.bin",
+              "sha256": "a541cf0c7a428211a2a5cbc25592adedb68a13d4c757f2153f2b2736bd04cf8f",
+              "size_bytes": 1086848
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-native-model-perf.py",
+            "sha256": "0e9cc2092b2f3d1e4667c6b0a68a04307714fdc711643bc5bc0325bb803df191",
+            "size_bytes": 5054
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/native-classification-core-nvhe.py",
+            "sha256": "3092b37a1d03c4b7ea6442f63bd4b74f4d00b3cfcf6c2f95ae75d63a4d4382f9",
+            "size_bytes": 6390
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true,
+          "supported_clients": [
+            2
+          ]
+        },
+        "M01": {
+          "path": "build/gpu-dual-expanded-20261127",
+          "artifacts": {
+            "worker": {
+              "path": "build/gpu-dual-expanded-20261127/mixed-model-worker-v1/mixed-model-bench",
+              "sha256": "f78a9471dd91eeabc8c85657b971dbc400c105bffcdfbb7d3bb0ab0abdcf09dc",
+              "size_bytes": 9582032
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-m01-full-role-group-v1.py",
+            "sha256": "7445c8c8462aa5f27f50c5d72cfafcc0811ebbf40ebd022d59bbc72b01bb3621",
+            "size_bytes": 3107
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/native-m01-full-role-nvhe-v1.py",
+            "sha256": "f8730e3f83f50e1a87982c95a413d5ed2dfad8b460ff7062efd373bb7a932e39",
+            "size_bytes": 6387
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true,
+          "supported_clients": [
+            2
+          ]
+        },
+        "graphics": {
+          "path": "build/gpu-dual-expanded-20261127",
+          "artifacts": {
+            "worker": {
+              "path": "build/gpu-dual-expanded-20261127/persistent-glmark-accounting-v2/build/src/glmark2-es2-null",
+              "sha256": "27fd99e1ec96ac8244c423145ed360a2e2a34325843b380dd57dfbd7d8e8c435",
+              "size_bytes": 1555968
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-host-graphics-accounting.py",
+            "sha256": "822d51ae6ef0d720b246c75fb55884605b9af5afd74ac49b2a6dd8198122a62b",
+            "size_bytes": 3705
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/native-graphics-accounting-nvhe.py",
+            "sha256": "e0ade687e5da89ac467862fe43d0e2ad376d9f126f596385655a8c50ce7d9929",
+            "size_bytes": 6504
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true,
+          "supported_clients": [
+            2
+          ]
+        },
+        "worker3": {
+          "path": "build/gpu-dual-expanded-20261127",
+          "artifacts": {
+            "worker": {
+              "path": "build/gpu-dual-expanded-20261127/persistent-glmark-completions-v3/build/src/glmark2-es2-null",
+              "sha256": "7b209324db7112cf7368697c4aef4847bb292106d536365b447adc150d68b4bb",
+              "size_bytes": 1556280
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/run-host-completion-graphics-v3.py",
+            "sha256": "758733afed4a510c9a875fcf230de16888bde6defe60f92beee161a97f9e3c58",
+            "size_bytes": 4493
+          },
+          "mode_transition_entrypoint": {
+            "path": "build/gpu-dual-expanded-20261127/native-completion-graphics-nvhe-v3.py",
+            "sha256": "a77d0cd416570f2f714de2d2c7d3ea8c3b388dfe80ba69f2b4f10b97edc54b2b",
+            "size_bytes": 6507
+          },
+          "run_requires_allow_rk_reboot": false,
+          "mode_transition_requires_allow_rk_reboot": true,
+          "supported_clients": [
+            2
+          ]
+        }
+      },
+      "description": "nVHE Host 原生进程；入口从pmthor切换至panthor后恢复"
+    },
+    "normal-vm-kvm": {
+      "host": {
+        "release": "6.12.0-opencca-pmthor-opp3",
+        "image": {
+          "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/host-Image",
+          "sha256": "ed232b890378f894015ffc3a68e9575620a0ee992551bdfc5285667c6cbebde9",
+          "size_bytes": 43655680
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #11 SMP PREEMPT Wed Dec  2 17:13:18 CST 2026",
+        "board_image_reader": "debugfs-readonly",
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_kernel_partition": "/dev/mmcblk1p3"
+      },
+      "kvm_arm_mode": "protected",
+      "rme_capability": 1,
+      "gpu_driver": "pmthor",
+      "required_devices": [
+        "/dev/kvm",
+        "/dev/pmthor"
+      ],
+      "firmware": {
+        "tf-rmm.elf": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/tf-rmm.elf",
+          "sha256": "41d15522cfda81c404f3504e267d03d7410ab6bfff9e55370a92f7de1440edfa",
+          "size_bytes": 3873008,
+          "board_verification": "RMM ELF is inside the hash-verified SD2 u-boot FIT"
+        },
+        "idbloader.img": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/idbloader.img",
+          "sha256": "aa5327d4c3f9e7cc3073c7cc2b49e056442c62f70c16de7add51c53e7051dff2",
+          "size_bytes": 266240,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768
+        },
+        "u-boot.itb": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/u-boot.itb",
+          "sha256": "239b9cb5d067fbdba84b4c0bed867a6e48ce5f1c10161653fd86fd3b6fc03f47",
+          "size_bytes": 1812480,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608
+        }
+      },
+      "allow_rk_reboot": true,
+      "bundles": {
+        "formal-final-v3": {
+          "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3",
+          "artifacts": {
+            "formal-guest.sh": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-guest.sh",
+              "sha256": "4a903641674c7189700e60476369813219a39c613bebc668e816946a28a0a78f",
+              "size_bytes": 3889
+            },
+            "formal-remote.py": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-remote.py",
+              "sha256": "4476a051894bec5e20fef89d2fb83572c2228e2e1d5c491dd82dcb0e4f46e8fa",
+              "size_bytes": 22406
+            },
+            "guest-proxy.config": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/guest-proxy.config",
+              "sha256": "bd1b2751439c1d853233db7cfb451ccda62356f134b81d7a85bc52daa76e9891",
+              "size_bytes": 301781
+            },
+            "host-Image": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/host-Image",
+              "sha256": "ed232b890378f894015ffc3a68e9575620a0ee992551bdfc5285667c6cbebde9",
+              "size_bytes": 43655680
+            },
+            "guest-client.config": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/guest-client.config",
+              "sha256": "8f2a90a9250fed95143d4a8d0d499dd49f7ab89a9f56dc16e81db0520d029a97",
+              "size_bytes": 301934
+            },
+            "host.config": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/host.config",
+              "sha256": "87f30afabaad65d94a331e8e07f8624a600c1e090888986e548aa50935a693f8",
+              "size_bytes": 303965
+            },
+            "formal-cycle.sh": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-cycle.sh",
+              "sha256": "dd33887e2f94e337fb7b6058af95fd786a0cf65a3dd994f2e2a3aa2b1999a0b0",
+              "size_bytes": 3450
+            },
+            "runtime/firecracker-bins/bin/firecracker": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/runtime/firecracker-bins/bin/firecracker",
+              "sha256": "0cc41c7f1181a92d1143a731477ddc1ff328094f92a93747821327be63d118a4",
+              "size_bytes": 4323128
+            },
+            "runtime/firecracker-bins/kernels/normal/client/Image": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/runtime/firecracker-bins/kernels/normal/client/Image",
+              "sha256": "edf4893943437df7a38bfc251a8738398d8a778fae95a222b562253d47fbfd0e",
+              "size_bytes": 39111168
+            },
+            "runtime/firecracker-bins/kernels/normal/proxy/Image": {
+              "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/runtime/firecracker-bins/kernels/normal/proxy/Image",
+              "sha256": "c1f2e3d0b43cd89849a035027ea64e980258faeccdc6dfcb2723de0b7ff763cc",
+              "size_bytes": 39307776
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-cycle.sh",
+            "sha256": "dd33887e2f94e337fb7b6058af95fd786a0cf65a3dd994f2e2a3aa2b1999a0b0",
+            "size_bytes": 3450
+          },
+          "workload_hotpath_rmm": false,
+          "note": "Host/RMM生命周期quiesce仍保留；运行此入口会部署候选Host，本Goal禁止执行"
+        }
+      },
+      "description": "1170迁移普通VM共享，clear_reused_bo=1主口径"
+    },
+    "1170-struct-opt12": {
+      "host": {
+        "release": "6.12.0-opencca-pmthor-opp3",
+        "image": {
+          "path": "build/gpu-1170-normal-kvm-20261202/backup/frozen-1170-host-vmlinuz-6.12.0-opencca-pmthor-opp3",
+          "sha256": "f79105ad2809859801a39a1dd3f9db9768c41e6b8e8f4d129e78e60f8d90fbb1",
+          "size_bytes": 43653632
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Fri Oct 30 11:28:38 CST 2026",
+        "board_image_reader": "debugfs-readonly",
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_kernel_partition": "/dev/mmcblk1p3"
+      },
+      "kvm_arm_mode": "protected",
+      "rme_capability": 1,
+      "gpu_driver": "pmthor",
+      "required_devices": [
+        "/dev/kvm",
+        "/dev/pmthor"
+      ],
+      "firmware": {
+        "tf-rmm.elf": {
+          "path": "build/gpu-1170-struct-opt-20261203/final/firmware/tf-rmm.elf",
+          "sha256": "19b49497e132dd00554f48f0b6d6d4fcb23f3baaea6c8b5c1a9edd01f2f68309",
+          "size_bytes": 3871432,
+          "board_verification": "RMM ELF is inside the hash-verified SD2 u-boot FIT"
+        },
+        "idbloader.img": {
+          "path": "build/gpu-1170-struct-opt-20261203/final/firmware/idbloader.img",
+          "sha256": "4158fcf64b92b0c39888efc9bae4e2f47add98ddfaf83a3675310ee3b6b47f87",
+          "size_bytes": 266240,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768
+        },
+        "u-boot.itb": {
+          "path": "build/gpu-1170-struct-opt-20261203/final/firmware/u-boot.itb",
+          "sha256": "425d9794c2f4c367d0c4d267b4efab5bd37984c2d45a9dc66322785e8a7c4e22",
+          "size_bytes": 1812480,
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608
+        }
+      },
+      "allow_rk_reboot": true,
+      "bundles": {
+        "frozen-compute": {
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-1170-struct-opt-20261203/final/payload/client-Image",
+              "sha256": "26ffa905eca567678d8dd7e12e258c58b07d353fe23e0fc29a082fd6105ca477",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "runner.py": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime/runner.py",
+              "sha256": "a0ad3085b320655bf8a2a805acc85344b0139ae9be534860fb5713835443d9fc",
+              "size_bytes": 65885
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime/initrd.cpio",
+              "sha256": "5da123e2e9b3294f744c693cba2b05d968a1d575c5bef70f9dd0454a4eb941ff",
+              "size_bytes": 4231168
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-1170-struct-opt-20261203/run-stage2.py",
+            "sha256": "2c933f734ba7f3a79b0b42ba46b02d6ff773c15c569306b96183d1ea30a83eda",
+            "size_bytes": 875
+          }
+        },
+        "C03": {
+          "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-1170-struct-opt-20261203/final/payload/client-Image",
+              "sha256": "26ffa905eca567678d8dd7e12e258c58b07d353fe23e0fc29a082fd6105ca477",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/initrd.cpio",
+              "sha256": "d243ac95c857ee9a559142b615732a6162e17db6617edc46403bfe5416127789",
+              "size_bytes": 13811712
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/runner.py",
+              "sha256": "ff00ddbf0fc23837f7eef5d06dc366525a56160cc8966bf7ee8251c54e44898b",
+              "size_bytes": 78725
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-1170-struct-opt-20261203/run-stage2.py",
+            "sha256": "2c933f734ba7f3a79b0b42ba46b02d6ff773c15c569306b96183d1ea30a83eda",
+            "size_bytes": 875
+          }
+        },
+        "C09": {
+          "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-1170-struct-opt-20261203/final/payload/client-Image",
+              "sha256": "26ffa905eca567678d8dd7e12e258c58b07d353fe23e0fc29a082fd6105ca477",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared/initrd.cpio",
+              "sha256": "8f3a8f252eb90b82e9e13610b34c4bc4c438946f4f2f933b6c9ae35c24608756",
+              "size_bytes": 14897152
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared/runner.py",
+              "sha256": "b91db2afe53265287b9dbfc22a16e41d01435b2596c13bee019090705b8a18c9",
+              "size_bytes": 78719
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-1170-struct-opt-20261203/run-stage2.py",
+            "sha256": "2c933f734ba7f3a79b0b42ba46b02d6ff773c15c569306b96183d1ea30a83eda",
+            "size_bytes": 875
+          }
+        },
+        "gate720": {
+          "path": "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared",
+          "artifacts": {
+            "client-Image": {
+              "path": "build/gpu-1170-struct-opt-20261203/final/payload/client-Image",
+              "sha256": "26ffa905eca567678d8dd7e12e258c58b07d353fe23e0fc29a082fd6105ca477",
+              "size_bytes": 39176704
+            },
+            "proxy-Image": {
+              "path": "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared/proxy-Image",
+              "sha256": "9db12d358d6a6ca865842f8c85d4eb72f05fd99ec89967c6811981401490cd22",
+              "size_bytes": 39375360
+            },
+            "runner.py": {
+              "path": "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared/runner.py",
+              "sha256": "3c365c4cec0867b01d479b54a3863519e57fcc48be590348d911f158b7f7b321",
+              "size_bytes": 80307
+            },
+            "initrd.cpio": {
+              "path": "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared/initrd.cpio",
+              "sha256": "2e01f046101862e6d21f742cd2d43f04ab9040e7b6b825eb8c0a6b220f176738",
+              "size_bytes": 5783552
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-1170-struct-opt-20261203/run-stage2.py",
+            "sha256": "2c933f734ba7f3a79b0b42ba46b02d6ff773c15c569306b96183d1ea30a83eda",
+            "size_bytes": 875
+          },
+          "entrypoint_note": "Original Opt1+2 guarded batch; gate uses this exact accounting runner/initrd. Not automatically scheduled."
+        }
+      },
+      "description": "本轮最终仅保留优化1+2；compute/720p1212/C03/C09实测通过，各1轮。未执行最终63项/C01/G01；优化3已按用户要求删除，默认1170不变。"
+    },
+    "normal-vm-kvm-opt12": {
+      "allow_rk_reboot": true,
+      "bundles": {
+        "r8-r5final": {
+          "artifacts": {
+            "firecracker-bins/bin/firecracker": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime/firecracker-bins/bin/firecracker",
+              "sha256": "0cc41c7f1181a92d1143a731477ddc1ff328094f92a93747821327be63d118a4",
+              "size_bytes": 4323128
+            },
+            "firecracker-bins/kernels/normal/client/Image": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime/firecracker-bins/kernels/normal/client/Image",
+              "sha256": "d9aff8fcc4d7904995a0989ed0ce26c8f1237cc54a87bef6347e904750d019b0",
+              "size_bytes": 39176704
+            },
+            "firecracker-bins/kernels/normal/proxy/Image": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime/firecracker-bins/kernels/normal/proxy/Image",
+              "sha256": "1162c152eed7533493e62bae5b42d9878878280e3df7df5d42a528ef019ad31b",
+              "size_bytes": 39309824
+            },
+            "formal-guest.sh": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-guest.sh",
+              "sha256": "4a903641674c7189700e60476369813219a39c613bebc668e816946a28a0a78f",
+              "size_bytes": 3889
+            },
+            "formal-remote.py": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-remote.py",
+              "sha256": "94cacf775c18c869d690acacfcde785e3a005b1809811b103d76d3c8a4d313c8",
+              "size_bytes": 23170
+            },
+            "guest-client.config": {
+              "path": "baselines/designs/normal-vm-opt12/configs/client.config",
+              "sha256": "8f2a90a9250fed95143d4a8d0d499dd49f7ab89a9f56dc16e81db0520d029a97",
+              "size_bytes": 301934
+            },
+            "guest-proxy.config": {
+              "path": "baselines/designs/normal-vm-opt12/configs/proxy.config",
+              "sha256": "bd1b2751439c1d853233db7cfb451ccda62356f134b81d7a85bc52daa76e9891",
+              "size_bytes": 301781
+            },
+            "host.config": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/host.config",
+              "sha256": "87f30afabaad65d94a331e8e07f8624a600c1e090888986e548aa50935a693f8",
+              "size_bytes": 303965
+            },
+            "mali_csffw.bin": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/build/firmware/arm/mali/arch10.8/mali_csffw.bin",
+              "sha256": "43c3c36b914c031d88ae152fd89019d8f99ad41d9879fb5ab7496ed13f7b378b",
+              "size_bytes": 274432
+            },
+            "restore-host-Image": {
+              "path": "build/gpu-1170-normal-kvm-20261202/backup/frozen-1170-host-vmlinuz-6.12.0-opencca-pmthor-opp3",
+              "sha256": "f79105ad2809859801a39a1dd3f9db9768c41e6b8e8f4d129e78e60f8d90fbb1",
+              "size_bytes": 43653632
+            },
+            "runtime.sha256": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime.sha256",
+              "sha256": "7d808a3faed61ee45029fac7835654c19e5585bf256d85c715c5573fce81be4c",
+              "size_bytes": 320
+            },
+            "host-Image": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/host-Image",
+              "sha256": "bbbabf5008ba17fa5f8a39658099fa63f1a7ffd925cc3603fda4c145f8cd616b",
+              "size_bytes": 43655680
+            },
+            "formal-cycle.sh": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-cycle.sh",
+              "sha256": "af84912851b03dbb02f11154f83eaf2d1758746e3852c398c52c2eb029d8db35",
+              "size_bytes": 4396
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-cycle.sh",
+            "sha256": "af84912851b03dbb02f11154f83eaf2d1758746e3852c398c52c2eb029d8db35",
+            "size_bytes": 4396
+          },
+          "materialization_required": true,
+          "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r7-fixed",
+          "entrypoint_note": "历史 r8 完整实验入口会部署 Host，内置独立 registry 复查；此处仅登记原负载范围，不代替 r11/r13。"
+        }
+      },
+      "description": "普通 VM Opt1+2：r5 的 Host/Client/Proxy 及 r8-r5final harness；非 v3 替代品",
+      "firmware": {
+        "idbloader.img": {
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768,
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/idbloader.img",
+          "sha256": "aa5327d4c3f9e7cc3073c7cc2b49e056442c62f70c16de7add51c53e7051dff2",
+          "size_bytes": 266240
+        },
+        "tf-rmm.elf": {
+          "board_verification": "RMM ELF is inside the hash-verified SD2 u-boot FIT",
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/tf-rmm.elf",
+          "sha256": "41d15522cfda81c404f3504e267d03d7410ab6bfff9e55370a92f7de1440edfa",
+          "size_bytes": 3873008
+        },
+        "u-boot.itb": {
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608,
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/u-boot.itb",
+          "sha256": "239b9cb5d067fbdba84b4c0bed867a6e48ce5f1c10161653fd86fd3b6fc03f47",
+          "size_bytes": 1812480
+        }
+      },
+      "gpu_driver": "pmthor",
+      "host": {
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_image_reader": "debugfs-readonly",
+        "board_kernel_partition": "/dev/mmcblk1p3",
+        "image": {
+          "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/host-Image",
+          "sha256": "bbbabf5008ba17fa5f8a39658099fa63f1a7ffd925cc3603fda4c145f8cd616b",
+          "size_bytes": 43655680
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #15 SMP PREEMPT Thu Dec  3 22:50:20 CST 2026",
+        "release": "6.12.0-opencca-pmthor-opp3"
+      },
+      "kvm_arm_mode": "protected",
+      "required_devices": [
+        "/dev/kvm",
+        "/dev/pmthor"
+      ],
+      "rme_capability": 1
+    }
+  },
+  "rootfs_catalog": {
+    "graphics-mesa25": {
+      "path": "build/baselines/shared-rk3588-opp3/rootfs-panfrost.ext4",
+      "sha256": "5d0c2ec8e5c1830f6a93c39d34bd8ae02a99702792e9e16a9d9034388f606d60",
+      "size_bytes": 1610612736,
+      "kind": "rootfs",
+      "semantic_id": "graphics-mesa25",
+      "authority_source": "build/baselines/shared-rk3588-opp3/rootfs-panfrost.ext4",
+      "board_path": "/root/GPU-SFTP/firecracker-bins/rootfs/rootfs-panfrost.ext4",
+      "preferred_board_path": "/root/gpu-artifacts/graphics-mesa25-5d0c2ec8e5c1.ext4",
+      "capabilities": [
+        "glmark2-shaders",
+        "mesa-panfrost",
+        "gles"
+      ],
+      "forbidden_workloads": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C09",
+        "D01",
+        "M01"
+      ],
+      "read_only": true,
+      "mutable_injection": "Independent sparse copy only"
+    },
+    "trained-fp32": {
+      "path": "build/gpu-comprehensive-20261114/trained-runtime-r1/rootfs-trained-expanded.ext4",
+      "sha256": "b90d16232910ac1a18bdb213020d0ebc12d3423963e4991630b6fa25e133223d",
+      "size_bytes": 1610612736,
+      "kind": "rootfs",
+      "semantic_id": "trained-fp32",
+      "authority_source": "build/gpu-comprehensive-20261114/trained-runtime-r1/rootfs-trained-expanded.ext4",
+      "board_path": "/root/gpu-comprehensive/rootfs-trained-r1.ext4",
+      "preferred_board_path": "/root/gpu-artifacts/trained-fp32-b90d16232910.ext4",
+      "capabilities": [
+        "trained-weights",
+        "ncnn-libs",
+        "panvk"
+      ],
+      "forbidden_workloads": [
+        "gate-720p",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "glmark"
+      ],
+      "read_only": true,
+      "mutable_injection": "Independent sparse copy only",
+      "authority_receipt": {
+        "path": "build/gpu-comprehensive-20261114/trained-runtime-r1/manifest.json",
+        "sha256": "a3b83bd5317eeb84888e861c982fa2c2507759b9e26ed5be470e853d739f368f",
+        "size_bytes": 2980
+      },
+      "legacy_rootfs_only_receipt": {
+        "path": "build/gpu-wc-handoff-20261119/adapters/trained/manifest.json",
+        "sha256": "73a602d9d8ff0c22ee70a91b122fac9880051660fd53e4f1c78ad2e5688e43cb",
+        "size_bytes": 635
+      }
+    },
+    "minimal-proxy": {
+      "path": "GPU-SFTP/firecracker-bins/rootfs/rootfs.ext2",
+      "sha256": "ccfe04443e5a9dd16a2dd1111399d9473b140f53a0545e8d7f502fd84c22d1f2",
+      "size_bytes": 268435456,
+      "kind": "rootfs",
+      "semantic_id": "minimal-proxy",
+      "authority_source": "GPU-SFTP/firecracker-bins/rootfs/rootfs.ext2",
+      "board_path": "/root/GPU-SFTP/firecracker-bins/rootfs/rootfs.ext2",
+      "preferred_board_path": "/root/gpu-artifacts/minimal-proxy-ccfe04443e5a.ext2",
+      "capabilities": [
+        "minimal-shell",
+        "proxy-boot"
+      ],
+      "forbidden_workloads": [
+        "gate-720p",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C09",
+        "D01",
+        "M01"
+      ],
+      "read_only": true,
+      "mutable_injection": "Independent sparse copy only"
+    },
+    "worker3-assets": {
+      "path": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/assets.ext4",
+      "sha256": "a7b3982dcc8522cf279c0c5ee2ebb6e1fdcfaf25a4580cf09a4e184ec3d841ec",
+      "size_bytes": 12582912,
+      "kind": "assets",
+      "semantic_id": "worker3-assets",
+      "authority_source": "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/assets.ext4",
+      "board_path": null,
+      "preferred_board_path": "/root/gpu-artifacts/worker3-assets-a7b3982dcc85.ext4",
+      "capabilities": [
+        "readonly-workload-assets"
+      ],
+      "forbidden_workloads": [
+        "rootfs-boot"
+      ],
+      "read_only": true,
+      "board_policy": "Per-run staging permitted; verify before attach, never use as rootfs"
+    },
+    "G01-assets": {
+      "path": "build/gpu-dual-expanded-20261127/virgl-graphics-accounting-v1/assets.ext4",
+      "sha256": "80ee183a964ce6fa5a5c7a658ed204a5993324b3fcc57830c04e8b18b19139c6",
+      "size_bytes": 12582912,
+      "kind": "assets",
+      "semantic_id": "G01-assets",
+      "authority_source": "build/gpu-dual-expanded-20261127/virgl-graphics-accounting-v1/assets.ext4",
+      "board_path": null,
+      "preferred_board_path": "/root/gpu-artifacts/G01-assets-80ee183a964c.ext4",
+      "capabilities": [
+        "readonly-workload-assets"
+      ],
+      "forbidden_workloads": [
+        "rootfs-boot"
+      ],
+      "read_only": true,
+      "board_policy": "Per-run staging permitted; verify before attach, never use as rootfs"
+    },
+    "M01-assets": {
+      "path": "build/gpu-dual-expanded-20261127/venus-mixed-v2/assets.ext4",
+      "sha256": "203e7030d534587fe10b72f4e89c9bb0ba669aeeae84c952bf319f7d78a4c433",
+      "size_bytes": 20971520,
+      "kind": "assets",
+      "semantic_id": "M01-assets",
+      "authority_source": "build/gpu-dual-expanded-20261127/venus-mixed-v2/assets.ext4",
+      "board_path": null,
+      "preferred_board_path": "/root/gpu-artifacts/M01-assets-203e7030d534.ext4",
+      "capabilities": [
+        "readonly-workload-assets"
+      ],
+      "forbidden_workloads": [
+        "rootfs-boot"
+      ],
+      "read_only": true,
+      "board_policy": "Per-run staging permitted; verify before attach, never use as rootfs"
+    },
+    "C01-assets": {
+      "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C01/assets.ext4",
+      "sha256": "0c8b6d25329c0a9a2d63b89936c71a182feca52e20bd193fac54d46addc69d23",
+      "size_bytes": 20971520,
+      "kind": "assets",
+      "semantic_id": "C01-assets",
+      "authority_source": "build/gpu-dual-expanded-20261127/venus-dual-v1/C01/assets.ext4",
+      "board_path": null,
+      "preferred_board_path": "/root/gpu-artifacts/C01-assets-0c8b6d25329c.ext4",
+      "capabilities": [
+        "readonly-workload-assets"
+      ],
+      "forbidden_workloads": [
+        "rootfs-boot"
+      ],
+      "read_only": true,
+      "board_policy": "Per-run staging permitted; verify before attach, never use as rootfs"
+    },
+    "C02-assets": {
+      "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C02/assets.ext4",
+      "sha256": "51dca6bd2c43cd68e5e23cee4e9b48c651ec7b4b7da57c0af0390817d6609361",
+      "size_bytes": 25165824,
+      "kind": "assets",
+      "semantic_id": "C02-assets",
+      "authority_source": "build/gpu-dual-expanded-20261127/venus-dual-v1/C02/assets.ext4",
+      "board_path": null,
+      "preferred_board_path": "/root/gpu-artifacts/C02-assets-51dca6bd2c43.ext4",
+      "capabilities": [
+        "readonly-workload-assets"
+      ],
+      "forbidden_workloads": [
+        "rootfs-boot"
+      ],
+      "read_only": true,
+      "board_policy": "Per-run staging permitted; verify before attach, never use as rootfs"
+    },
+    "C03-assets": {
+      "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C03/assets.ext4",
+      "sha256": "4b4b670ca4c2d501d63902e6599816014e6116afda0c0f6382a2b04ab41f36f1",
+      "size_bytes": 20971520,
+      "kind": "assets",
+      "semantic_id": "C03-assets",
+      "authority_source": "build/gpu-dual-expanded-20261127/venus-dual-v1/C03/assets.ext4",
+      "board_path": null,
+      "preferred_board_path": "/root/gpu-artifacts/C03-assets-4b4b670ca4c2.ext4",
+      "capabilities": [
+        "readonly-workload-assets"
+      ],
+      "forbidden_workloads": [
+        "rootfs-boot"
+      ],
+      "read_only": true,
+      "board_policy": "Per-run staging permitted; verify before attach, never use as rootfs"
+    },
+    "C04-assets": {
+      "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C04/assets.ext4",
+      "sha256": "753bd04a3a7fda4f9c03ae9486c6b56cf84c4a0d9559f934fc4d27743e0a43de",
+      "size_bytes": 20971520,
+      "kind": "assets",
+      "semantic_id": "C04-assets",
+      "authority_source": "build/gpu-dual-expanded-20261127/venus-dual-v1/C04/assets.ext4",
+      "board_path": null,
+      "preferred_board_path": "/root/gpu-artifacts/C04-assets-753bd04a3a7f.ext4",
+      "capabilities": [
+        "readonly-workload-assets"
+      ],
+      "forbidden_workloads": [
+        "rootfs-boot"
+      ],
+      "read_only": true,
+      "board_policy": "Per-run staging permitted; verify before attach, never use as rootfs"
+    },
+    "C09-assets": {
+      "path": "build/gpu-dual-expanded-20261127/venus-dual-v1/C09/assets.ext4",
+      "sha256": "feaf01cfdd705584cd7938f745ed1439be428193cbd8049404855284ac33815e",
+      "size_bytes": 20971520,
+      "kind": "assets",
+      "semantic_id": "C09-assets",
+      "authority_source": "build/gpu-dual-expanded-20261127/venus-dual-v1/C09/assets.ext4",
+      "board_path": null,
+      "preferred_board_path": "/root/gpu-artifacts/C09-assets-feaf01cfdd70.ext4",
+      "capabilities": [
+        "readonly-workload-assets"
+      ],
+      "forbidden_workloads": [
+        "rootfs-boot"
+      ],
+      "read_only": true,
+      "board_policy": "Per-run staging permitted; verify before attach, never use as rootfs"
+    },
+    "D01-assets": {
+      "path": "build/gpu-dual-expanded-20261127/venus-detection-v2/D01/assets.ext4",
+      "sha256": "d89eeef991d83a92b85c19cb20bf5520869cb1e6cbd8e3f76a90ac33fda261b9",
+      "size_bytes": 41943040,
+      "kind": "assets",
+      "semantic_id": "D01-assets",
+      "authority_source": "build/gpu-dual-expanded-20261127/venus-detection-v2/D01/assets.ext4",
+      "board_path": null,
+      "preferred_board_path": "/root/gpu-artifacts/D01-assets-d89eeef991d8.ext4",
+      "capabilities": [
+        "readonly-workload-assets"
+      ],
+      "forbidden_workloads": [
+        "rootfs-boot"
+      ],
+      "read_only": true,
+      "board_policy": "Per-run staging permitted; verify before attach, never use as rootfs"
+    }
+  },
+  "workload_bindings": {
+    "gate-720p": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "ncnn-dual-W3-GATE720",
+          "--clients",
+          "1"
+        ]
+      },
+      {
+        "stack_id": "1200",
+        "bundle_id": "graphics-runtime",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment"
+      },
+      {
+        "stack_id": "normal-vm-kvm",
+        "bundle_id": "formal-final-v3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "rootfs_role": "Source template; formal runner prepares independent workload rootfs. Register each prepared output hash before a new run."
+      },
+      {
+        "stack_id": "1170-struct-opt12",
+        "bundle_id": "gate720",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": []
+      },
+      {
+        "assets_id": null,
+        "bundle_id": "r8-r5final",
+        "rootfs_id": "graphics-mesa25",
+        "rootfs_role": "Verified source; workload image receipt is recorded before guest boot",
+        "stack_id": "normal-vm-kvm-opt12"
+      }
+    ],
+    "G01": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "G01",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "ncnn-dual-G1080",
+          "--clients",
+          "2"
+        ]
+      },
+      {
+        "stack_id": "1200",
+        "bundle_id": "graphics-runtime",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment"
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "G01",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": "G01-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "ncnn-dual-G1080"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "graphics",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "full1080"
+        ]
+      },
+      {
+        "stack_id": "normal-vm-kvm",
+        "bundle_id": "formal-final-v3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "rootfs_role": "Source template; formal runner prepares independent workload rootfs. Register each prepared output hash before a new run."
+      }
+    ],
+    "G02": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "ncnn-dual-W3-G02-formal",
+          "--clients",
+          "2"
+        ]
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": "worker3-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "ncnn-dual-W3-G02-formal"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "G02",
+          "--phase",
+          "formal"
+        ]
+      }
+    ],
+    "G03": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "ncnn-dual-W3-G03-formal",
+          "--clients",
+          "2"
+        ]
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": "worker3-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "ncnn-dual-W3-G03-formal"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "G03",
+          "--phase",
+          "formal"
+        ]
+      }
+    ],
+    "G04": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "ncnn-dual-W3-G04-formal",
+          "--clients",
+          "2"
+        ]
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": "worker3-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--profile",
+          "ncnn-dual-W3-G04-formal"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "worker3",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "G04",
+          "--phase",
+          "formal"
+        ]
+      }
+    ],
+    "C01": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "C01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "C01",
+          "--phase",
+          "formal",
+          "--memory",
+          "576"
+        ]
+      },
+      {
+        "stack_id": "system-realm",
+        "bundle_id": "C01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--bundle",
+          "build/gpu-dual-expanded-20261127/system-dual-v1/C01/formal",
+          "--group",
+          "B",
+          "--memory-mib",
+          "576"
+        ]
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "C01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": "C01-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C01"
+        },
+        "entry_arguments": [
+          "--case",
+          "C01",
+          "--phase",
+          "formal"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "models",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C01"
+        },
+        "entry_arguments": [
+          "--model",
+          "mobilenetv2",
+          "--width",
+          "224",
+          "--warmup",
+          "5",
+          "--iterations",
+          "200"
+        ]
+      },
+      {
+        "stack_id": "normal-vm-kvm",
+        "bundle_id": "formal-final-v3",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "rootfs_role": "Source template; formal runner prepares independent workload rootfs. Register each prepared output hash before a new run."
+      }
+    ],
+    "C02": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "C02",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "C02",
+          "--phase",
+          "formal",
+          "--memory",
+          "576"
+        ]
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "C02",
+        "rootfs_id": "trained-fp32",
+        "assets_id": "C02-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C02"
+        },
+        "entry_arguments": [
+          "--case",
+          "C02",
+          "--phase",
+          "formal"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "C02",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C02"
+        },
+        "entry_arguments": [
+          "--model",
+          "squeezenet",
+          "--width",
+          "224",
+          "--warmup",
+          "5",
+          "--iterations",
+          "200"
+        ]
+      }
+    ],
+    "C03": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "C03",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "C03",
+          "--phase",
+          "formal",
+          "--memory",
+          "768"
+        ]
+      },
+      {
+        "stack_id": "system-realm",
+        "bundle_id": "C03",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--bundle",
+          "build/gpu-dual-expanded-20261127/system-dual-v1/C03/formal",
+          "--group",
+          "B",
+          "--memory-mib",
+          "768"
+        ]
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "C03",
+        "rootfs_id": "trained-fp32",
+        "assets_id": "C03-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C03"
+        },
+        "entry_arguments": [
+          "--case",
+          "C03",
+          "--phase",
+          "formal"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "models",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C03"
+        },
+        "entry_arguments": [
+          "--model",
+          "resnet50",
+          "--width",
+          "224",
+          "--warmup",
+          "5",
+          "--iterations",
+          "20"
+        ]
+      },
+      {
+        "stack_id": "normal-vm-kvm",
+        "bundle_id": "formal-final-v3",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "rootfs_role": "Source template; formal runner prepares independent workload rootfs. Register each prepared output hash before a new run."
+      },
+      {
+        "stack_id": "1170-struct-opt12",
+        "bundle_id": "C03",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": []
+      },
+      {
+        "assets_id": null,
+        "bundle_id": "r8-r5final",
+        "rootfs_id": "trained-fp32",
+        "rootfs_role": "Verified source; workload image receipt is recorded before guest boot",
+        "stack_id": "normal-vm-kvm-opt12"
+      }
+    ],
+    "C04": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "C04",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "C04",
+          "--phase",
+          "formal",
+          "--memory",
+          "768"
+        ]
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "C04",
+        "rootfs_id": "trained-fp32",
+        "assets_id": "C04-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C04"
+        },
+        "entry_arguments": [
+          "--case",
+          "C04",
+          "--phase",
+          "formal"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "models",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C04"
+        },
+        "entry_arguments": [
+          "--model",
+          "resnet50",
+          "--width",
+          "448",
+          "--warmup",
+          "5",
+          "--iterations",
+          "20"
+        ]
+      }
+    ],
+    "C09": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "C09",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "C09",
+          "--phase",
+          "formal",
+          "--memory",
+          "576"
+        ]
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "C09",
+        "rootfs_id": "trained-fp32",
+        "assets_id": "C09-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C09"
+        },
+        "entry_arguments": [
+          "--case",
+          "C09",
+          "--phase",
+          "formal"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "C09",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_environment": {
+          "GPU_DUAL_CLASS_CASE": "C09"
+        },
+        "entry_arguments": [
+          "--model",
+          "resnet20",
+          "--width",
+          "32",
+          "--warmup",
+          "5",
+          "--iterations",
+          "1000"
+        ]
+      },
+      {
+        "stack_id": "normal-vm-kvm",
+        "bundle_id": "formal-final-v3",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "rootfs_role": "Source template; formal runner prepares independent workload rootfs. Register each prepared output hash before a new run."
+      },
+      {
+        "stack_id": "1170-struct-opt12",
+        "bundle_id": "C09",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": []
+      },
+      {
+        "assets_id": null,
+        "bundle_id": "r8-r5final",
+        "rootfs_id": "trained-fp32",
+        "rootfs_role": "Verified source; workload image receipt is recorded before guest boot",
+        "stack_id": "normal-vm-kvm-opt12"
+      }
+    ],
+    "D01": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "D01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment"
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "D01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": "D01-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "D01",
+          "--phase",
+          "formal"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "D01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--case",
+          "D01",
+          "--phase",
+          "formal"
+        ],
+        "entry_environment": {
+          "GPU_DUAL_DETECTION_PHASE": "formal"
+        }
+      }
+    ],
+    "M01": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "M01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--backend",
+          "shared",
+          "--heavy-client",
+          "0",
+          "--phase",
+          "pilot",
+          "--rotation",
+          "0"
+        ]
+      },
+      {
+        "stack_id": "system-realm",
+        "bundle_id": "M01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment"
+      },
+      {
+        "stack_id": "virtio-gpu",
+        "bundle_id": "M01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": "M01-assets",
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--backend",
+          "venus",
+          "--heavy-client",
+          "0",
+          "--phase",
+          "pilot",
+          "--rotation",
+          "0"
+        ]
+      },
+      {
+        "stack_id": "host-native",
+        "bundle_id": "M01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": [
+          "--backend",
+          "native",
+          "--heavy-client",
+          "0",
+          "--phase",
+          "pilot",
+          "--rotation",
+          "0"
+        ]
+      }
+    ],
+    "compute": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "frozen-compute",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment"
+      },
+      {
+        "stack_id": "1200",
+        "bundle_id": "compute-runtime",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment"
+      },
+      {
+        "stack_id": "1170-struct-opt12",
+        "bundle_id": "frozen-compute",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "launch_note": "Resolve first; this does not authorize Host/firmware deployment",
+        "entry_arguments": []
+      }
+    ],
+    "C03-diagnostic": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "C03-diagnostic",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "workload_family": "C03",
+        "entry_arguments": [
+          "--case",
+          "C03",
+          "--phase",
+          "formal",
+          "--memory",
+          "768"
+        ]
+      }
+    ],
+    "G02-diagnostic": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "terrain-diagnostic",
+        "rootfs_id": "graphics-mesa25",
+        "assets_id": null,
+        "workload_family": "G02",
+        "entry_arguments": [
+          "--backend",
+          "shared"
+        ]
+      }
+    ],
+    "M01-h0-pilot": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "M01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "workload_family": "M01",
+        "entry_arguments": [
+          "--backend",
+          "shared",
+          "--heavy-client",
+          "0",
+          "--phase",
+          "pilot",
+          "--rotation",
+          "0"
+        ]
+      }
+    ],
+    "M01-h1-pilot": [
+      {
+        "stack_id": "1170",
+        "bundle_id": "M01",
+        "rootfs_id": "trained-fp32",
+        "assets_id": null,
+        "workload_family": "M01",
+        "entry_arguments": [
+          "--backend",
+          "shared",
+          "--heavy-client",
+          "1",
+          "--phase",
+          "pilot",
+          "--rotation",
+          "1"
+        ]
+      }
+    ],
+    "proxy-boot": [
+      {
+        "assets_id": null,
+        "bundle_id": "r8-r5final",
+        "rootfs_id": "minimal-proxy",
+        "rootfs_role": "Verified source; workload image receipt is recorded before guest boot",
+        "stack_id": "normal-vm-kvm-opt12"
+      }
+    ]
+  }
+}

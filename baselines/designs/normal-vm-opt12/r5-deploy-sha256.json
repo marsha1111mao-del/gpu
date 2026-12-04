@@ -1,0 +1,34 @@
+{
+  "deploy/host-Image": {
+    "sha256": "bbbabf5008ba17fa5f8a39658099fa63f1a7ffd925cc3603fda4c145f8cd616b",
+    "size_bytes": 43655680
+  },
+  "deploy/runtime/firecracker-bins/kernels/normal/client/Image": {
+    "sha256": "d9aff8fcc4d7904995a0989ed0ce26c8f1237cc54a87bef6347e904750d019b0",
+    "size_bytes": 39176704
+  },
+  "deploy/runtime/firecracker-bins/kernels/normal/proxy/Image": {
+    "sha256": "1162c152eed7533493e62bae5b42d9878878280e3df7df5d42a528ef019ad31b",
+    "size_bytes": 39309824
+  },
+  "deploy/runtime/firecracker-bins/bin/firecracker": {
+    "sha256": "0cc41c7f1181a92d1143a731477ddc1ff328094f92a93747821327be63d118a4",
+    "size_bytes": 4323128
+  },
+  "deploy/formal-guest.sh": {
+    "sha256": "4a903641674c7189700e60476369813219a39c613bebc668e816946a28a0a78f",
+    "size_bytes": 3889
+  },
+  "deploy/formal-remote.py": {
+    "sha256": "663738b9c2ed47cd8ac3042d1d65f16b3e291568ec8b95e26c752d4d75a9802d",
+    "size_bytes": 22765
+  },
+  "deploy/formal-cycle.sh": {
+    "sha256": "406a3a14661010922e70a21df679e407c679ceb6079362f174d437a8ce92b259",
+    "size_bytes": 3576
+  },
+  "backup/frozen-1170-host-vmlinuz-6.12.0-opencca-pmthor-opp3": {
+    "sha256": "f79105ad2809859801a39a1dd3f9db9768c41e6b8e8f4d129e78e60f8d90fbb1",
+    "size_bytes": 43653632
+  }
+}

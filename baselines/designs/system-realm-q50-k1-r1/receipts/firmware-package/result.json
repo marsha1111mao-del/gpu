@@ -1,0 +1,71 @@
+{
+  "status": "PACKAGED_NATIVE_NOT_BOOT_TESTED",
+  "source": "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-firmware-r1/u-boot-source",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-firmware-r1/u-boot-source",
+        "O=/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/u-boot-build",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "olddefconfig"
+      ],
+      "returncode": 0,
+      "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/olddefconfig.log"
+    },
+    {
+      "command": [
+        "env",
+        "PYTHONPATH=/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-firmware-r1/host-tools",
+        "make",
+        "-C",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-firmware-r1/u-boot-source",
+        "O=/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/u-boot-build",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "-j4",
+        "DTC=/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-firmware-r1/host-tools/dtc",
+        "ROCKCHIP_TPL=/home/mzh/gpu/opencca/opencca-assets/rk3588/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.16.bin",
+        "BL31=/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/firmware/bl31.elf",
+        "RMM=/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/firmware/tf-rmm.elf"
+      ],
+      "returncode": 0,
+      "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/build.log"
+    },
+    {
+      "command": [
+        "python3",
+        "opencca/scripts/check-firmware-layout.py",
+        "--rmm",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/firmware/tf-rmm.elf",
+        "--uboot",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/firmware/u-boot"
+      ],
+      "returncode": 0,
+      "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/layout.log"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check/check-rmm-firmware.py",
+        "--rmm",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/firmware/tf-rmm.elf",
+        "--fit",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/firmware/u-boot.itb"
+      ],
+      "returncode": 0,
+      "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/firmware-package/fit.log"
+    }
+  ],
+  "hardware": "NOT_RUN",
+  "sha256": {
+    "tf-rmm.elf": "222396edc90bd7bec0489265fba18cc6acb71d769c9d0b30a909d0d15cf05717",
+    "idbloader.img": "9ebd6d160311fbc7f429174655c271492cdb6f62af9dc4661bfa92815edfa216",
+    "bl31.elf": "9ea06f7beda4254576d4c24cd20af145af6e5090fd9b9c09d36c68cd0b7941fd",
+    "u-boot": "6fabd8265d8aca3c9f537f5b71686bdd1610d34d6c7d75b9844aeb5288033667",
+    "u-boot.itb": "07f6b2147a2323750746c2420a8df79a9ffb53023cab76f838f3ee364971280b"
+  },
+  "reused_source_receipt": "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-firmware-r1/result.json",
+  "reused_source_receipt_sha256": "0c652c12aaf9359726525f1edafdf3fd36c22ff8f8dd95655cf4604ef71d2b86",
+  "rmm_receipt_sha256": "babdb11bdfe669db94a7cd7a31419f2fe7bb026fa4389fa001c0d8444a0b6d44"
+}

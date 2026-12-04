@@ -1,0 +1,307 @@
+--- a/Linux-Host-GPU/arch/arm64/include/asm/rmi_smc.h
++++ b/Linux-Host-GPU/arch/arm64/include/asm/rmi_smc.h
+@@ -52,6 +52,7 @@
+ #define RMI_OPENCCA_GPU_POWER_OFF	5
+ #define RMI_OPENCCA_GPU_POWER_ON		6
+ #define RMI_OPENCCA_GPU_PRIVATE_RECLAIM	7
++#define RMI_OPENCCA_GPU_NATIVE_HANDOFF 8U
+ /* GPU_PM reclaim: a0=RMI transport status, a1=device state, a2=private status.
+  * INCOMPLETE is successful bounded work, never permission to free pages.
+  */
+--- a/Linux-Host-GPU/arch/arm64/include/asm/kvm_host.h
++++ b/Linux-Host-GPU/arch/arm64/include/asm/kvm_host.h
+@@ -362,6 +362,8 @@
+ 	struct kvm_smccc_features smccc_feat;
+ 	struct maple_tree smccc_filter;
+ 	struct pmthor_gpu_session *gpu_session;
++	/* Retry bookkeeping only; RMM is authoritative for native handoff. */
++	bool gpu_handoff_pending;
+ 
+ 	/*
+ 	 * Emulated CPU ID registers per VM
+--- a/Linux-Host-GPU/arch/arm64/kvm/mmu.c
++++ b/Linux-Host-GPU/arch/arm64/kvm/mmu.c
+@@ -2415,11 +2415,43 @@
+ 	static const u64 gpu_mmio_size = 0x200000;
+ 	bool new_gpu_session;
+ 
++	if (size == 0 && !kvm_is_realm(kvm))
++		return -EINVAL;
+ 	if (kvm_is_realm(kvm)) {
+ 		struct realm *realm = &kvm->arch.realm;
+ 		u64 shared_bit = BIT_ULL(realm->ia_bits - 1);
+ 		unsigned long memattr = PTE_S2_MEMATTR(MT_S2_FWB_DEVICE_nGnRE);
+ 		phys_addr_t rd_phys = virt_to_phys(realm->rd);
++
++		/* Existing MMIO ioctl, native Realm GPU release form. The device
++		 * FD is closed by the VMM first; the RD/CPU VM remain alive. RMM
++		 * independently verifies this exact owner and actual revocation.
++		 */
++		if (addr == gpu_mmio_base && size == 0) {
++			if (!realm->rd)
++				return -EINVAL;
++			if (!kvm->arch.gpu_session &&
++			    !kvm->arch.gpu_handoff_pending)
++				return 0;
++			kvm->arch.gpu_handoff_pending = true;
++			arm_smccc_1_1_smc(SMC_RMI_OPENCCA_GPU_PM,
++					  RMI_OPENCCA_GPU_NATIVE_HANDOFF,
++					  rd_phys, 0, 0, 0, 0, 0, &smc_res);
++			if (smc_res.a0 != RMI_SUCCESS)
++				return -EPERM;
++			/* Reset/revocation is real before dropping any old pins. */
++			if (kvm->arch.gpu_session) {
++				pmthor_gpu_put_vm_session(kvm->arch.gpu_session);
++				kvm->arch.gpu_session = NULL;
++			}
++			arm_smccc_1_1_smc(SMC_RMI_OPENCCA_GPU_PM,
++					  RMI_OPENCCA_GPU_NATIVE_HANDOFF,
++					  rd_phys, 1, 0, 0, 0, 0, &smc_res);
++			if (smc_res.a0 != RMI_SUCCESS)
++				return -EIO;
++			kvm->arch.gpu_handoff_pending = false;
++			return 0;
++		}
+ 
+ 		if (addr >= shared_bit || size > shared_bit ||
+ 		    addr + size < addr || addr + size > shared_bit)
+--- a/firecracker/Firecracker-CCA-MZH/src/vmm/src/lib.rs
++++ b/firecracker/Firecracker-CCA-MZH/src/vmm/src/lib.rs
+@@ -329,6 +329,8 @@
+     pio_device_manager: PortIODeviceManager,
+     acpi_device_manager: ACPIDeviceManager,
+     gpu_passthrough_manager: Option<GpuPassthroughManager>,
++    // Explicit experimental mode: reserve FDT device, acquire only at runtime.
++    gpu_runtime_handoff: bool,
+ }
+ 
+ impl Vmm {
+--- a/firecracker/Firecracker-CCA-MZH/src/vmm/src/builder.rs
++++ b/firecracker/Firecracker-CCA-MZH/src/vmm/src/builder.rs
+@@ -68,7 +68,7 @@
+ #[cfg(target_arch = "aarch64")]
+ use linux_loader::loader::pe::PE as Loader;
+ use linux_loader::loader::KernelLoader;
+-use log::info;
++use log::{info, warn};
+ #[cfg(target_arch = "x86_64")]
+ use std::convert::TryFrom;
+ use std::env;
+@@ -249,6 +249,7 @@
+         pio_device_manager,
+         acpi_device_manager,
+         gpu_passthrough_manager: None,
++        gpu_runtime_handoff: false,
+     };
+ 
+     Ok((vmm, vcpus))
+@@ -354,7 +355,9 @@
+         kvm,
+         vm,
+     )?;
+-    if vm_resources.machine_config.gpu_passthrough {
++    vmm.gpu_runtime_handoff = is_realm && vm_resources.machine_config.gpu_passthrough
++        && matches!(env::var("FC_GPU_RUNTIME_HANDOFF").as_deref(), Ok("1"));
++    if vm_resources.machine_config.gpu_passthrough && !vmm.gpu_runtime_handoff {
+         let skip_irq = is_realm
+             && matches!(
+                 env::var(TRUSTED_GPU_REALM_SKIP_IRQ_ENV).as_deref(),
+@@ -1233,7 +1236,7 @@
+             .map(|cpu| cpu.kvm_vcpu.get_mpidr())
+             .collect();
+         let cmdline = boot_cmdline.as_cstring()?;
+-        let has_gpu_passthrough = vmm.has_gpu_passthrough();
++        let has_gpu_passthrough = vmm.has_gpu_passthrough() || vmm.gpu_runtime_handoff;
+         crate::arch::aarch64::configure_system(
+             &vmm.guest_memory,
+             cmdline,
+@@ -1411,6 +1414,54 @@
+     }
+ }
+ 
++
++#[cfg(target_arch = "aarch64")]
++impl Vmm {
++    pub(crate) fn acquire_gpu_passthrough(&mut self) -> std::io::Result<()> {
++        if !self.gpu_runtime_handoff {
++            return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied,
++                "GPU runtime handoff was not enabled for this Realm"));
++        }
++        if self.gpu_passthrough_manager.is_some() {
++            return Err(std::io::Error::from_raw_os_error(libc::EBUSY));
++        }
++        let manager = gpu_irq_init(&self.vm, false)
++            .map_err(|error| std::io::Error::other(error.to_string()))?
++            .ok_or_else(|| std::io::Error::from_raw_os_error(libc::EBUSY))?;
++        if let Err(error) = gpu_mmio_init(&self.vm) {
++            let _ = manager.detach_from_kvm(&self.vm.fd());
++            drop(manager);
++            if let Err(cleanup) = self.vm.fd().set_mmio_region(0xfb000000, 0) {
++                warn!("Native GPU acquisition cleanup remains pending: {}", cleanup);
++            }
++            return Err(std::io::Error::other(error.to_string()));
++        }
++        self.gpu_passthrough_manager = Some(manager);
++        Ok(())
++    }
++
++    pub(crate) fn release_gpu_passthrough(&mut self) -> std::io::Result<()> {
++        if !self.gpu_runtime_handoff {
++            return Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied,
++                "GPU runtime handoff was not enabled for this Realm"));
++        }
++        let irq_error = self.gpu_passthrough_manager.take().and_then(|manager| {
++            let result = manager.detach_from_kvm(&self.vm.fd()).err();
++            // Close the device FD before dropping the KVM session/pins.
++            drop(manager);
++            result
++        });
++        // Also run for a retry with no manager: partial effects are retained
++        // by KVM/RMM until the actual two-phase native retirement commits.
++        self.vm.fd().set_mmio_region(0xfb000000, 0)
++            .map_err(std::io::Error::from)?;
++        if let Some(error) = irq_error {
++            return Err(error);
++        }
++        Ok(())
++    }
++}
++
+ #[cfg(test)]
+ pub(crate) mod tests {
+     use std::io::Write;
+@@ -1533,6 +1584,7 @@
+             pio_device_manager,
+             acpi_device_manager,
+             gpu_passthrough_manager,
++            gpu_runtime_handoff: false,
+         }
+     }
+ 
+--- a/firecracker/Firecracker-CCA-MZH/src/vmm/src/rpc_interface.rs
++++ b/firecracker/Firecracker-CCA-MZH/src/vmm/src/rpc_interface.rs
+@@ -84,6 +84,12 @@
+     PatchMMDS(Value),
+     /// Pause the guest, by pausing the microVM VCPUs.
+     Pause,
++    /// Acquire the reserved native GPU for an experimental Realm.
++    #[cfg(target_arch = "aarch64")]
++    GpuAcquire,
++    /// Release native GPU ownership while preserving the Realm CPU state.
++    #[cfg(target_arch = "aarch64")]
++    GpuRelease,
+     /// Repopulate the MMDS contents.
+     PutMMDS(Value),
+     /// Configure the guest vCPU features.
+@@ -126,6 +132,8 @@
+ /// Wrapper for all errors associated with VMM actions.
+ #[derive(Debug, thiserror::Error, displaydoc::Display)]
+ pub enum VmmActionError {
++    /// GPU runtime handoff failed: {0}
++    GpuPassthrough(String),
+     /// Balloon config error: {0}
+     BalloonConfig(#[from] BalloonConfigError),
+     /// Boot source error: {0}
+@@ -436,6 +444,8 @@
+             StartMicroVm => self.start_microvm(),
+             UpdateMachineConfiguration(config) => self.update_machine_config(config),
+             SetEntropyDevice(config) => self.set_entropy_device(config),
++            #[cfg(target_arch = "aarch64")]
++            GpuAcquire | GpuRelease => Err(VmmActionError::OperationNotSupportedPreBoot),
+             // Operations not allowed pre-boot.
+             CreateSnapshot(_)
+             | FlushMetrics
+@@ -654,6 +664,12 @@
+                 self.vmm.lock().expect("Poisoned lock").version(),
+             )),
+             PatchMMDS(value) => self.patch_mmds(value),
++            #[cfg(target_arch = "aarch64")]
++            GpuAcquire => self.vmm.lock().expect("Poisoned lock").acquire_gpu_passthrough()
++                .map(|_| VmmData::Empty).map_err(|error| VmmActionError::GpuPassthrough(error.to_string())),
++            #[cfg(target_arch = "aarch64")]
++            GpuRelease => self.vmm.lock().expect("Poisoned lock").release_gpu_passthrough()
++                .map(|_| VmmData::Empty).map_err(|error| VmmActionError::GpuPassthrough(error.to_string())),
+             Pause => self.pause(),
+             PutMMDS(value) => self.put_mmds(value),
+             Resume => self.resume(),
+--- a/firecracker/Firecracker-CCA-MZH/src/firecracker/src/api_server/request/actions.rs
++++ b/firecracker/Firecracker-CCA-MZH/src/firecracker/src/api_server/request/actions.rs
+@@ -16,6 +16,10 @@
+ #[derive(Debug, Deserialize, Serialize)]
+ enum ActionType {
+     FlushMetrics,
++    #[cfg(target_arch = "aarch64")]
++    GpuAcquire,
++    #[cfg(target_arch = "aarch64")]
++    GpuRelease,
+     InstanceStart,
+     SendCtrlAltDel,
+ }
+@@ -35,6 +39,10 @@
+     })?;
+ 
+     match action_body.action_type {
++        #[cfg(target_arch = "aarch64")]
++        ActionType::GpuAcquire => Ok(ParsedRequest::new_sync(VmmAction::GpuAcquire)),
++        #[cfg(target_arch = "aarch64")]
++        ActionType::GpuRelease => Ok(ParsedRequest::new_sync(VmmAction::GpuRelease)),
+         ActionType::FlushMetrics => Ok(ParsedRequest::new_sync(VmmAction::FlushMetrics)),
+         ActionType::InstanceStart => Ok(ParsedRequest::new_sync(VmmAction::StartMicroVm)),
+         ActionType::SendCtrlAltDel => {
+--- a/Linux-Host-GPU/virt/kvm/kvm_main.c
++++ b/Linux-Host-GPU/virt/kvm/kvm_main.c
+@@ -2146,17 +2146,23 @@
+ static int kvm_vm_ioctl_set_mmio_region(struct kvm *kvm,
+ 					struct kvm_mmio_region *mmio_region)
+ {
++	int ret;
+ 	pr_info("[MZH]kvm_vm_ioctl_set_mmio_region addr:%llx\tsize:%llx",
+ 		mmio_region->guest_phys_addr, mmio_region->memory_size);
+ 	if (mmio_region->guest_phys_addr == 0 ||
+-	    mmio_region->memory_size == 0) {
++	    (mmio_region->memory_size == 0 &&
++	     mmio_region->guest_phys_addr != 0xfb000000ULL)) {
+ 		return -EINVAL;
+ 	}
+ 	if (!IS_ALIGNED(mmio_region->guest_phys_addr, PAGE_SIZE) ||
+ 	    !IS_ALIGNED(mmio_region->memory_size, PAGE_SIZE)) {
+ 		return -EINVAL;
+ 	}
+-	return kvm_arch_set_mmio_region(kvm, mmio_region);
++	/* Serialize acquire/release and native-session pointer retirement. */
++	mutex_lock(&kvm->slots_lock);
++	ret = kvm_arch_set_mmio_region(kvm, mmio_region);
++	mutex_unlock(&kvm->slots_lock);
++	return ret;
+ }
+ 
+ // static int kvm_set_irq_pass(struct kvm *kvm, struct kvm_irq_pass *irq_pass)
+--- a/firecracker/Firecracker-CCA-MZH/src/vmm/src/pmthor.rs
++++ b/firecracker/Firecracker-CCA-MZH/src/vmm/src/pmthor.rs
+@@ -71,7 +71,7 @@
+         };
+ 
+         let ret =
+-            unsafe { libc::ioctl(self.file.as_raw_fd(), PMTHOR_IOCTL_SET_IRQS, &payload.hdr) };
++            unsafe { libc::ioctl(self.file.as_raw_fd(), PMTHOR_IOCTL_SET_IRQS as _, &payload.hdr) };
+ 
+         if ret < 0 {
+             return Err(io::Error::last_os_error());
+@@ -88,7 +88,7 @@
+             count: 0,
+         };
+ 
+-        let ret = unsafe { libc::ioctl(self.file.as_raw_fd(), PMTHOR_IOCTL_SET_IRQS, &hdr) };
++        let ret = unsafe { libc::ioctl(self.file.as_raw_fd(), PMTHOR_IOCTL_SET_IRQS as _, &hdr) };
+ 
+         if ret < 0 {
+             return Err(io::Error::last_os_error());
+@@ -126,7 +126,7 @@
+             count: 0,
+         };
+ 
+-        let ret = unsafe { libc::ioctl(self.file.as_raw_fd(), PMTHOR_IOCTL_SET_IRQS, &hdr) };
++        let ret = unsafe { libc::ioctl(self.file.as_raw_fd(), PMTHOR_IOCTL_SET_IRQS as _, &hdr) };
+ 
+         if ret < 0 {
+             return Err(io::Error::last_os_error());

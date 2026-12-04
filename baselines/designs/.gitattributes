@@ -1,0 +1,4 @@
+# Preserve exact patch context and byte-identical source receipts.
+**/*.patch -text -whitespace
+retained-text/** -text -whitespace
+system-realm-q50-k1-r1/cargo/**/rust-toolchain.toml -text -whitespace

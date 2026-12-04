@@ -1,0 +1,397 @@
+{
+  "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-cycle.sh": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-cycle.sh",
+    "sha256": "dd33887e2f94e337fb7b6058af95fd786a0cf65a3dd994f2e2a3aa2b1999a0b0",
+    "size_bytes": 3450
+  },
+  "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-guest.sh": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-guest.sh",
+    "sha256": "4a903641674c7189700e60476369813219a39c613bebc668e816946a28a0a78f",
+    "size_bytes": 3889
+  },
+  "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-remote.py": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/formal-remote.py",
+    "sha256": "4476a051894bec5e20fef89d2fb83572c2228e2e1d5c491dd82dcb0e4f46e8fa",
+    "size_bytes": 22406
+  },
+  "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/guest-client.config": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/guest-client.config",
+    "sha256": "8f2a90a9250fed95143d4a8d0d499dd49f7ab89a9f56dc16e81db0520d029a97",
+    "size_bytes": 301934
+  },
+  "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/guest-proxy.config": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/guest-proxy.config",
+    "sha256": "bd1b2751439c1d853233db7cfb451ccda62356f134b81d7a85bc52daa76e9891",
+    "size_bytes": 301781
+  },
+  "build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/host.config": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-normal-kvm-20261202/run-inputs/formal-final-v3/host.config",
+    "sha256": "87f30afabaad65d94a331e8e07f8624a600c1e090888986e548aa50935a693f8",
+    "size_bytes": 303965
+  },
+  "build/gpu-1170-struct-opt-20261203/final/C03-runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-struct-opt-20261203/final/C03-runner.py",
+    "sha256": "ff00ddbf0fc23837f7eef5d06dc366525a56160cc8966bf7ee8251c54e44898b",
+    "size_bytes": 78725
+  },
+  "build/gpu-1170-struct-opt-20261203/final/C09-runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-struct-opt-20261203/final/C09-runner.py",
+    "sha256": "b91db2afe53265287b9dbfc22a16e41d01435b2596c13bee019090705b8a18c9",
+    "size_bytes": 78719
+  },
+  "build/gpu-1170-struct-opt-20261203/final/compute-runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-struct-opt-20261203/final/compute-runner.py",
+    "sha256": "a0ad3085b320655bf8a2a805acc85344b0139ae9be534860fb5713835443d9fc",
+    "size_bytes": 65885
+  },
+  "build/gpu-1170-struct-opt-20261203/final/gate720-runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-struct-opt-20261203/final/gate720-runner.py",
+    "sha256": "3c365c4cec0867b01d479b54a3863519e57fcc48be590348d911f158b7f7b321",
+    "size_bytes": 80307
+  },
+  "build/gpu-1170-struct-opt-20261203/run-stage2-body.py": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-struct-opt-20261203/run-stage2-body.py",
+    "sha256": "a63262af97fe073491d5304962234eb7c08ceb5ed6eeca0108cd4dd07ae5b4de",
+    "size_bytes": 7651
+  },
+  "build/gpu-1170-struct-opt-20261203/run-stage2.py": {
+    "path": "baselines/designs/retained-text/build/gpu-1170-struct-opt-20261203/run-stage2.py",
+    "sha256": "2c933f734ba7f3a79b0b42ba46b02d6ff773c15c569306b96183d1ea30a83eda",
+    "size_bytes": 875
+  },
+  "build/gpu-comprehensive-20261114/build-udmabuf-host-r1.py": {
+    "path": "baselines/designs/retained-text/build/gpu-comprehensive-20261114/build-udmabuf-host-r1.py",
+    "sha256": "38b565df82c0402b0313e953e1ba1f491cdbb1cb6e5b6e8e1f0b980f3c0932b9",
+    "size_bytes": 3110
+  },
+  "build/gpu-comprehensive-20261114/kernel_log_window.py": {
+    "path": "baselines/designs/retained-text/build/gpu-comprehensive-20261114/kernel_log_window.py",
+    "sha256": "ec3e289b010038591b63504aa9bf9d3b0e9fa8be76fd88f6cfbb0d43c435d133",
+    "size_bytes": 1552
+  },
+  "build/gpu-comprehensive-20261114/remote-common-r2.py": {
+    "path": "baselines/designs/retained-text/build/gpu-comprehensive-20261114/remote-common-r2.py",
+    "sha256": "10144c0c6595052cafbb69f16f12fd38efce21fb60bcf956a5b61bd85a47da9d",
+    "size_bytes": 8228
+  },
+  "build/gpu-comprehensive-20261114/stage-venus-server-r1.py": {
+    "path": "baselines/designs/retained-text/build/gpu-comprehensive-20261114/stage-venus-server-r1.py",
+    "sha256": "f791e0f4a6a39716821965d105e8fa7633bec73df7ea6c5295ab1ccf83be3e0f",
+    "size_bytes": 3438
+  },
+  "build/gpu-comprehensive-20261114/venus-server-runtime-r2.py": {
+    "path": "baselines/designs/retained-text/build/gpu-comprehensive-20261114/venus-server-runtime-r2.py",
+    "sha256": "5a733a54f71cd6c6f7bc2744269c524ff76df33978c2797b4c9901282526548a",
+    "size_bytes": 4150
+  },
+  "build/gpu-comprehensive-20261114/verified_artifact_transfer.py": {
+    "path": "baselines/designs/retained-text/build/gpu-comprehensive-20261114/verified_artifact_transfer.py",
+    "sha256": "d66ac5094b5cb259b8a4f38a923f315c33544512b27a9eee0266820844378804",
+    "size_bytes": 2201
+  },
+  "build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/completion-graphics-assets-v3/shared/runner.py",
+    "sha256": "2b98c1d0883a49bf132dae13aef959f25e90e32719dc49cfcc3241f09f6f0b6a",
+    "size_bytes": 95826
+  },
+  "build/gpu-dual-expanded-20261127/completion-terrain-only-body-20261203.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/completion-terrain-only-body-20261203.py",
+    "sha256": "0bd15ef17d092fe2ba5b65858a9fae7ed866f8dbb080ece361097b3ad863539e",
+    "size_bytes": 3100
+  },
+  "build/gpu-dual-expanded-20261127/native-classification-core-nvhe.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/native-classification-core-nvhe.py",
+    "sha256": "3092b37a1d03c4b7ea6442f63bd4b74f4d00b3cfcf6c2f95ae75d63a4d4382f9",
+    "size_bytes": 6390
+  },
+  "build/gpu-dual-expanded-20261127/native-completion-graphics-nvhe-v3.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/native-completion-graphics-nvhe-v3.py",
+    "sha256": "a77d0cd416570f2f714de2d2c7d3ea8c3b388dfe80ba69f2b4f10b97edc54b2b",
+    "size_bytes": 6507
+  },
+  "build/gpu-dual-expanded-20261127/native-detection-core-nvhe-v1.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/native-detection-core-nvhe-v1.py",
+    "sha256": "e748fe90f72c29136ede57956cec079be5c8926369cffb973b0a41ecce4242ed",
+    "size_bytes": 6502
+  },
+  "build/gpu-dual-expanded-20261127/native-graphics-accounting-nvhe.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/native-graphics-accounting-nvhe.py",
+    "sha256": "e0ade687e5da89ac467862fe43d0e2ad376d9f126f596385655a8c50ce7d9929",
+    "size_bytes": 6504
+  },
+  "build/gpu-dual-expanded-20261127/native-m01-full-role-nvhe-v1.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/native-m01-full-role-nvhe-v1.py",
+    "sha256": "f8730e3f83f50e1a87982c95a413d5ed2dfad8b460ff7062efd373bb7a932e39",
+    "size_bytes": 6387
+  },
+  "build/gpu-dual-expanded-20261127/run-host-completion-graphics-v3.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-host-completion-graphics-v3.py",
+    "sha256": "758733afed4a510c9a875fcf230de16888bde6defe60f92beee161a97f9e3c58",
+    "size_bytes": 4493
+  },
+  "build/gpu-dual-expanded-20261127/run-host-graphics-accounting.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-host-graphics-accounting.py",
+    "sha256": "822d51ae6ef0d720b246c75fb55884605b9af5afd74ac49b2a6dd8198122a62b",
+    "size_bytes": 3705
+  },
+  "build/gpu-dual-expanded-20261127/run-m01-full-role-group-v1.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-m01-full-role-group-v1.py",
+    "sha256": "7445c8c8462aa5f27f50c5d72cfafcc0811ebbf40ebd022d59bbc72b01bb3621",
+    "size_bytes": 3107
+  },
+  "build/gpu-dual-expanded-20261127/run-m01-full-role-group-v2.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-m01-full-role-group-v2.py",
+    "sha256": "0f1675f278030ded8fec9f2563fa6b4c7d61668dc7d5814328ebda0851761f1d",
+    "size_bytes": 3107
+  },
+  "build/gpu-dual-expanded-20261127/run-m01-fullcount-study-v3-2blocks.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-m01-fullcount-study-v3-2blocks.py",
+    "sha256": "718f732c6e252453cd64110c42d32175fc2a3db92086969b3c2b1be77d13cf5a",
+    "size_bytes": 10887
+  },
+  "build/gpu-dual-expanded-20261127/run-m01-fullcount-study-v3.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-m01-fullcount-study-v3.py",
+    "sha256": "f168a735c2a1363a33e686513bd25891336a5e292807442c2680baffea767855",
+    "size_bytes": 10883
+  },
+  "build/gpu-dual-expanded-20261127/run-native-detection-v2.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-native-detection-v2.py",
+    "sha256": "5040e51f10e74a2c2d365b62b14c78bfe67ad6d3acf41a329be9793c126e4df8",
+    "size_bytes": 4953
+  },
+  "build/gpu-dual-expanded-20261127/run-native-model-perf.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-native-model-perf.py",
+    "sha256": "0e9cc2092b2f3d1e4667c6b0a68a04307714fdc711643bc5bc0325bb803df191",
+    "size_bytes": 5054
+  },
+  "build/gpu-dual-expanded-20261127/run-shared-c03-diagnostic-20261203.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-shared-c03-diagnostic-20261203.py",
+    "sha256": "8301fe42cde58b88fccc5600df5442af38016726a19a66d60f6b18fa6f5ff79c",
+    "size_bytes": 2521
+  },
+  "build/gpu-dual-expanded-20261127/run-shared-completion-graphics-v3.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-shared-completion-graphics-v3.py",
+    "sha256": "c21d93f695b16dd03f89577547050243f919ce8d4f3d2a49c42bb0eff9770678",
+    "size_bytes": 3191
+  },
+  "build/gpu-dual-expanded-20261127/run-shared-detection-v3.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-shared-detection-v3.py",
+    "sha256": "596108ecf99960481a4bf08984b53e3efee637b6ba6be7f3ab58d1c41139ff12",
+    "size_bytes": 2500
+  },
+  "build/gpu-dual-expanded-20261127/run-shared-graphics-accounting.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-shared-graphics-accounting.py",
+    "sha256": "e736ab42a68101a6fcef8be1265522d2c7bf2bbe740788d0362f12aa8f12316c",
+    "size_bytes": 2373
+  },
+  "build/gpu-dual-expanded-20261127/run-shared-mixed-v3.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-shared-mixed-v3.py",
+    "sha256": "a9766e532269585fe462d0a2248c2d001cfc8d9116b2524a7b97bf23d7d1db83",
+    "size_bytes": 4261
+  },
+  "build/gpu-dual-expanded-20261127/run-shared-model-perf-v2.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-shared-model-perf-v2.py",
+    "sha256": "167ff769edc8bf2b3e1f26a9a49443d97926135bf046450db3068a6a15da3cab",
+    "size_bytes": 2507
+  },
+  "build/gpu-dual-expanded-20261127/run-system-dual.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-system-dual.py",
+    "sha256": "d9321eba883c5a17ee41b58ac9edce0efc4067aca26c038e973494042d991cae",
+    "size_bytes": 14340
+  },
+  "build/gpu-dual-expanded-20261127/run-venus-detection-v2.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-venus-detection-v2.py",
+    "sha256": "e833d19b40c889386e0585015eec26d5df8ad77554bcf3c26fe6e6e9a1b64b63",
+    "size_bytes": 4461
+  },
+  "build/gpu-dual-expanded-20261127/run-venus-model-perf.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-venus-model-perf.py",
+    "sha256": "c1987b05bcdc8bd615791d7b2d6b8b14d6cdf886d2e8e2a628b7c5ad1cf9e126",
+    "size_bytes": 4440
+  },
+  "build/gpu-dual-expanded-20261127/run-virgl-completion-graphics-v3.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-virgl-completion-graphics-v3.py",
+    "sha256": "bb1f532aa193eae7178d99c78383bc3d07b63963cb88e35d298107575807d6af",
+    "size_bytes": 5083
+  },
+  "build/gpu-dual-expanded-20261127/run-virgl-graphics-accounting.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/run-virgl-graphics-accounting.py",
+    "sha256": "d889a453ba541ce88915655a3d1e83c457d8facd704b1c7f11f83ae2243c339c",
+    "size_bytes": 4121
+  },
+  "build/gpu-dual-expanded-20261127/shared-detection-v3/D01/shared/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/shared-detection-v3/D01/shared/runner.py",
+    "sha256": "fcb03709355e6912b3eefc24be82cdbbe3a5e82e35e15253fbc18f0079dd061c",
+    "size_bytes": 91983
+  },
+  "build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/shared-graphics-accounting-v1/shared/runner.py",
+    "sha256": "3c365c4cec0867b01d479b54a3863519e57fcc48be590348d911f158b7f7b321",
+    "size_bytes": 80307
+  },
+  "build/gpu-dual-expanded-20261127/shared-mixed-v3/shared/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/shared-mixed-v3/shared/runner.py",
+    "sha256": "764870b22c5ce41689260ad4da7eb869cdf2ffa95b4c7951171e5990bf847c41",
+    "size_bytes": 110916
+  },
+  "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C01/shared/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/shared-model-perf-v2/C01/shared/runner.py",
+    "sha256": "5356cbef4ea939c807ee473d2f0387b6b0e28191270571a72d391f38dd2881f7",
+    "size_bytes": 78732
+  },
+  "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C02/shared/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/shared-model-perf-v2/C02/shared/runner.py",
+    "sha256": "e5b843aa80f3545662ff635850f1da98a354c2955987c578b03c5f6e75dee965",
+    "size_bytes": 78730
+  },
+  "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/shared-model-perf-v2/C03/shared/runner.py",
+    "sha256": "ff00ddbf0fc23837f7eef5d06dc366525a56160cc8966bf7ee8251c54e44898b",
+    "size_bytes": 78725
+  },
+  "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C04/shared/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/shared-model-perf-v2/C04/shared/runner.py",
+    "sha256": "edf944ae51c8fed8d89ed3d4a456fa9eb847b8e40f2732b68c87fce1b976d2dd",
+    "size_bytes": 78725
+  },
+  "build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/shared-model-perf-v2/C09/shared/runner.py",
+    "sha256": "b91db2afe53265287b9dbfc22a16e41d01435b2596c13bee019090705b8a18c9",
+    "size_bytes": 78719
+  },
+  "build/gpu-dual-expanded-20261127/system-m01-full-role-cohort-v2.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/system-m01-full-role-cohort-v2.py",
+    "sha256": "03e966a495c233b6e865df2b970588e47c1301a76acc03764c54926b148ea323",
+    "size_bytes": 5564
+  },
+  "build/gpu-dual-expanded-20261127/venus-classification-core-nvhe.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/venus-classification-core-nvhe.py",
+    "sha256": "68012ebed67637a88a57a59836df7c77c6e23df262c82c643f54e16ba88810a5",
+    "size_bytes": 9073
+  },
+  "build/gpu-dual-expanded-20261127/venus-detection-core-nvhe-v1.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/venus-detection-core-nvhe-v1.py",
+    "sha256": "951ebea298fd23b7729329603248dd465163c18fafacd6a370218e29f5bdd951",
+    "size_bytes": 9128
+  },
+  "build/gpu-dual-expanded-20261127/venus-m01-full-role-nvhe-v2.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/venus-m01-full-role-nvhe-v2.py",
+    "sha256": "dfe8617e43041459512e04992e42d5c91ba44cf51c7d21b0f8aadeb7330eaa86",
+    "size_bytes": 9070
+  },
+  "build/gpu-dual-expanded-20261127/virgl-completion-qualification-nvhe-v4.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/virgl-completion-qualification-nvhe-v4.py",
+    "sha256": "4d0de489a11d85cf298f979e3f472f9e2c49a5427a0851091ab40316de9ccb9d",
+    "size_bytes": 6512
+  },
+  "build/gpu-dual-expanded-20261127/virgl-graphics-accounting-nvhe.py": {
+    "path": "baselines/designs/retained-text/build/gpu-dual-expanded-20261127/virgl-graphics-accounting-nvhe.py",
+    "sha256": "0b08643dd4932ed0a856d66842197b899dcdead35326e86a0c604d27fc431982",
+    "size_bytes": 6510
+  },
+  "build/gpu-normal-kvm-opt12-20261203/reference/r5-final/deploy/sha256.json": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/reference/r5-final/deploy/sha256.json",
+    "sha256": "3f09dfcadd641606d8b3046b31c844dbc7fdd1423b391a03d954fb41fc9f88e9",
+    "size_bytes": 1273
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/artifact-registry.json": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/artifact-registry.json",
+    "sha256": "a3e32496bd9afe3548b3077726fef31402c56ad66fb4f104cceb72c8c4baf98c",
+    "size_bytes": 11933
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/formal-cycle.sh": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/formal-cycle.sh",
+    "sha256": "900f4dc87b0d5317fbe2eafa2324436483dc6a68659449e7e8e850c3444b21ff",
+    "size_bytes": 4568
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/formal-guest.sh": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/formal-guest.sh",
+    "sha256": "d3979dc2e1fd3e44c97dd8cf26a0d8eaae459353707c218fb193140b38ca732d",
+    "size_bytes": 4881
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/formal-remote.py": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/formal-remote.py",
+    "sha256": "bdf4ed34a9aa4980a3cb478166e239fa7a5993cfbb7addb76a7f2ef114a8a6ae",
+    "size_bytes": 29156
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/runtime.sha256": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r11-3c/runtime.sha256",
+    "sha256": "7d808a3faed61ee45029fac7835654c19e5585bf256d85c715c5573fce81be4c",
+    "size_bytes": 320
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/artifact-registry.json": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/artifact-registry.json",
+    "sha256": "a72a52ac25485fad6dcfa3f1cad83bfdeb0ef40069773f2e368116fc5038c559",
+    "size_bytes": 10424
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/formal-cycle.sh": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/formal-cycle.sh",
+    "sha256": "8825fe80ab47670deeca0c7042d22e80d7e29f4f01943a87460af5f7aadea959",
+    "size_bytes": 4568
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/formal-guest.sh": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/formal-guest.sh",
+    "sha256": "aa86af551c70e73adabd55560855fc150a30c096c07f1eaef068c1a49242fafc",
+    "size_bytes": 4310
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/formal-remote.py": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/formal-remote.py",
+    "sha256": "d514851e7f8bd18c30f543c8145aeb235c8f74efe8c597d65ce9c64f73fe2965",
+    "size_bytes": 30767
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/runtime.sha256": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r13-burst/runtime.sha256",
+    "sha256": "7d808a3faed61ee45029fac7835654c19e5585bf256d85c715c5573fce81be4c",
+    "size_bytes": 320
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/artifact-registry.json": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/artifact-registry.json",
+    "sha256": "0b031fc5cf90d3cd25a590198d3017991a2dc76836fe3b0bda26e50e33cc3579",
+    "size_bytes": 10437
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-cycle.sh": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-cycle.sh",
+    "sha256": "af84912851b03dbb02f11154f83eaf2d1758746e3852c398c52c2eb029d8db35",
+    "size_bytes": 4396
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-guest.sh": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-guest.sh",
+    "sha256": "4a903641674c7189700e60476369813219a39c613bebc668e816946a28a0a78f",
+    "size_bytes": 3889
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-remote.py": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-remote.py",
+    "sha256": "94cacf775c18c869d690acacfcde785e3a005b1809811b103d76d3c8a4d313c8",
+    "size_bytes": 23170
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/host.config": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/host.config",
+    "sha256": "87f30afabaad65d94a331e8e07f8624a600c1e090888986e548aa50935a693f8",
+    "size_bytes": 303965
+  },
+  "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime.sha256": {
+    "path": "baselines/designs/retained-text/build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime.sha256",
+    "sha256": "7d808a3faed61ee45029fac7835654c19e5585bf256d85c715c5573fce81be4c",
+    "size_bytes": 320
+  },
+  "build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-normalization-20261114/phase2/normalized-combination-r2/compute-runtime/runner.py",
+    "sha256": "a0ad3085b320655bf8a2a805acc85344b0139ae9be534860fb5713835443d9fc",
+    "size_bytes": 65885
+  },
+  "build/gpu-normalization-20261114/phase2/normalized-combination-r2/graphics-runtime/runner.py": {
+    "path": "baselines/designs/retained-text/build/gpu-normalization-20261114/phase2/normalized-combination-r2/graphics-runtime/runner.py",
+    "sha256": "a0ad3085b320655bf8a2a805acc85344b0139ae9be534860fb5713835443d9fc",
+    "size_bytes": 65885
+  },
+  "build/gpu-timeslice-20261114/manage-handoff-stack.py": {
+    "path": "baselines/designs/retained-text/build/gpu-timeslice-20261114/manage-handoff-stack.py",
+    "sha256": "881178fe6aedc749c0eed36aa0403f1f502ba2de853424db66255d7b62af9315",
+    "size_bytes": 9571
+  },
+  "build/render-shared-task-lifecycle.py": {
+    "path": "baselines/designs/retained-text/build/render-shared-task-lifecycle.py",
+    "sha256": "cdc2d612b2ac57f893a994521b427f91a243f812a790ac91f7864b0c0b26765a",
+    "size_bytes": 8384
+  }
+}

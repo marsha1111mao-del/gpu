@@ -1,0 +1,43 @@
+{
+  "status": "PASS_ISOLATED_HOST_VMM_ARM64_BUILDS_RUNTIME_TEST_PENDING",
+  "changed_files": {
+    "Linux-Host-GPU/arch/arm64/include/asm/rmi_smc.h": {
+      "before": "842c00f8ee32b67be2eb434cbc375ec75c615f5a2561605ed6f74af76aa5ceb5",
+      "after": "6348182bbbcf13167e87dc52b269002cd8189e95443a2bf11631976bcf2866ba"
+    },
+    "Linux-Host-GPU/arch/arm64/include/asm/kvm_host.h": {
+      "before": "8d5f5b93dce9aae74afc9d116c024e189245aa63212f2f81527a83ed45bb50e6",
+      "after": "0a72ae57745538e26c287993c320688da851a9a86a08d74c75e04778351e63da"
+    },
+    "Linux-Host-GPU/arch/arm64/kvm/mmu.c": {
+      "before": "df80e98312b1ada7f8946d7b400b122b81f6cdd2e43d50773d7d81fd7316c347",
+      "after": "b3885cc39271b3b50492acb00314f93e3f6a06fd3ddefdd7af003960b33cba2e"
+    },
+    "firecracker/Firecracker-CCA-MZH/src/vmm/src/lib.rs": {
+      "before": "0c74ad9fc0e2fe82d22c5153e7a7621efacb9ec7c697cc471a16c075285f0542",
+      "after": "d00d549ff81f7a0d3c9e007c9aa7defeedd654895c37b5549d5e797f654a32bf"
+    },
+    "firecracker/Firecracker-CCA-MZH/src/vmm/src/builder.rs": {
+      "before": "33970e13ad4f6137d19067be78942fc43ffa24c78427d5b15abe502f42a0277d",
+      "after": "7d500dec14663f1b3a88a4b1ee20596a08e69c5616607e40b950f4607b352582"
+    },
+    "firecracker/Firecracker-CCA-MZH/src/vmm/src/rpc_interface.rs": {
+      "before": "0d0bff3f22a0c9f8ea28c149cbeb295389f2755c81d0209d5d59f58b703cd470",
+      "after": "0cc9b0d02ef0a57a8cc1aa072cebf954e3f9357b9b8f93adf18de433a67e3cba"
+    },
+    "firecracker/Firecracker-CCA-MZH/src/firecracker/src/api_server/request/actions.rs": {
+      "before": "c6d8eff19e9add6b51b6b945aac3a9324f66c8b8195078294cfbfd9664e49031",
+      "after": "838712b24366da8b24e21e1ffce10fb8d7f00c21a3620a990de087e64121e03c"
+    },
+    "Linux-Host-GPU/virt/kvm/kvm_main.c": {
+      "before": "a40c553e861dded4c788591b2f362063e03878388ba54e389cd5d8d8c5acfe1a",
+      "after": "17fe1ee698f4cda1738ce6dcb13766264bf6576f2c410b52dffc7b55ad6b2352"
+    },
+    "firecracker/Firecracker-CCA-MZH/src/vmm/src/pmthor.rs": {
+      "before": "3b3ea5a79b2dc22351c25ca02e016068ccf383972ffc4692c7051500abb135d0",
+      "after": "80d0b92bb577980724c50e3756bd0fed789d9a6268abc524d641443d96a3a5b2",
+      "purpose": "Unchanged ioctl0x40145001/payload; request type inferred for GNU/musl libc"
+    }
+  },
+  "scope": "Fixed accepted source snapshot plus explicit native runtime ownership hooks; primary source/runtime untouched. Cargo versions preserved with separately recorded aws-lc compatibility path patch."
+}

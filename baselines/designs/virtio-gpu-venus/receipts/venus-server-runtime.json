@@ -1,0 +1,28 @@
+{
+  "status": "PASS_PINNED_RENDER_SERVER_STAGED_DEPENDENCIES_PRESENT_NO_GPU_RUN",
+  "url": "https://deb.debian.org/debian/pool/main/v/virglrenderer/virgl-server_1.1.0-2_arm64.deb",
+  "package": "virgl-server",
+  "version": "1.1.0-2",
+  "architecture": "arm64",
+  "package_sha256": "de85c1afdfe6be09295e0bd15e1c90bfc1d7ad09641f6290a02da6f1266b42d3",
+  "package_sha_source": "RK apt-cache show exact version from configured Debian repository",
+  "server_local": "/home/mzh/gpu/build/gpu-comprehensive-20261114/venus-server-r1/package/usr/libexec/virgl_render_server",
+  "server_sha256": "380cccc3c9eeab4353510b3e8bcaf676553abeb9059c7a9c964853ce48e221b7",
+  "server_bytes": 1247368,
+  "remote_server": "/root/gpu-comprehensive/venus-server-r1/virgl_render_server",
+  "scope": "Official package helper only; no Host library, GPU driver, firmware or benchmark binary replacement. To be selected through supported RENDER_SERVER_EXEC_PATH.",
+  "Host_library_sha256": "26557ca02c0fc235e0bdf56b79b525ccf37e26dabe22d6e24c68a8522bb442ba",
+  "before": {
+    "version": "1.1.0-2",
+    "library_sha256": "26557ca02c0fc235e0bdf56b79b525ccf37e26dabe22d6e24c68a8522bb442ba",
+    "active_processes": [],
+    "system_default_server_exists": false
+  },
+  "staged": {
+    "server_sha256": "380cccc3c9eeab4353510b3e8bcaf676553abeb9059c7a9c964853ce48e221b7",
+    "dependencies": "\tlinux-vdso.so.1 (0x0000ffff9722f000)\n\tlibvulkan.so.1 => /lib/aarch64-linux-gnu/libvulkan.so.1 (0x0000ffff96fe0000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff96e20000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffff971e0000)\n",
+    "library_sha256": "26557ca02c0fc235e0bdf56b79b525ccf37e26dabe22d6e24c68a8522bb442ba"
+  },
+  "staging_run": "gpu-wide-venus-server-stage-r1-20261115",
+  "retention": "REPEAT_TEST: pinned helper for this experiment only; system package/default path unchanged"
+}

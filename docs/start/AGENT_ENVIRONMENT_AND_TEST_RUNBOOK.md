@@ -1,8 +1,10 @@
-# GPU 虚拟化：无上下文 Agent 环境部署与测试手册
+# GPU虚拟化：环境部署与测试手册
 
-版本：2026-10-15。所有控制机命令默认在仓库根目录执行；标注“Pi 上”或“RK 上”的命令只在对应设备执行。
+默认使用 [GPU 1170 主版本](../performance/00_ARCHITECTURE_AND_BASELINE.md)开展开发、测试和回归。GPU 1200 作为性能实验版本保留，专项复验时使用其匹配的冻结载荷。所有控制机命令默认在仓库根目录执行。早期阶段见[历史手册](../archive/20261114/AGENT_RUNBOOK_HISTORY_BEFORE_NORMALIZATION_20261114.md)。
 
-当前发布入口是[完整 720p 1170 分基线](../shared/CURRENT_BASELINE.md)。先按[发布复验步骤](../design/05-results.md#复验发布载荷)恢复成套镜像，第 8 节提供其他 Realm 工作负载的用法。普通 VM 的 32 项历史测试与 Native/ProxyClient 实验保留在历史记录中。
+三方扩展实验（174批）历史记录已归档至[2026-11-14归档](../archive/20261124/GPU_COMPREHENSIVE_EXPERIMENT_RESULTS_20261114.md)；最新四方案 140 轮正式评估、System Q 扫频与内存总表见[性能当前结果](../performance/04_CURRENT_RESULTS_AND_MEMORY.md)。这不提升MEM05或物理隔离的未验证范围。
+
+优化与回归不再运行Native性能基准，使用注明条件的历史分数。virtio-gpu对照的Host硬件后端须先核对独立nVHE前提和恢复方案，项目默认保持protected hVHE；两种模式信任边界不同。硬件操作仍走独占入口。
 
 ## 1. 目标、阅读顺序与证据边界
 
@@ -23,12 +25,10 @@
 - 本文是环境与执行流程的主入口。
 - [开发与产物管理](DEVELOPMENT_AND_ARTIFACT_HYGIENE.md)：资源检查、硬件测试独占入口、snapshot 保留与清理、日志回收。测试命令通过 `scripts/maintenance/lab-run.py --run-id <唯一ID> -- <下文测试命令>` 执行，整套回归只包一层。
 - [快速复现](FRESH_CLONE.md)：已有健康板端时的最短路径。
-- [Pi 刷机操作手册](RASPBERRY_PI_FLASH_RUNBOOK.md)：接线、Maskrom、串口、SD 操作细节。
+- [Pi 刷机操作手册](RASPBERRY_PI_FLASH_RUNBOOK.md)：Maskrom、串口、SD 刷写流程。
+- [硬件清单与接线图](HARDWARE_WIRING_GUIDE.md)：Rock 5B、树莓派、MOSFET 与串口硬件连线。
 - [载荷与来源](../../GPU-SFTP/ARTIFACTS.md)：归档、rootfs、NCNN/glmark 来源与重建要求。
-- [测试与 Bug 分析](../archive/20261018/history/PANTHOR_SHARED_GPU_FIX_VERIFICATION_20261015.md)：实现原理、修复原因和历史测试结果。
-- [仓库整理与验证记录](../archive/20261018/history/GPU_REPOSITORY_PUBLICATION_20261015.md)：本次发布的构建、完整回归及后续失败记录。
-
-2026-10-15 已有完整硬件回归 **32/32 通过**，基线 Host 为 `6.12.0-opencca-pmthor #10`。但之后额外的干净副本短回归在 `group-submit-syncpoint` 出现 `SYNCOBJ_WAIT_AFTER_GROUP_SUBMIT ... Timer expired`，尚未定位；因此不能宣称任意 clone 后全矩阵已经稳定通过。该失败不应被早先 PASS 覆盖。按用户要求，不再追加 rsync 验证。
+- 早期 2026-10-15/18 普通 VM 历史记录已归档至 [docs/archive/20261018/](../archive/20261018/README.md)，不作为当前测试配置依据。
 
 本次没有对空白实体 SD 重新执行整盘刷写。空白板部署章节整合了现有构建、镜像和刷机流程，需要现场完成并记录验证。普通 PC 只承担控制/构建；实际 GPU 测试依赖物理 RK3588 与匹配的 OpenCCA 环境。
 
@@ -38,31 +38,35 @@
 flowchart LR
     PC[Linux 控制机 / Git 与构建] -->|SSH / 文件同步| RK[RK3588 Host / KVM / pmthor]
     PC -->|SSH| PI[Raspberry Pi 刷机机]
-    PI -->|USB OTG / Maskrom| RK
-    PI -->|USB TTL / 电源与按键控制| RK
-    RK --> C[Client VM / Panthor frontend]
-    RK --> P[Proxy VM / Panthor backend]
-    C <-->|vmshm / RPC| P
-    P --> GPU[Mali GPU]
+    PI -->|USB OTG / UART / 电源| RK
+    RK --> C[Client Realm / 私有 BO 与本地 DRM]
+    RK --> P[Proxy Realm / 功能对象与编排]
+    C <-->|控制通道 / RPC| P
+    C -->|页面与任务授权| R[RMM / 可信 GPU 后端]
+    P -->|受限服务请求| R
+    R -->|页表 / 控制 / 完成检查| GPU[Mali GPU / 固件]
+    C <-->|获授权的私有数据访问| GPU
 ```
 
-| 组件 | 负责什么 | 核心源码或配置 |
+| 组件 | 当前负责什么 | 核心源码或配置 |
 | --- | --- | --- |
-| Host Linux | KVM、GPU 归属、Client 内存翻译、PFN 引用与 reset | `Linux-Host-GPU/` |
-| Client Linux | DRM/Panthor 前端、BO/VM/syncobj、提交转发 | `Linux-Guest-GPU/` |
-| Proxy Linux | 接收 RPC、调用真正的 Panthor/GPU | 同一 Guest 源码的 Proxy 配置 |
-| Firecracker | 启动 Realm，提供 GPU 设备集成 | `firecracker/Firecracker-CCA-MZH/` |
-| RMM xshm | 共享内存授权、持久事件与可信IRQ | `opencca/tf-rmm/runtime/core/` |
-| RMM/固件 | OpenCCA 启动与实验性 Realm 管理 | `opencca/tf-rmm/` 等 |
-| 运行树 | 内核、用户态、rootfs、配置、测试源码及日志 | `GPU-SFTP/` |
+| Host Linux | KVM、设备集成、运行环境和原生/直通测试；不作为私有共享的页面授权依据 | `Linux-Host-GPU/` |
+| Client Linux | 私有 BO、本地 DRM/syncobj、映射意图、任务依赖与结果交付 | `Linux-Guest-GPU/` |
+| Proxy Linux | RPC、GEM/GPUVM 等功能元数据与已授权任务编排；受限服务启动后由可信后端控制设备 | 同一 Guest 源码的 Proxy 配置 |
+| Firecracker | 启动 Realm、绑定运行输入和设备集成 | `firecracker/Firecracker-CCA-MZH/` |
+| RMM xshm | 共享控制内存授权、持久事件和控制通知 IRQ | `opencca/tf-rmm/runtime/core/` |
+| RMM GPU 后端与平台固件 | 真实 GPU 页表、对象/任务授权、FW/敏感控制、完成与撤权协议 | `opencca/tf-rmm/` 等 |
+| 运行树 | 冻结内核、用户态、rootfs、配置与按 run-id 保存的证据 | `GPU-SFTP/` |
 
-共享模式是两个或多个 Client 经 Proxy 访问 GPU；直通模式将 GPU 提供给单 VM。普通共享测试通常要求 Host GPU 绑定 `pmthor`；Host 原生性能测试临时切换到 `panthor`，测试脚本结束后恢复。
+私有共享由一个 Proxy 服务一个或多个 Client；GPU 业务 BO 留在各 Client，RPC 池用于控制通信。直通将 GPU 提供给单 VM，Host 原生性能测试临时切换到 panthor，均继续单独保留。共享测试通常要求 Host GPU 绑定 pmthor，结束后核验恢复。OpenCCA 的功能执行不等于目标 CCA 平台的完整 CPU/DMA/MMIO 隔离已经获得实体证明。
 
 ## 3. 控制机从零准备
 
 ### 3.1 依赖、磁盘和仓库恢复
 
 推荐 Ubuntu 24.04 / Debian，Python ≥ 3.10。仅恢复运行载荷至少预留 10 GiB；构建多个内核、固件及 Host 镜像需要明显更多空间。先运行 `df -h`，避免构建中途耗尽磁盘。
+
+使用 WSL 2 时，一并核对虚拟磁盘文件所在 Windows 卷的余量。构建前的容量估算和收尾记录按[控制机产物管理](DEVELOPMENT_AND_ARTIFACT_HYGIENE.md#控制机构建与产物生命周期)执行。
 
 ```bash
 sudo apt-get update
@@ -258,6 +262,8 @@ board/maskrom/venv/bin/pip install -r board/maskrom/requirements.txt
 
 复现已有结果优先使用固定载荷；只有修改代码或必须更换系统时才重建。构建成功只证明可编译，新组合仍需硬件回归。
 
+开始前按[控制机产物管理](DEVELOPMENT_AND_ARTIFACT_HYGIENE.md#控制机构建与产物生命周期)选择兼容的增量构建目录，明确本轮需要冻结的载荷和测试证据，并在任务结束后按原路径回收暂存文件。
+
 ### 6.1 内核、模块与探针
 
 ```bash
@@ -271,11 +277,7 @@ JOBS=8 ./scripts/build/build-verified-kernels.sh
 
 四种配置位于 `configs/verified-20261015/`，分别为 Host、Client、Proxy、passthrough。可只构建一个角色：`build-verified-kernels.sh host`。此入口要求源码目录没有 in-tree `.config/include/config`，输出在 `build/verified-kernels/`，再复制 Image 到运行树。不要为了满足此条件删除有价值的开发目录；另建干净 clone 即可。
 
-IOCTL 探针构建默认从目标 Guest 内核执行 `headers_install` 导出 DRM UAPI，
-不要直接替换成控制机较新的 `/usr/include/drm`。例如新头文件将
-`drm_syncobj_handle` 从 16 字节扩为 24 字节，改变 HANDLE_TO_FD 的 IOCTL 编号，
-会绕过当前 Client 的精确编号处理并产生误导性的 ENOENT。显式覆盖 `DRM_UAPI`
-时需核对目标 ABI；相关失败与修正复测见 glmark 优化记录。
+IOCTL 探针默认从目标 Guest 内核执行 `headers_install` 导出 DRM UAPI，不能直接替换为控制机的较新头文件。当前私有同步对象由 Client 的本地 DRM 核心处理；探针仍应与目标内核的结构大小、功能和返回语义匹配。显式覆盖 `DRM_UAPI` 时记录来源，不能继承旧代理同步对象路径的测试结论。
 
 | 角色 | 运行 Image 目标 |
 | --- | --- |
@@ -292,7 +294,7 @@ INSTALL_MODULES=1 JOBS=8 ./scripts/build/build-host-kernel-payload.sh
 
 它在缺少 `.config` 时初始化固定配置，默认 release 后缀为 `-opencca-pmthor`。模块暂存至 `GPU-SFTP/linux-host-kernel/modules-staging/lib/modules/<kernelrelease>/`。部署 Image、模块、initrd 时必须使用同一 kernelrelease，目标端执行 `depmod`。只更换 Image 可能导致直通切换时 `invalid module format`。
 
-### 6.2 Firecracker 与 broker
+### 6.2 Firecracker
 
 按 rustup 的安装方式准备 Rust，再使用真正的 ARM64 musl 工具链：
 
@@ -337,7 +339,7 @@ NCNN 和 glmark 的实际使用源码随 `GPU-SFTP/runtime/` 归档提供，先�
 
 ### 7.1 健康 Host：只部署测试运行树
 
-完成第4节检查后，准备匹配的Realm冻结包（client/proxy Image、initrd、runner及SHA清单），确认板端只读Panfrost rootfs、Firecracker和Host/RMM。按第8节在租约中运行；健康Host不需要刷写。`run-realm-xshm.py`只同步冻结包中变化的文件，不部署Host/RMM/rootfs。不能使用旧普通VM载荷代替Realm内核。
+完成第 4 节检查后，准备匹配的 Realm 冻结包（Client/Proxy Image、initrd、runner 及 SHA 清单），确认板端只读 Panfrost rootfs、Firecracker 和 Host/RMM。ABI 6 清理候选必须成套构建，不得把新 runner 或工具放入旧基线包后沿用旧成绩。按第 8 节在租约中运行；健康 Host 不需要刷写。`run-realm-xshm.py` 只同步变化的冻结文件，不部署 Host/RMM/rootfs。
 
 ### 7.2 只更新 Host SD kernel 分区
 
@@ -402,44 +404,56 @@ export OPENCCA_ROOTFS_IMAGE=/absolute/path/to/verified-host-disk.img
 
 ## 8. 正常测试：入口、原理和通过标准
 
-### 8.1 当前Realm入口
+### 8.1 当前 Realm 入口
 
-先按[当前基线](../shared/CURRENT_BASELINE.md)确认冻结输入。优化每轮先运行完整720p；达到1000分门槛后再扩大范围。所有硬件测试通过同一个租约入口，不能并行启动另一套回归：
+先按[架构与基线文档](../performance/00_ARCHITECTURE_AND_BASELINE.md)核对完整冻结组合。当前源码只支持私有业务 BO 路径，Client/Proxy 内部 RPC ABI 为 6；不需要额外 Client 模式开关。wrapper 核验冻结 runner 和 initrd，Proxy 由 `panthor.rmm_service=1` 进入受限服务并完成可信 FW 初始化。
+
+优化每轮先运行完整单 Client 720p；达到 1000 分并通过正确性、内核健康和回收检查后再扩大范围。所有硬件测试通过同一个租约入口，一次只运行一套：
 
 ```bash
 python3 scripts/maintenance/lab-run.py --run-id <唯一ID> -- \
-  python3 scripts/run/run-realm-xshm.py --images <冻结包> \
+  python3 scripts/run/run-realm-xshm.py --images <匹配的冻结包> \
   --workload glmark --performance --benchmark-only --suite --profiles glmark-720
 ```
 
+上述是候选后续验收命令，不代表清理后的 ABI 6 组合已经构建或运行。保留基线包只能作为其自身版本的复验和回退输入。
+
 ### 8.2 扩展与判定
 
-| 范围 | Realm runner参数 | 通过依据 |
+| 范围 | 控制机 wrapper 参数 | 通过依据 |
 | --- | --- | --- |
-| 完整720p | 上述命令 | Mali后端、33场景、score、validation、无提交/BO错误 |
-| 双Client功能和负例 | `--workload compute` | 两Client各17项API、真实计算、权限拒绝及IRQ检查 |
-| 可信事件 | `--workload events` | 持久pending/ack、身份和通道拒绝检查 |
-| 大负载 | glmark benchmark模式加`--large-pool --suite --profiles ncnn-resnet50 glmark-1080 ioctl compute-128` | 每项正确性及退出码；要求512MiB上限RMM |
+| 完整单 Client 720p | 第 8.1 节命令 | 实际 Mali 后端、1280×720、33 场景、validation、分数门槛和健康/清理 |
+| 多 Client 图形 | `--workload glmark --performance --benchmark-only --suite --profiles glmark-1080 --clients 4` | 每路完整校验；公共评分窗口至少 90%；支持 1–4 Client，也可单独选 720p |
+| 双 Client 功能与计算 | `--workload compute` | 两路私有 DRM/提交探针、真实 GLES binary/timeline eventfd、结果校验和控制 IRQ 检查 |
+| 多 Client ML | `--workload glmark --performance --benchmark-only --suite --profiles ml-gemm ml-conv --clients 4` | 逐 profile 同步、CPU reference、真实 GPU 后端、计时与退出/健康 |
+| 多 Client ResNet50 | `--workload glmark --performance --benchmark-only --suite --profiles ncnn-resnet50 --clients 4` | 匹配 NCNN 输入、实际 GPU 后端与模型完整执行，无 fence/Mesa 错误 |
+| 独立可信事件 | `--workload events` | 三 Realm 的持久 pending/ack、身份拒绝和实际控制通知 IRQ；不启用 GPU |
 
-默认256MiB池、每Realm768MiB/CMA320MiB；大配置512MiB池、每Realm1GiB/CMA576MiB。性能请求GPU600MHz/实际594MHz，Proxy CPU1/Client CPU2。参数详情、冻结包组成和工具构建见[Realm工具说明](../../GPU-SFTP/tests/realm-xshm/README.md)。
+GPU 路径每 Client 使用 2049 页控制池，业务 BO 由 Client 普通私有内存分配。当前普通负载 Client RAM/CMA 为 476/28 MiB，显式 ResNet50 为 604/28 MiB；Proxy 按 Client 数调整，四路时为 388/52 MiB。启动前另留 256 MiB Host 准入余量。实际以内存计划和日志为准，准入不保证任意负载可运行。
 
-每项保留命令、退出码、run-id、日志与实际输入哈希；wrapper记录前后资源，runner记录串口和summary。未选项目为NOT_RUN。提交成功不等于fence完成。glmark为null-noop / finish离屏性能，不能表述成屏幕FPS；一个已知validation例外需单列。NCNN使用随机输入/空权重，不证明模型精度，fence失败的时间不能计为有效性能。
+性能模式请求 GPU 600 MHz，目标板已记录实际 594 MHz，每轮仍应核验。默认单路 Proxy CPU1/Client CPU2；多路 Client 共享 CPU2–3，可显式用 `--client-cpu-layout round-robin` 固定 2/3/2/3，条件差异必须列出。图形、ML 分开选择 profile；正式计分默认不启用 RPC/通知诊断。完整参数、打包模板和判据见[Realm 工具说明](../../GPU-SFTP/tests/realm-xshm/README.md)。
+
+独立内存/transport 测试仍由底层冻结 runner 的 `--memory-pages`、`--transport` 和 `--trusted-events` 提供，不设置 `--gpu-flow`。控制机 `--workload events` 默认只选事件；专项 transport 在同一硬件租约内通过经审查的远端启动命令运行，记录参数和输入哈希，不冒充 GPU 工作负载。
+
+每项保留命令、退出码、run-id、日志和输入哈希；未选项目是 NOT_RUN。glmark 为 null-noop / finish 离屏性能，保留基线 validation 26/1/6 的已知例外并拒绝新增异常；分数之和不称 GPU 总吞吐。NCNN 随机输入/权重不证明精度，GPU 错误后的耗时不能算有效性能。控制通道 IRQ 不是 GPU 物理完成 IRQ；控制池清理也不证明整设备可信回收，相关 NOT_VERIFIED 状态必须保留。
 
 ### 8.3 原生与直通
 
-`run-host-vs-passthrough-gles-perf.sh --help`给出Host/单VM对比参数，同样通过`lab-run.py`运行；先读脚本，确认匹配模块。测试会切换驱动，结束后检查pmthor与CPU0-1恢复；不得在Realm运行时解绑GPU。PFN生命周期源码和checker仍保留，其退出码与内核日志应独立核验。
+按用户要求，性能优化轮次直接引用已记录的 Native 720p 分数，不逐轮运行原生测试。历史参考须注明来源和条件差异，不作为同期严格虚拟化开销；共享候选仍执行完整720p、正确性、健康与资源恢复检查，并保留同条件共享版本对照。本条为流程整理，未改运行代码，无新增性能测量。
 
-### 8.4 历史结果
+`run-host-vs-passthrough-gles-perf.sh --help` 给出 Host/单 VM 对比参数，同样通过 `lab-run.py` 运行；先读脚本，确认 Image 内置 release 与匹配模块。测试会切换驱动，结束后检查 pmthor 与 CPU0–1 恢复；不得在 Realm 运行时解绑 GPU。PFN 生命周期源码和 checker 仍有原生/直通验证用途，单独核验退出码及内核日志。它们的 PASS 不替代共享路径验收。
 
-旧memfd/irqfd共享runner、broker及32项统一矩阵已删除，不再提供兼容入口。2026-10-15的32/32与后续fence超时均保留在[历史报告](../archive/20261018/history/PANTHOR_SHARED_GPU_FIX_VERIFICATION_20261015.md)，不代表当前组合。P42+BO修复的720p1161、1080p901及ResNet50结果见[性能汇总](../shared/GPU_NATIVE_PROXYCLIENT_COMPARISON_20261018.md)；删除旧代码后的结果必须独立记录。
+### 8.4 冻结基线与历史证据
+
+最新冻结组合与单 720p 1170 基线以[架构设计与基线](../performance/00_ARCHITECTURE_AND_BASELINE.md)为准。历史普通 VM 共享的 32 项矩阵、P42、连续/分段共享 BO 实验及旧成绩只保留为证据，不作为当前命令或容量配置来源；新组合的构建、单路门槛及扩展结果按[性能当前结果](../performance/04_CURRENT_RESULTS_AND_MEMORY.md)与[安全设计与源码清单](../security/02_SECURITY_DESIGN_AND_CODE.md)独立登记，不用旧 PASS 补齐。
 
 ## 9. 故障注入与实验路径
 
 ### 9.1 Proxy SIGKILL
 
-这是恢复能力测试，工作负载预期失败。已有报告记录先确认多次成功 `SYNCOBJ_IMPORT_SYNC_FILE ... status=0`、再杀本次 Proxy，检查 Host reset/PFN 回收，随后同一 boot 正常 Attention 和长回归通过。不能将这个 FAIL 当成正常工作负载通过。
+这是恢复能力专项，工作负载预期中断。历史普通 VM 报告中以 Proxy sync_file 导入、Host reset/PFN 为依据的结果，不能直接用于当前 RMM 私有路径。当前候选若开展该测试，须单独制定注入点、RMM 任务/引用观察和恢复判据，不能把正常 runner 失败当作已完成故障隔离验证。
 
-后续 Agent 复现时先从本次 run 的 PID/命令行确认 Proxy 归属，保存 Client/Proxy/Host 日志，只 kill 本次 Proxy，随后有序关闭对应 Client。检查最后 reset 与引用释放，恢复驱动和 CPU，最后执行正常用例证明恢复。不要用全局 pkill 替代归属判断。
+只终止本次已确认 PID/命令行归属的 Proxy，保留 Client/Proxy/Host 与可信侧状态，再有序处理对应 Client。通知丢失或 Proxy 退出不证明 GPU 已停止，不得提前释放 backing；必须核验可信停止/撤权及资源引用。恢复运行环境与证明完整可信回收分别记录，最后的正常负载通过也不补齐缺失的撤权证据。
 
 ### 9.2 不能并入正常通过清单的实验
 
@@ -462,36 +476,16 @@ python3 scripts/maintenance/lab-run.py --run-id <唯一ID> -- \
 | OpenCCA patch 检查失败 | 基线提交、补丁哈希、额外 tracked diff | 保存差异，恢复正确来源 |
 | 缺 `/dev/pmthor` | 内核、driver 绑定、模块 ABI、启动策略 | 恢复匹配内核/模块 |
 | VM 启动失败 | `/dev/kvm`、VMM/Guest Image、内存、配置 | 读 Host 与 VMM 日志 |
-| BO mmap / VM_BIND 错误 | Client/Proxy handle、映射长度、对象窗口 | 对照修复报告保留 GPA/大小 |
-| fence 超时 | Client submit/wait、Proxy submit/import、GPU 中断/reset | 不能以 submit status=0 判通过 |
+| BO mmap / VM_BIND 错误 | Client 私有 BO、RMM 映射事务/版本、引用与 Proxy 元数据同步 | 对照本次日志区分未提交、已提交和同步失败 |
+| fence 超时 | Client 本地依赖、RMM 发布/FINISH、队列错误和结果可见性 | Proxy 回复或提交 status=0 不证明完成 |
 | GPU renderer 是 llvmpipe | render node、Mesa 库、设备传递 | 软件回退不计 GPU PASS |
 | 内存不回收 / EBUSY | 旧 VM fd、device/VM 持有、PFN reset 日志 | 不提前 free，不关闭保护检查 |
 | rsync 不存在 | 板端基础包 | 安装即可；不新增专门测试 |
 | 刷内核布局检查拒绝 | GPT kernel/root 起点与标签 | 修正镜像布局，不跳过保护 |
 
-### 10.2 本次最新的未解决记录
+### 10.2 历史遗留故障参考
 
-额外运行 `fresh-clone-20261015-quick` 已在 `group-submit-syncpoint` 停止：前面的 preflight 与 IOCTL 项通过，但 Client 在成功提交空 stream/signal syncpoint 后，两次 session 均出现 `SYNCOBJ_WAIT_AFTER_GROUP_SUBMIT ... Timer expired`，最终 `PANTHOR_IOCTL_INIT=FAIL status=1`、`RESULT: FAIL`。根因未定位，不能断言与 rsync、干净 clone 或特定内核代码存在因果关系。
-
-原始日志位于原控制机：`build/fresh-clone-20261015/GPU-SFTP/log/regression/fresh-clone-20261015-quick/group-submit-syncpoint.log`；此目录被 Git 忽略，新 clone 不会自动拥有它。仓库发布记录保留该事实与关键摘录。下一轮调试应先比较同一次运行的 Proxy 和 Host 日志、timeout 参数与 fence 状态；不要删掉用例、缩减成功标准或反复重跑掩盖失败。
-
-后续原生/Clientproxy 性能专项 `native-clientproxy-20261015-165201` 另记录了两类问题：原 Group submit 冒烟把绝对等待期限固定为 `1000000000 ns`（启动后第 1 秒），在批量计时中出现过期后超时；修正为“当前 CLOCK_MONOTONIC + 1 秒”的补充探针通过，但固定源码/载荷未修改，原失败仍保留。原生 Panthor 在 128 MiB Compute 完成后的 unbind 阶段还触发 `process_fw_events_work` 内核 Oops，卸载卡在 `flush_workqueue`，普通重启卡在 `device_shutdown`；本次保存证据后经 SysRq 复位恢复。该卸载问题未修复，不能把负载校验通过当成清理安全，也不应在已发生 Oops 的内核上继续测量。完整结果、boot 分段审计和恢复记录见 [原生/Clientproxy 性能报告](../archive/20261018/history/GPU_NATIVE_CLIENTPROXY_PERFORMANCE_20261015.md)。
-
-2026-10-16 性能优化工作树已将上述绝对期限修正应用到探针源码，并重建本地/板端探针；
-`glmark-opt-20261016-deadline-sourcefix` 在旧 Host 上退出 0，Group submit 和整体 marker 均通过。
-这是未提交工作树及自行构建载荷的后续证据，不改变固定发布基线、历史失败或完整 32 项的验收状态。
-候选 Host `6.12.0-opencca-pmthor-dma1` 的部署与分项验证见
-[glmark 优化记录](../archive/20261018/history/GPU_GLMARK_OPTIMIZATION_20261016.md)，不得沿用旧 Host 的通过结论。
-
-2026-10-16 后续未提交工作树已部署 `6.12.0-opencca-pmthor-opp3`，
-原生 `process_fw_events_work` 增加 DRM unplug 临界区保护，匹配模块 SHA-256 为
-`2091b3f718dccef040a700bc53fb8e628f24481e28764249adaad6a6e8fa37ac`。
-该组合的 `glmark-opt-20261016-opp3-regression32` 完整 32 项退出 0，
-包含原生/直通和前后环境检查；另有 128 MiB 原生负载后的卸载恢复验证。
-这更新的是本地源码构建组合的证据，不改变固定发布载荷及上述历史失败记录。
-性能候选的准确 Host/Client/Proxy 哈希和参数见优化记录及
-[performance 配置说明](../../configs/performance/README.md)；
-不能只使用旧固定 Client 并设置新参数后沿用候选性能。
+- **Group submit syncpoint 超时**：早期 `fresh-clone-20261015-quick` 曾出现 `SYNCOBJ_WAIT_AFTER_GROUP_SUBMIT ... Timer expired`，原始记录与后续 `opp3` 驱动修复（DRM unplug 临界区保护，SHA `2091b3f718dc...`）均保存在 [2026-10-18 历史归档](../archive/20261018/README.md) 及 [performance 配置说明](../../configs/performance/README.md)。调试类问题需保留原始失败日志与对比证据，不用旧通过结论掩盖新运行失败。
 
 ### 10.3 停止与恢复
 
@@ -502,26 +496,8 @@ python3 scripts/maintenance/lab-run.py --run-id <唯一ID> -- \
 5. 检查 `/dev/pmthor`、driver 链接、CPU 在线状态、无残留本次 VM/broker。日志中如有 GPU fault/reset，记录时间范围。
 6. 若下一步被授权做复测，先执行最小相关用例，再执行受影响矩阵；区分“恢复成功”与“原问题已经修复”。
 
-## 11. 交接材料与后续代码发布
+## 11. 交付与发布检查
 
-每次交接至少记录下面内容；PASS 必须附 run-id、退出码与关键 marker。没有执行的流程写“未执行”，不要从旧报告推断本次成功。
+组件代码先在组件仓库提交并推送，再更新父仓库指针，最后推送主仓库；push 可用 `ssh -T git@github.com` 确认身份，多密钥时设置 `GIT_SSH_COMMAND`。
 
-```text
-日期 / 操作者：
-控制机 OS / 架构 / 仓库路径：
-主仓库 commit 与 git submodule status：
-Pi / RK 地址、角色识别、UART/Maskrom 状态：
-RK uname、driver、CPU、SD GPT、模块 release：
-载荷：固定快照 / 自行构建；manifest 校验情况：
-部署：实际修改了哪些设备、镜像、模块、配置：
-测试：命令、run-id、参数、退出码、PASS/FAIL marker：
-结果边界：循环数、分辨率、renderer、模型空权重等：
-失败与未执行项：
-证据文件位置及是否已归档：
-结束状态：进程、挂载、driver、CPU、已知残留：
-下一步：
-```
-
-组件代码先在组件仓库提交并推送，再更新父仓库指针，最后推送主仓库。clone 公共代码无需开发者权限；push 需要具有仓库写权限的 GitHub 身份。可用 `ssh -T git@github.com` 确认实际身份，GitHub 验证成功仍可能退出码为 1。多密钥时为本次命令设置 `GIT_SSH_COMMAND`，不要将某人的密钥路径或私钥纳入部署依赖。
-
-提交前检查 `git diff --check`、组件指针、文档链接和敏感信息。日志、密码、设备 token、临时下载与编译缓存不进入 Git；需要共享证据时提供脱敏摘要或独立归档。完成后验证远端 main 指向本地提交，再把最终 commit、手册路径、验证范围与未解决项交给下一位 Agent。
+涉及 GPU 安全、checker、映射或矩阵的改动须同步更新 `docs/performance/00_ARCHITECTURE_AND_BASELINE.md` 与 `docs/security/`；离线安全交付至少保留一次全量 `run-gpu-security-offline.py --verify-runtime` 结果。提交前检查 `git diff --check`、组件指针、文档链接和敏感信息（日志、密码、token、编译缓存不入库）。

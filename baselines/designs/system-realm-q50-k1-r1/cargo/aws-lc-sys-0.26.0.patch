@@ -1,0 +1,11 @@
+--- a/aws-lc/crypto/internal.h
++++ b/aws-lc/crypto/internal.h
+@@ -926,7 +926,7 @@
+     return NULL;
+   }
+ 
+-  return memchr(s, c, n);
++  return (void *)memchr(s, c, n);
+ }
+ 
+ #endif  // __cplusplus

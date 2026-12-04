@@ -1,0 +1,51 @@
+{
+  "status": "PASS_ISOLATED_HOST_UDMABUF_ONLY_BUILD_NOT_DEPLOYED",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/Linux-Host-GPU",
+        "O=/home/mzh/gpu/build/gpu-comprehensive-20261114/udmabuf-host-r1/host",
+        "ARCH=arm64",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "LOCALVERSION=-opencca-pmthor-opp3",
+        "olddefconfig"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/Linux-Host-GPU",
+        "O=/home/mzh/gpu/build/gpu-comprehensive-20261114/udmabuf-host-r1/host",
+        "ARCH=arm64",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "LOCALVERSION=-opencca-pmthor-opp3",
+        "-j12",
+        "Image"
+      ],
+      "exit": 0
+    }
+  ],
+  "image": "/home/mzh/gpu/build/gpu-comprehensive-20261114/udmabuf-host-r1/host/arch/arm64/boot/Image",
+  "image_sha256": "edf9253e96139fd86b6c5539ab214fa77fc98e82235223049cdacb5ecc418203",
+  "embedded_release": "6.12.0-opencca-pmthor-opp3",
+  "embedded_banner": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Sun Nov 15 19:59:05 CST 2026",
+  "config_sha256": "bdb2537a98bad115702ec20f5ae427d847f06033abb0220316190366b1289780",
+  "configuration_change": {
+    "UDMABUF": [
+      "not set",
+      "y"
+    ]
+  },
+  "original_inputs_unchanged_SHA256": {
+    "build/gpu-timeslice-20261114/handoff-build/host/.config": "87f30afabaad65d94a331e8e07f8624a600c1e090888986e548aa50935a693f8",
+    "build/gpu-timeslice-20261114/handoff-build/host/arch/arm64/boot/Image": "0f99818450b46f5f2b9b3e0457ad85dd60640de6a9843f6c9f2440a4a3b24843",
+    "build/gpu-timeslice-20261114/handoff-build/host/vmlinux.symvers": "9415a2e8a096fdb4903ff3c115a75c2ed13ebbd47603d90ba0eb3767932b5af2",
+    "build/gpu-timeslice-20261114/handoff-build/workspace/Linux-Host-GPU/drivers/dma-buf/udmabuf.c": "c5f1ed174c61c19c36be4479d1c5857159bf2d3b7e73296a13f39fe9b737e7bf",
+    "build/gpu-timeslice-20261114/handoff-build/workspace/Linux-Host-GPU/drivers/dma-buf/Kconfig": "3d29239adf3c1724dadaf143fc8da3a7851ea84b14bb0dea577e57189ac91778"
+  },
+  "scope": "Same frozen kernel source/toolchain/LOCALVERSION, only standard builtin UDMABUF enabled. No RMM, Guest, GPU driver, library or benchmark source change. Qualification and matched model comparisons required before any performance conclusion."
+}

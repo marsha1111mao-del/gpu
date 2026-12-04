@@ -1,0 +1,33 @@
+{
+  "status": "PASS_HOST_ARM64_BUILD_NOT_DEPLOYED",
+  "command": [
+    "make",
+    "-C",
+    "/home/mzh/gpu/Linux-Host-GPU",
+    "O=/home/mzh/gpu/build/system-realm-persistent-20261127/host-build",
+    "ARCH=arm64",
+    "CROSS_COMPILE=aarch64-linux-gnu-",
+    "LOCALVERSION=-opencca-pmthor-opp3",
+    "-j8",
+    "Image"
+  ],
+  "output": "/home/mzh/gpu/build/system-realm-persistent-20261127/host-build",
+  "estimated_peak_bytes": 6442450944,
+  "source_hashes": {
+    "drivers/pmthor/pmthor_drv.c": "174efd5254fd8a133c354b5c37b9b77d2bd8aacff0c3ce7430e60587ee3373cb",
+    "drivers/pmthor/pmthor_drv.h": "106a3737eeb124e6f05f1f2ae20345eed446d9d068f51d400b3ac287d10efaa7",
+    "include/linux/pmthor_gpu.h": "b7db83afd5e7b8b3edad26ec428ac1428edcdd59ddeabd1d8741c8a6287724ea",
+    "include/uapi/linux/kvm.h": "76254cca913a31fffbc041423cfa11be5f68bc26bbcb712b95122eab3399a1ca",
+    "arch/arm64/include/asm/kvm_host.h": "1864b0dff31382d745451354be0aad9d2e3abe8fbefc60a913505725acc18995",
+    "arch/arm64/include/asm/rmi_smc.h": "129c813ef58c989fcaed1e276ba33bfdc0943757e25fcf212e40f006e9a8201d",
+    "arch/arm64/kvm/arm.c": "0a101c1c1f071d613c9aa39e1b1744a4480e4300b69a73c0e29b44ab0ef48773",
+    "arch/arm64/kvm/rme.c": "0d7cc912898e17b1b7c0832d3bdf2220d2233a2d70a6f5db27091fbd614b3330",
+    "arch/arm64/kvm/hypercalls.c": "13c55c88e295ee0d5d16fb55379975ca7b637637dd382f2fc5a33457e07c7cb7"
+  },
+  "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/host-build-records/1795755523889602985/build.log",
+  "returncode": 0,
+  "release": "6.12.0-opencca-pmthor-opp3",
+  "image": "/home/mzh/gpu/build/system-realm-persistent-20261127/host-build/arch/arm64/boot/Image",
+  "image_sha256": "511192d5594de29b25b9502162b63a7c2369523242e3cdbb74a4a11377d819f0",
+  "config_sha256": "87f30afabaad65d94a331e8e07f8624a600c1e090888986e548aa50935a693f8"
+}

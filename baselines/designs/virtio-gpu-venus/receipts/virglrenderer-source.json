@@ -1,0 +1,23 @@
+{
+  "status": "SOURCE_INVESTIGATION_IN_PROGRESS_HARDWARE_QUALIFICATION_PENDING",
+  "fixed_source_url": "https://deb.debian.org/debian/pool/main/v/virglrenderer/virglrenderer_1.1.0.orig.tar.bz2",
+  "source_version": "virglrenderer1.1.0 matches frozen baseline series; no backend upgrade performed",
+  "observations": [
+    "vkr_instance and vkr_allocator request at least Vulkan1.1; do not declare failure simply because oldHostdevice API1.1.305 is below1.3.",
+    "Oldhardware failure includes resource_create_blob(0x010c) unspecifiederror and later map/unmap errors; vkCreateInstance-1 is downstream and not a rootcause.",
+    "InitialVenusSHM blob0 plus MAPPABLE uses memfd-basedresource, not necessarily deviceDMA-buffer export; need distinguish initialSHM failure from laterVulkanexternalmemory support.",
+    "Nexthardwarequalification should capture actualGuest capsets/context-init/blob flags and enable targetedQEMU/virgl logs under dedicatednVHE mode; commonvirglGPUparameterwork remains independent."
+  ],
+  "scope": "Read-only fixedsourceinvestigation; no change to accepteddriver/softwareversions, no HostNativebenchmark, no claim Venus fullmodel support solved.",
+  "source_archive_sha256": "5c680ab2dec434b28252fd2353f1e212d4d87beedbf6c1e74ae7e3d0f655b1bd",
+  "diagnostic_trace": {
+    "source": "venus-trace.c",
+    "binary": "venus-trace.so",
+    "scope": "Passive LD_PRELOAD wrappers compiledagainstactualpinnedpublicheader, recordctx/blobscalarparameters andreturncodes only; diagnosticrunsseparatefromperformance. No behavioroverrideoraddress/contentlogging. NOT_RUN."
+  },
+  "diagnostic_caps": {
+    "source": "venus-caps.c",
+    "binary": "venus-caps",
+    "scope": "StaticGuest query-only DRMVIRTGPUGETPARAM/GETCAPS, exactlocalUAPIstructsizes. NOT_RUN."
+  }
+}

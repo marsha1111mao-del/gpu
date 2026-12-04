@@ -1,0 +1,18 @@
+{
+  "stack_id": "normal-vm-kvm-opt12",
+  "parent_branch": "design/normal-vm-opt12",
+  "annotated_tag": "design/normal-vm-opt12",
+  "components": {
+    "host": "d76258f5bdafa4b7f43c2a4e21e6a3fcbb5da454",
+    "guest": "50086e604f4a437515603df143a78f616af339aa",
+    "rmm": "422bc8a418db5439ade21d2419f104ee75f58037",
+    "vmm": "349436426b2f8264f6010f28944dcb388137b4e4",
+    "opencca": "acba10e61825ee54c33acf00239097fe76f30bba",
+    "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+  },
+  "changed_components": [
+    "host",
+    "guest"
+  ],
+  "provenance": "v3 源码快照 + 7 个 r5 替换文件；不替换 v3"
+}

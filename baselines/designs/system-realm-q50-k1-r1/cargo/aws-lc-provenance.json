@@ -1,0 +1,16 @@
+{
+  "status": "PASS_PINNED_AWS_LC_C11_COMPAT_PATCH_AND_LOCK_IDENTITY",
+  "crate_version": "0.26.0",
+  "original_crate_sha256": "0f9dd2e03ee80ca2822dd6ea431163d2ef259f2066a4d6ccaca6d9dcb386aa43",
+  "changed_file": "aws-lc/crypto/internal.h",
+  "before_sha256": "cb0c26e6404d023b5f4cc7f513d3dc2272b3ec22d0a88815d02fe88dcececd10",
+  "after_sha256": "76f823942ad003d8fd2a093acb32ac38086b28501ea57b4bb960b0e73281a186",
+  "changed_package_sources": [
+    [
+      "aws-lc-sys",
+      "0.26.0"
+    ]
+  ],
+  "dependency_versions_unchanged": true,
+  "scope": "Explicit void* return cast restores pre-const-generic C function contract; no bounds/check suppression, no upstream version update, isolated prototype vendor only."
+}

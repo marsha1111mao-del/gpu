@@ -1,0 +1,12 @@
+{
+  "status": "PASS_COMPILE_DIRECT_MAPPING_TESTS_NOT_HARDWARE_TESTED",
+  "client_image_sha256": "26ffa905eca567678d8dd7e12e258c58b07d353fe23e0fc29a082fd6105ca477",
+  "release": "6.12.0-struct-opt12",
+  "config_sha256": "7f1854c4530abcd39ee4b1ffa372446a7cccdfa1808daf1300eff9dc82295f9f",
+  "rmm_sha256": "19b49497e132dd00554f48f0b6d6d4fcb23f3baaea6c8b5c1a9edd01f2f68309",
+  "direct_tests": [
+    "legacy3+MAP_BATCH6 actualRSI scenarios PASS",
+    "20 mappingcore scenarios inclrollback/quarantine/exhaustion PASS"
+  ],
+  "mapping": "oneRSI including all originaltransactionphases; GPAextents bounded2MiB; contiguousHPA L3clean grouped; originalperleafaccounting"
+}

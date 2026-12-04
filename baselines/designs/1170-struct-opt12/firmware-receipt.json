@@ -1,0 +1,35 @@
+{
+  "status": "PACKAGED_LAYOUT_FIT_PASS_NOT_DEPLOYED",
+  "files": {
+    "tf-rmm.elf": "19b49497e132dd00554f48f0b6d6d4fcb23f3baaea6c8b5c1a9edd01f2f68309",
+    "idbloader.img": "4158fcf64b92b0c39888efc9bae4e2f47add98ddfaf83a3675310ee3b6b47f87",
+    "bl31.elf": "9ea06f7beda4254576d4c24cd20af145af6e5090fd9b9c09d36c68cd0b7941fd",
+    "u-boot": "831e8337a43256cfce7e114bf24bb0fcf6a39f6ce3be569e9d212bb406eeb1e1",
+    "u-boot.itb": "425d9794c2f4c367d0c4d267b4efab5bd37984c2d45a9dc66322785e8a7c4e22"
+  },
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "opencca/scripts/check-firmware-layout.py",
+        "--rmm",
+        "/home/mzh/gpu/build/gpu-1170-struct-opt-20261203/stage2/firmware/tf-rmm.elf",
+        "--uboot",
+        "/home/mzh/gpu/build/gpu-1170-struct-opt-20261203/stage2/firmware/u-boot"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check/check-rmm-firmware.py",
+        "--rmm",
+        "/home/mzh/gpu/build/gpu-1170-struct-opt-20261203/stage2/firmware/tf-rmm.elf",
+        "--fit",
+        "/home/mzh/gpu/build/gpu-1170-struct-opt-20261203/stage2/firmware/u-boot.itb"
+      ],
+      "returncode": 0
+    }
+  ],
+  "source": "frozen1170+MAP_BATCH, frozenTF-A reused, isolatedU-Boot frozenconfig"
+}

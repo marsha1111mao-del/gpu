@@ -1,0 +1,254 @@
+{
+  "rootfs_catalog": {
+    "graphics-mesa25": {
+      "authority_source": "build/baselines/shared-rk3588-opp3/rootfs-panfrost.ext4",
+      "board_path": "/root/GPU-SFTP/firecracker-bins/rootfs/rootfs-panfrost.ext4",
+      "capabilities": [
+        "glmark2-shaders",
+        "mesa-panfrost",
+        "gles"
+      ],
+      "forbidden_workloads": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C09",
+        "D01",
+        "M01"
+      ],
+      "kind": "rootfs",
+      "mutable_injection": "Independent sparse copy only",
+      "path": "build/baselines/shared-rk3588-opp3/rootfs-panfrost.ext4",
+      "preferred_board_path": "/root/gpu-artifacts/graphics-mesa25-5d0c2ec8e5c1.ext4",
+      "read_only": true,
+      "semantic_id": "graphics-mesa25",
+      "sha256": "5d0c2ec8e5c1830f6a93c39d34bd8ae02a99702792e9e16a9d9034388f606d60",
+      "size_bytes": 1610612736
+    },
+    "minimal-proxy": {
+      "authority_source": "GPU-SFTP/firecracker-bins/rootfs/rootfs.ext2",
+      "board_path": "/root/gpu-artifacts/minimal-proxy-ccfe04443e5a.ext2",
+      "capabilities": [
+        "minimal-shell",
+        "proxy-boot"
+      ],
+      "forbidden_workloads": [
+        "gate-720p",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C09",
+        "D01",
+        "M01"
+      ],
+      "kind": "rootfs",
+      "mutable_injection": "Independent sparse copy only",
+      "path": "GPU-SFTP/firecracker-bins/rootfs/rootfs.ext2",
+      "preferred_board_path": "/root/gpu-artifacts/minimal-proxy-ccfe04443e5a.ext2",
+      "read_only": true,
+      "semantic_id": "minimal-proxy",
+      "sha256": "ccfe04443e5a9dd16a2dd1111399d9473b140f53a0545e8d7f502fd84c22d1f2",
+      "size_bytes": 268435456
+    },
+    "trained-fp32": {
+      "authority_receipt": {
+        "path": "build/gpu-comprehensive-20261114/trained-runtime-r1/manifest.json",
+        "sha256": "a3b83bd5317eeb84888e861c982fa2c2507759b9e26ed5be470e853d739f368f",
+        "size_bytes": 2980
+      },
+      "authority_source": "build/gpu-comprehensive-20261114/trained-runtime-r1/rootfs-trained-expanded.ext4",
+      "board_path": "/root/gpu-comprehensive/rootfs-trained-r1.ext4",
+      "capabilities": [
+        "trained-weights",
+        "ncnn-libs",
+        "panvk"
+      ],
+      "forbidden_workloads": [
+        "gate-720p",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "glmark"
+      ],
+      "kind": "rootfs",
+      "legacy_rootfs_only_receipt": {
+        "path": "build/gpu-wc-handoff-20261119/adapters/trained/manifest.json",
+        "sha256": "73a602d9d8ff0c22ee70a91b122fac9880051660fd53e4f1c78ad2e5688e43cb",
+        "size_bytes": 635
+      },
+      "mutable_injection": "Independent sparse copy only",
+      "path": "build/gpu-comprehensive-20261114/trained-runtime-r1/rootfs-trained-expanded.ext4",
+      "preferred_board_path": "/root/gpu-artifacts/trained-fp32-b90d16232910.ext4",
+      "read_only": true,
+      "semantic_id": "trained-fp32",
+      "sha256": "b90d16232910ac1a18bdb213020d0ebc12d3423963e4991630b6fa25e133223d",
+      "size_bytes": 1610612736
+    }
+  },
+  "schema_version": 1,
+  "stacks": {
+    "normal-vm-kvm-opt12-r8r5": {
+      "allow_rk_reboot": true,
+      "bundles": {
+        "r8-r5final": {
+          "artifacts": {
+            "firecracker-bins/bin/firecracker": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime/firecracker-bins/bin/firecracker",
+              "sha256": "0cc41c7f1181a92d1143a731477ddc1ff328094f92a93747821327be63d118a4",
+              "size_bytes": 4323128
+            },
+            "firecracker-bins/kernels/normal/client/Image": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime/firecracker-bins/kernels/normal/client/Image",
+              "sha256": "d9aff8fcc4d7904995a0989ed0ce26c8f1237cc54a87bef6347e904750d019b0",
+              "size_bytes": 39176704
+            },
+            "firecracker-bins/kernels/normal/proxy/Image": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime/firecracker-bins/kernels/normal/proxy/Image",
+              "sha256": "1162c152eed7533493e62bae5b42d9878878280e3df7df5d42a528ef019ad31b",
+              "size_bytes": 39309824
+            },
+            "formal-guest.sh": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-guest.sh",
+              "sha256": "4a903641674c7189700e60476369813219a39c613bebc668e816946a28a0a78f",
+              "size_bytes": 3889
+            },
+            "formal-remote.py": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/formal-remote.py",
+              "sha256": "94cacf775c18c869d690acacfcde785e3a005b1809811b103d76d3c8a4d313c8",
+              "size_bytes": 23170
+            },
+            "guest-client.config": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/formal-final-v3/guest-client.config",
+              "sha256": "8f2a90a9250fed95143d4a8d0d499dd49f7ab89a9f56dc16e81db0520d029a97",
+              "size_bytes": 301934
+            },
+            "guest-proxy.config": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/formal-final-v3/guest-proxy.config",
+              "sha256": "bd1b2751439c1d853233db7cfb451ccda62356f134b81d7a85bc52daa76e9891",
+              "size_bytes": 301781
+            },
+            "host.config": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/host.config",
+              "sha256": "87f30afabaad65d94a331e8e07f8624a600c1e090888986e548aa50935a693f8",
+              "size_bytes": 303965
+            },
+            "mali_csffw.bin": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/build/firmware/arm/mali/arch10.8/mali_csffw.bin",
+              "sha256": "43c3c36b914c031d88ae152fd89019d8f99ad41d9879fb5ab7496ed13f7b378b",
+              "size_bytes": 274432
+            },
+            "restore-host-Image": {
+              "path": "build/gpu-1170-normal-kvm-20261202/backup/frozen-1170-host-vmlinuz-6.12.0-opencca-pmthor-opp3",
+              "sha256": "f79105ad2809859801a39a1dd3f9db9768c41e6b8e8f4d129e78e60f8d90fbb1",
+              "size_bytes": 43653632
+            },
+            "runtime.sha256": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/runtime.sha256",
+              "sha256": "7d808a3faed61ee45029fac7835654c19e5585bf256d85c715c5573fce81be4c",
+              "size_bytes": 320
+            },
+            "host-Image": {
+              "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/host-Image",
+              "sha256": "bbbabf5008ba17fa5f8a39658099fa63f1a7ffd925cc3603fda4c145f8cd616b",
+              "size_bytes": 43655680
+            }
+          },
+          "entrypoint": {
+            "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r7-fixed/formal-cycle.sh",
+            "sha256": "ec421916a77eba7b6c316c94b728ad6b74513853e610e163b8fcffdd5bade4f7",
+            "size_bytes": 4392
+          },
+          "materialization_required": true,
+          "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r7-fixed"
+        }
+      },
+      "description": "Normal KVM opt12 r7 fixed candidate; not a published baseline",
+      "firmware": {
+        "idbloader.img": {
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 32768,
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/idbloader.img",
+          "sha256": "aa5327d4c3f9e7cc3073c7cc2b49e056442c62f70c16de7add51c53e7051dff2",
+          "size_bytes": 266240
+        },
+        "tf-rmm.elf": {
+          "board_verification": "RMM ELF is inside the hash-verified SD2 u-boot FIT",
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/tf-rmm.elf",
+          "sha256": "41d15522cfda81c404f3504e267d03d7410ab6bfff9e55370a92f7de1440edfa",
+          "size_bytes": 3873008
+        },
+        "u-boot.itb": {
+          "board_device": "/dev/mmcblk1",
+          "board_offset_bytes": 8388608,
+          "path": "build/gpu-normalization-20261114/phase2/normalized-combination-r2/firmware/u-boot.itb",
+          "sha256": "239b9cb5d067fbdba84b4c0bed867a6e48ce5f1c10161653fd86fd3b6fc03f47",
+          "size_bytes": 1812480
+        }
+      },
+      "gpu_driver": "pmthor",
+      "host": {
+        "board_image_path": "/boot/vmlinuz-6.12.0-opencca-pmthor-opp3",
+        "board_image_reader": "debugfs-readonly",
+        "board_kernel_partition": "/dev/mmcblk1p3",
+        "image": {
+          "path": "build/gpu-normal-kvm-opt12-20261203/run-inputs/r8-r5final/host-Image",
+          "sha256": "bbbabf5008ba17fa5f8a39658099fa63f1a7ffd925cc3603fda4c145f8cd616b",
+          "size_bytes": 43655680
+        },
+        "proc_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #15 SMP PREEMPT Thu Dec  3 22:50:20 CST 2026",
+        "release": "6.12.0-opencca-pmthor-opp3"
+      },
+      "kvm_arm_mode": "protected",
+      "required_devices": [
+        "/dev/kvm",
+        "/dev/pmthor"
+      ],
+      "rme_capability": 1
+    }
+  },
+  "workload_bindings": {
+    "C03": [
+      {
+        "assets_id": null,
+        "bundle_id": "r8-r5final",
+        "rootfs_id": "trained-fp32",
+        "rootfs_role": "Verified source; workload image receipt is recorded before guest boot",
+        "stack_id": "normal-vm-kvm-opt12-r8r5"
+      }
+    ],
+    "C09": [
+      {
+        "assets_id": null,
+        "bundle_id": "r8-r5final",
+        "rootfs_id": "trained-fp32",
+        "rootfs_role": "Verified source; workload image receipt is recorded before guest boot",
+        "stack_id": "normal-vm-kvm-opt12-r8r5"
+      }
+    ],
+    "gate-720p": [
+      {
+        "assets_id": null,
+        "bundle_id": "r8-r5final",
+        "rootfs_id": "graphics-mesa25",
+        "rootfs_role": "Verified source; workload image receipt is recorded before guest boot",
+        "stack_id": "normal-vm-kvm-opt12-r8r5"
+      }
+    ],
+    "proxy-boot": [
+      {
+        "assets_id": null,
+        "bundle_id": "r8-r5final",
+        "rootfs_id": "minimal-proxy",
+        "rootfs_role": "Verified source; workload image receipt is recorded before guest boot",
+        "stack_id": "normal-vm-kvm-opt12-r8r5"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "stack_id": "1170-struct-opt12",
+  "parent_branch": "design/1170-struct-opt12",
+  "annotated_tag": "design/1170-struct-opt12",
+  "components": {
+    "host": "e3861585c7a2e2d72599905c24f817275761390f",
+    "guest": "6b0b5a05c2dfc7df8d93550f75a13688c86d758a",
+    "rmm": "5685645a19e01fbabeea5ad7b52031b7f77e67d6",
+    "vmm": "349436426b2f8264f6010f28944dcb388137b4e4",
+    "opencca": "2193b7610c6a68f58137943ec53be5e4c0be79f4",
+    "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+  },
+  "changed_components": [
+    "guest",
+    "rmm",
+    "opencca"
+  ],
+  "provenance": "冻结源码 + 精确 Opt1+2 差分，不包含 Opt3"
+}

@@ -1,0 +1,30 @@
+{
+  "status": "PASS_FINAL_SOURCES_MATCH_ACCEPTED_BUILDS",
+  "components": [
+    {
+      "component": "guest",
+      "status": "PASS_GUEST_ARM64_BUILD_NOT_DEPLOYED",
+      "source_files_checked": 22
+    },
+    {
+      "component": "host",
+      "status": "PASS_HOST_ARM64_BUILD_NOT_DEPLOYED",
+      "source_files_checked": 9
+    },
+    {
+      "component": "rmm",
+      "status": "PASS_RMM_ARM64_BUILD_NOT_DEPLOYED",
+      "source_files_checked": 4
+    },
+    {
+      "component": "vmm",
+      "status": "PASS_VMM_ARM64_BUILD_NOT_DEPLOYED",
+      "source_files_checked": 681
+    },
+    {
+      "component": "worker",
+      "status": "PASS_PERSISTENT_WORKER_ARM64_BUILD_NOT_RUN",
+      "source_files_checked": 7
+    }
+  ]
+}

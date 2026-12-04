@@ -1,0 +1,120 @@
+{
+  "status": "PASS_FIXED_LOCAL_HANDOFF_SOURCE_SNAPSHOT",
+  "components": [
+    {
+      "component": "opencca/tf-rmm",
+      "copy_command": [
+        "rsync",
+        "-a",
+        "--exclude=.git",
+        "--exclude=/build/",
+        "--exclude=/build-*/",
+        "--exclude=/target/",
+        "--exclude=/out/",
+        "--exclude=.config",
+        "--exclude=/include/config/",
+        "/home/mzh/gpu/opencca/tf-rmm/",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/opencca/tf-rmm/"
+      ],
+      "commit": "581fb1dc2505849e3eb1a3d148264e4acbc9bdb9"
+    },
+    {
+      "component": "opencca/trusted-firmware-a",
+      "copy_command": [
+        "rsync",
+        "-a",
+        "--exclude=.git",
+        "--exclude=/build/",
+        "--exclude=/build-*/",
+        "--exclude=/target/",
+        "--exclude=/out/",
+        "--exclude=.config",
+        "--exclude=/include/config/",
+        "/home/mzh/gpu/opencca/trusted-firmware-a/",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/opencca/trusted-firmware-a/"
+      ],
+      "commit": "fb03b9ed73edfee30072f2db9e3a69a30b0ba0f3"
+    },
+    {
+      "component": "opencca/shared",
+      "copy_command": [
+        "rsync",
+        "-a",
+        "--exclude=.git",
+        "--exclude=/build/",
+        "--exclude=/build-*/",
+        "--exclude=/target/",
+        "--exclude=/out/",
+        "--exclude=.config",
+        "--exclude=/include/config/",
+        "/home/mzh/gpu/opencca/shared/",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/opencca/shared/"
+      ],
+      "commit": "cdbc09c7e7b91cef8f3be675f1b4d2cb3ba6fff1"
+    },
+    {
+      "component": "Linux-Host-GPU",
+      "copy_command": [
+        "rsync",
+        "-a",
+        "--exclude=.git",
+        "--exclude=/build/",
+        "--exclude=/build-*/",
+        "--exclude=/target/",
+        "--exclude=/out/",
+        "--exclude=.config",
+        "--exclude=/include/config/",
+        "/home/mzh/gpu/Linux-Host-GPU/",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/Linux-Host-GPU/"
+      ],
+      "commit": "e3861585c7a2e2d72599905c24f817275761390f"
+    },
+    {
+      "component": "firecracker/Firecracker-CCA-MZH",
+      "copy_command": [
+        "rsync",
+        "-a",
+        "--exclude=.git",
+        "--exclude=/build/",
+        "--exclude=/build-*/",
+        "--exclude=/target/",
+        "--exclude=/out/",
+        "--exclude=.config",
+        "--exclude=/include/config/",
+        "/home/mzh/gpu/firecracker/Firecracker-CCA-MZH/",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/firecracker/Firecracker-CCA-MZH/"
+      ],
+      "commit": "349436426b2f8264f6010f28944dcb388137b4e4"
+    },
+    {
+      "component": "firecracker/firecracker-deps",
+      "copy_command": [
+        "rsync",
+        "-a",
+        "--exclude=.git",
+        "--exclude=/build/",
+        "--exclude=/build-*/",
+        "--exclude=/target/",
+        "--exclude=/out/",
+        "--exclude=.config",
+        "--exclude=/include/config/",
+        "/home/mzh/gpu/firecracker/firecracker-deps/",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/firecracker/firecracker-deps/"
+      ],
+      "commit": "2a2107b481122594f17eea2d16ab991c4daa982c"
+    }
+  ],
+  "workspace": "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace",
+  "before_hashes": {
+    "opencca/tf-rmm/runtime/core/opencca_gpu.c": "d37917d4fee58c32ce2b1a29aa3f09a9601da9daab6a25a64104b88ea8725c83",
+    "opencca/tf-rmm/runtime/include/opencca_gpu.h": "14178f0693ce569783899e95906fbae44621d26ededbdc7e271d76688f9da907",
+    "opencca/tf-rmm/runtime/rsi/opencca_gpu.c": "4e62290a04f071dfbc8aad38bb3f8d21187f885b9ecd46b6e5e3065cc06b795f",
+    "Linux-Host-GPU/arch/arm64/kvm/mmu.c": "df80e98312b1ada7f8946d7b400b122b81f6cdd2e43d50773d7d81fd7316c347",
+    "Linux-Host-GPU/arch/arm64/include/asm/rmi_smc.h": "842c00f8ee32b67be2eb434cbc375ec75c615f5a2561605ed6f74af76aa5ceb5",
+    "firecracker/Firecracker-CCA-MZH/src/vmm/src/builder.rs": "33970e13ad4f6137d19067be78942fc43ffa24c78427d5b15abe502f42a0277d",
+    "firecracker/Firecracker-CCA-MZH/src/vmm/src/lib.rs": "0c74ad9fc0e2fe82d22c5153e7a7621efacb9ec7c697cc471a16c075285f0542",
+    "firecracker/Firecracker-CCA-MZH/src/vmm/src/rpc_interface.rs": "0d0bff3f22a0c9f8ea28c149cbeb295389f2755c81d0209d5d59f58b703cd470",
+    "firecracker/Firecracker-CCA-MZH/src/firecracker/src/api_server/request/actions.rs": "c6d8eff19e9add6b51b6b945aac3a9324f66c8b8195078294cfbfd9664e49031"
+  },
+  "scope": "Local fixed/dirty accepted components captured; no upstream updates or active runtime edits. Handoff changes/builds not yet applied."
+}

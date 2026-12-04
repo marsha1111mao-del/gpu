@@ -1,0 +1,17 @@
+{
+  "stack_id": "virtio-gpu",
+  "parent_branch": "design/virtio-gpu-venus",
+  "annotated_tag": "design/virtio-gpu-venus",
+  "components": {
+    "host": "e3861585c7a2e2d72599905c24f817275761390f",
+    "guest": "e1d25c2142c18edb61d61c44d349c54d6cd22877",
+    "rmm": "422bc8a418db5439ade21d2419f104ee75f58037",
+    "vmm": "349436426b2f8264f6010f28944dcb388137b4e4",
+    "opencca": "acba10e61825ee54c33acf00239097fe76f30bba",
+    "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+  },
+  "changed_components": [
+    "guest"
+  ],
+  "provenance": "留存 Guest 差分；历史 udmabuf Host 完整源码树未找回"
+}

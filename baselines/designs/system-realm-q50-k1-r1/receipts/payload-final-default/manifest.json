@@ -1,0 +1,150 @@
+{
+  "status": "PREPARED_NOT_DEPLOYED",
+  "protocol": "native-retained-v1",
+  "warmup": 5,
+  "iterations": 200,
+  "initrd": "/home/mzh/gpu/build/system-realm-persistent-20261127/payload-final-default/native.cpio",
+  "initrd_sha256": "f036cfadc076f6670e892b6c1811af7e774503160cb9117e3b0b00b77522f0a3",
+  "Image": "/home/mzh/gpu/build/system-realm-persistent-20261127/guest-build/arch/arm64/boot/Image",
+  "Image_sha256": "17ed9d1c2f31d240ab46a585f9eae020f75ffad3c45a12b93c1a0f5bb4333b2c",
+  "firecracker": "/home/mzh/gpu/build/system-realm-persistent-20261127/vmm-target/aarch64-unknown-linux-gnu/release/firecracker",
+  "firecracker_sha256": "d98acb779ddc5b15f66ccebf97a49cbd251ab88198fddd2d7591148ca9da2ae3",
+  "stack_receipts": {
+    "guest": {
+      "receipt": "/home/mzh/gpu/build/system-realm-persistent-20261127/guest-build.json",
+      "sha256": "423ffab0b38db05662dd75f337a0e725aa235057874ba78f8bd93a0b9781d84b"
+    },
+    "host": {
+      "receipt": "/home/mzh/gpu/build/system-realm-persistent-20261127/host-build.json",
+      "sha256": "f89070f31fc4bb27912cb78eca940cc94108a91c1046414f5efa07359f19de0f"
+    },
+    "rmm": {
+      "receipt": "/home/mzh/gpu/build/system-realm-persistent-20261127/rmm-build.json",
+      "sha256": "babdb11bdfe669db94a7cd7a31419f2fe7bb026fa4389fa001c0d8444a0b6d44"
+    },
+    "vmm": {
+      "receipt": "/home/mzh/gpu/build/system-realm-persistent-20261127/vmm-build.json",
+      "sha256": "a37bd52f32f1aab1e4c43489bb78d63b9f4e3baa6494bf3a6ba1f9dd23241b95"
+    },
+    "worker": {
+      "receipt": "/home/mzh/gpu/build/system-realm-persistent-20261127/worker-build.json",
+      "sha256": "1263beea5532a230f55ad5e1cab38b083670a3f4a81002cf633562a4b17b05c0"
+    }
+  },
+  "programs": {
+    "init": "a6fcf8d53778f1b0f3b6d5475a64b20fa2dd1e2be9027d02b13be8b194ea07cd",
+    "lease-native-client": "c7197188331134af5ddeb4fbcb21c8aa7ae94c6775f8331c991cc901f88ee400",
+    "native-client": "7f91130acdb377f53fdad02587e3f2d9432be6c2488f498449fd631ab75e6eb1",
+    "native-system": "d8eb43d521676e6e3fb9d88a1d87a6eb896abb3ddb031c5fa4c35f36892576f3",
+    "drm_exec.ko": "2eee97f022ec3f313a3c27d687e37c6c7ec91cc9f82944159c8748aeeef28487",
+    "drm_gpuvm.ko": "e008428d03425d5923d3e49093c2a756fa5048bf64c6390abedf82ad88c8efe6",
+    "drm_shmem_helper.ko": "3ec1bab2e72556db23a5bc9fa6ea3011e5337516b868dfcad7c7ad513703ae78",
+    "gpu-sched.ko": "e1e68e6bbe2b347ebfab47cd1b6b6b0b72864f437b3d7732798e8b9202542d9d",
+    "native-panthor.ko": "aaac16a805636ff5e2c25cf83b47e4212a6e0eb6498abe5294c2be3e100bbc49",
+    "native-trained-model-check": "c0f8536ebd7353df6b73c47cbf2dc597debcf6ca6dd3e3ac273f45ba715502a3"
+  },
+  "commands": [
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-static",
+        "/home/mzh/gpu/GPU-SFTP/tests/realm-xshm/init.c",
+        "-o",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/payload-final-default/init"
+      ],
+      "returncode": 0,
+      "source_sha256": "ca5a457990108ba16317285b0dd1506e835128b1693ba92c621d6157887a2907"
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-static",
+        "/home/mzh/gpu/GPU-SFTP/tests/gpu-system-realm/lease-init.c",
+        "-o",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/payload-final-default/lease-native-client"
+      ],
+      "returncode": 0,
+      "source_sha256": "b4410afefec8bf69436228a5ed6ac51849156502b60103ac4daba484ff59d031"
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-static",
+        "/home/mzh/gpu/GPU-SFTP/tests/gpu-system-realm/native-client.c",
+        "-o",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/payload-final-default/native-client"
+      ],
+      "returncode": 0,
+      "source_sha256": "a20b405cb1cc02edac6006e72f509a6c56199e3f8c4aca0e2ffcb66ec0f66bdb"
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-static",
+        "/home/mzh/gpu/GPU-SFTP/tests/gpu-system-realm/native-system.c",
+        "-o",
+        "/home/mzh/gpu/build/system-realm-persistent-20261127/payload-final-default/native-system"
+      ],
+      "returncode": 0,
+      "source_sha256": "6df05613d24cc365f5911a1ab5b22d093c691ffbfbca174fe17a856a523c3fff"
+    }
+  ],
+  "base_initrd": "/home/mzh/gpu/build/gpu-wc-handoff-20261119/adapters/native-wc/trained.cpio",
+  "base_initrd_sha256": "3c0d180ce05f8ffd05e0c132e60fdced0c08cea77200e0e3cbbcf78d337db82f",
+  "rootfs_provenance": "/home/mzh/gpu/build/gpu-wc-handoff-20261119/adapters/trained/manifest.json",
+  "scheduling_groups": [
+    [
+      "A",
+      10,
+      1,
+      1
+    ],
+    [
+      "B",
+      50,
+      1,
+      1
+    ],
+    [
+      "C",
+      100,
+      1,
+      1
+    ],
+    [
+      "D",
+      50,
+      8,
+      1
+    ],
+    [
+      "E",
+      50,
+      1,
+      8
+    ]
+  ],
+  "no_reset_gate": "E is disabled until exact-stack physical preservation/isolation qualification.",
+  "performance": "NOT_MEASURED",
+  "hardware": "NOT_RUN"
+}

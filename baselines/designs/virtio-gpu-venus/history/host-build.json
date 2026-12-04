@@ -1,0 +1,40 @@
+{
+  "status": "PASS_NATIVE_HANDOFF_HOST_BUILD_NOT_DEPLOYED",
+  "commands": [
+    {
+      "command": [
+        "make",
+        "-C",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/Linux-Host-GPU",
+        "O=/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/host",
+        "ARCH=arm64",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "LOCALVERSION=-opencca-pmthor-opp3",
+        "olddefconfig"
+      ],
+      "exit": 0,
+      "log": "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/host-olddefconfig.log"
+    },
+    {
+      "command": [
+        "make",
+        "-C",
+        "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/workspace/Linux-Host-GPU",
+        "O=/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/host",
+        "ARCH=arm64",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "LOCALVERSION=-opencca-pmthor-opp3",
+        "-j12",
+        "Image"
+      ],
+      "exit": 0,
+      "log": "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/host-Image.log"
+    }
+  ],
+  "image": "/home/mzh/gpu/build/gpu-timeslice-20261114/handoff-build/host/arch/arm64/boot/Image",
+  "image_sha256": "0f99818450b46f5f2b9b3e0457ad85dd60640de6a9843f6c9f2440a4a3b24843",
+  "embedded_release": "6.12.0-opencca-pmthor-opp3",
+  "config_sha256": "87f30afabaad65d94a331e8e07f8624a600c1e090888986e548aa50935a693f8",
+  "running_board_config_sha256": "87f30afabaad65d94a331e8e07f8624a600c1e090888986e548aa50935a693f8",
+  "scope": "Isolated KVM native release API, existing modules' release matched. No Host boot/default file replaced."
+}

@@ -1,0 +1,93 @@
+{
+  "1170-frozen": {
+    "stack_id": "1170",
+    "parent_branch": "release/gpu-1170-20261114",
+    "annotated_tag": "design/1170-frozen",
+    "components": {
+      "host": "e3861585c7a2e2d72599905c24f817275761390f",
+      "guest": "9bf0be1a533cecfdc645f8026e845ca18dea129d",
+      "rmm": "422bc8a418db5439ade21d2419f104ee75f58037",
+      "vmm": "349436426b2f8264f6010f28944dcb388137b4e4",
+      "opencca": "acba10e61825ee54c33acf00239097fe76f30bba",
+      "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+    },
+    "changed_components": [],
+    "provenance": "冻结运行包，仅原提交标签；本目录不随冻结标签移动"
+  },
+  "1170-struct-opt12": {
+    "stack_id": "1170-struct-opt12",
+    "parent_branch": "design/1170-struct-opt12",
+    "annotated_tag": "design/1170-struct-opt12",
+    "components": {
+      "host": "e3861585c7a2e2d72599905c24f817275761390f",
+      "guest": "6b0b5a05c2dfc7df8d93550f75a13688c86d758a",
+      "rmm": "5685645a19e01fbabeea5ad7b52031b7f77e67d6",
+      "vmm": "349436426b2f8264f6010f28944dcb388137b4e4",
+      "opencca": "2193b7610c6a68f58137943ec53be5e4c0be79f4",
+      "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+    },
+    "changed_components": [
+      "guest",
+      "rmm",
+      "opencca"
+    ],
+    "provenance": "冻结源码 + 精确 Opt1+2 差分，不包含 Opt3"
+  },
+  "normal-vm-opt12": {
+    "stack_id": "normal-vm-kvm-opt12",
+    "parent_branch": "design/normal-vm-opt12",
+    "annotated_tag": "design/normal-vm-opt12",
+    "components": {
+      "host": "d76258f5bdafa4b7f43c2a4e21e6a3fcbb5da454",
+      "guest": "50086e604f4a437515603df143a78f616af339aa",
+      "rmm": "422bc8a418db5439ade21d2419f104ee75f58037",
+      "vmm": "349436426b2f8264f6010f28944dcb388137b4e4",
+      "opencca": "acba10e61825ee54c33acf00239097fe76f30bba",
+      "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+    },
+    "changed_components": [
+      "host",
+      "guest"
+    ],
+    "provenance": "v3 源码快照 + 7 个 r5 替换文件；不替换 v3"
+  },
+  "system-realm-q50-k1-r1": {
+    "stack_id": "system-realm",
+    "parent_branch": "design/system-realm-q50-k1-r1",
+    "annotated_tag": "design/system-realm-q50-k1-r1",
+    "components": {
+      "host": "6a7f071601b8ec367302ccda84496610614da23a",
+      "guest": "d0c1684e3a6b354c4c6d35f85434fcbfb9c64374",
+      "rmm": "014aebd1b12c865894208b046b79698103dc3eee",
+      "vmm": "ce472556c7b70af3ea6f8d7e7ddcdcf8d419e36f",
+      "opencca": "8350ef0c63b0f2867e6e26656921e4ba8d6526a3",
+      "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+    },
+    "changed_components": [
+      "host",
+      "guest",
+      "rmm",
+      "opencca",
+      "vmm",
+      "deps"
+    ],
+    "provenance": "回执匹配源码和 Cargo 转换；未端到端复验"
+  },
+  "virtio-gpu-venus": {
+    "stack_id": "virtio-gpu",
+    "parent_branch": "design/virtio-gpu-venus",
+    "annotated_tag": "design/virtio-gpu-venus",
+    "components": {
+      "host": "e3861585c7a2e2d72599905c24f817275761390f",
+      "guest": "e1d25c2142c18edb61d61c44d349c54d6cd22877",
+      "rmm": "422bc8a418db5439ade21d2419f104ee75f58037",
+      "vmm": "349436426b2f8264f6010f28944dcb388137b4e4",
+      "opencca": "acba10e61825ee54c33acf00239097fe76f30bba",
+      "deps": "2a2107b481122594f17eea2d16ab991c4daa982c"
+    },
+    "changed_components": [
+      "guest"
+    ],
+    "provenance": "留存 Guest 差分；历史 udmabuf Host 完整源码树未找回"
+  }
+}

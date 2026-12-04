@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0-2",
+  "remote_server": "/root/gpu-comprehensive/venus-server-r1/virgl_render_server",
+  "server_sha256": "380cccc3c9eeab4353510b3e8bcaf676553abeb9059c7a9c964853ce48e221b7",
+  "Host_library_sha256": "26557ca02c0fc235e0bdf56b79b525ccf37e26dabe22d6e24c68a8522bb442ba",
+  "package_sha256": "de85c1afdfe6be09295e0bd15e1c90bfc1d7ad09641f6290a02da6f1266b42d3",
+  "allocator_mode": "udmabuf",
+  "Host_version": "Linux version 6.12.0-opencca-pmthor-opp3 (mzh@DESKTOP-BDU23CK) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #2 SMP PREEMPT Sun Nov 15 19:59:05 CST 2026",
+  "Host_Image_sha256": "edf9253e96139fd86b6c5539ab214fa77fc98e82235223049cdacb5ecc418203"
+}

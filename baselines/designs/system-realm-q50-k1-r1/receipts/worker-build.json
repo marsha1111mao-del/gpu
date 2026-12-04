@@ -1,0 +1,36 @@
+{
+  "status": "PASS_PERSISTENT_WORKER_ARM64_BUILD_NOT_RUN",
+  "command": [
+    "aarch64-linux-gnu-g++",
+    "-O2",
+    "-march=armv8-a",
+    "-fPIE",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-isystem",
+    "/home/mzh/gpu/build/gpu-normalization-20261114/research/ncnn-trained-sdk/include/ncnn",
+    "/home/mzh/gpu/GPU-SFTP/tests/ncnn-bench/trained_model_check.cpp",
+    "-o",
+    "/home/mzh/gpu/build/system-realm-persistent-20261127/trained-model-check",
+    "/home/mzh/gpu/build/gpu-normalization-20261114/research/ncnn-trained-sdk/lib/libncnn.a",
+    "/home/mzh/gpu/GPU-SFTP/artifacts/ncnn-arm64/rootfs-ncnn/libs/libm.so.6",
+    "/home/mzh/gpu/GPU-SFTP/artifacts/ncnn-arm64/rootfs-ncnn/libs/libmvec.so.1",
+    "-ldl",
+    "/home/mzh/gpu/build/gpu-normalization-20261114/research/ncnn-trained-sdk/lib/libSPIRV.a",
+    "/home/mzh/gpu/build/gpu-normalization-20261114/research/ncnn-trained-sdk/lib/libglslang.a"
+  ],
+  "sources": {
+    "/home/mzh/gpu/GPU-SFTP/tests/ncnn-bench/trained_model_check.cpp": "db2d8ff547dc9fb34664b183c80708e095bacf7342f8fe42ed93f72fc789202c",
+    "/home/mzh/gpu/build/gpu-normalization-20261114/research/ncnn-trained-sdk/lib/libncnn.a": "bb095b19e62d318e49854a50230de6d1d10c4fad9090cf12108669d08ece2c88",
+    "/home/mzh/gpu/GPU-SFTP/artifacts/ncnn-arm64/rootfs-ncnn/libs/libm.so.6": "a8afb2d1f4a0c5e14c0fc82f794ec839eafe29738907aa92895410f57630bbe2",
+    "/home/mzh/gpu/GPU-SFTP/artifacts/ncnn-arm64/rootfs-ncnn/libs/libmvec.so.1": "87847301be4eea8ea5497ad0c67addda471a5951d605d58d7db3493ddec9fa03",
+    "/home/mzh/gpu/build/gpu-normalization-20261114/research/ncnn-trained-sdk/lib/libSPIRV.a": "a00f387a34614f6c5900b1c1520417c635f235c17fd42bcb4ab0a4fcace057db",
+    "/home/mzh/gpu/build/gpu-normalization-20261114/research/ncnn-trained-sdk/lib/libglslang.a": "334f018d69ad0b352d1ab4f762835c6b95e916d519832496410a170b9ff1b9d9",
+    "/home/mzh/gpu/GPU-SFTP/tests/ncnn-bench/persistent_control.h": "b128b89f2bbae051707dd279e538aeced63ed4aacd14cfc9eb7b6204d90ac179"
+  },
+  "log": "/home/mzh/gpu/build/system-realm-persistent-20261127/worker-build-records/1795761418955463459/build.log",
+  "scope": "Pinned NCNN and target math libraries; optional distinct fixed Client inputs and inherited persistent lifetime protocol. No performance measurement from compilation.",
+  "returncode": 0,
+  "sha256": "c0f8536ebd7353df6b73c47cbf2dc597debcf6ca6dd3e3ac273f45ba715502a3"
+}

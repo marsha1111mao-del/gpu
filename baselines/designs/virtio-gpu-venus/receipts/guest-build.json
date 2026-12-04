@@ -1,0 +1,85 @@
+{
+  "status": "PASS_VIRTIO_COMPARISON_GUEST_BUILD_NOT_BOOT_TESTED",
+  "source": "/home/mzh/gpu/build/gpu-normalization-20261114/matched-guests-r1/workspace/Linux-Guest-GPU",
+  "source_commit": "8460fb93cdfc5f3d51723fa48cf6db45c165d2e5",
+  "image": "/home/mzh/gpu/build/gpu-normalization-20261114/virtio-guest-r1/kernel/arch/arm64/boot/Image",
+  "sha256": "7c33276599685b534e4485c4df393f64f023c78ceaa29d9ecb6293822524c1cf",
+  "release": "6.12.0-g8460fb93cdfc-dirty",
+  "config_sha256": "21c70428ed450fbae199d3a84113c510a13162587bd26f8899c5ee06fd9159ae",
+  "commands": [
+    {
+      "name": "copy-finished-kernel-cache",
+      "command": [
+        "cp",
+        "-a",
+        "--reflink=auto",
+        "/home/mzh/gpu/build/gpu-normalization-20261114/matched-guests-r1/kernel-build/proxy",
+        "/home/mzh/gpu/build/gpu-normalization-20261114/virtio-guest-r1/kernel"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "virtio-only-role-config",
+      "command": [
+        "/home/mzh/gpu/build/gpu-normalization-20261114/matched-guests-r1/workspace/Linux-Guest-GPU/scripts/config",
+        "--file",
+        "/home/mzh/gpu/build/gpu-normalization-20261114/virtio-guest-r1/kernel/.config",
+        "--enable",
+        "DRM_VIRTIO_GPU",
+        "--enable",
+        "VIRTIO_PCI",
+        "--enable",
+        "VIRTIO_MMIO",
+        "--enable",
+        "VIRTIO_BLK",
+        "--enable",
+        "PCI",
+        "--enable",
+        "PCI_HOST_GENERIC",
+        "--disable",
+        "DRM_PANTHOR",
+        "--disable",
+        "DRM_PANTHOR_PROXY",
+        "--disable",
+        "DRM_PANTHOR_CLIENT",
+        "--disable",
+        "CLIENT_VMSHM_COMM",
+        "--disable",
+        "PROXY_VMSHM_COMM",
+        "--disable",
+        "REALM_XSHM"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "olddefconfig",
+      "command": [
+        "make",
+        "-C",
+        "/home/mzh/gpu/build/gpu-normalization-20261114/matched-guests-r1/workspace/Linux-Guest-GPU",
+        "O=/home/mzh/gpu/build/gpu-normalization-20261114/virtio-guest-r1/kernel",
+        "ARCH=arm64",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "CONFIG_EXTRA_FIRMWARE_DIR=/home/mzh/gpu/build/gpu-normalization-20261114/matched-guests-r1/kernel-build/firmware",
+        "olddefconfig"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "virtio-image",
+      "command": [
+        "make",
+        "-C",
+        "/home/mzh/gpu/build/gpu-normalization-20261114/matched-guests-r1/workspace/Linux-Guest-GPU",
+        "O=/home/mzh/gpu/build/gpu-normalization-20261114/virtio-guest-r1/kernel",
+        "ARCH=arm64",
+        "CROSS_COMPILE=aarch64-linux-gnu-",
+        "CONFIG_EXTRA_FIRMWARE_DIR=/home/mzh/gpu/build/gpu-normalization-20261114/matched-guests-r1/kernel-build/firmware",
+        "-j16",
+        "Image"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Same Linux source, virtio GPU ordinary VM role; no boot, renderer or performance claim. Host/Realm inputs untouched."
+}
